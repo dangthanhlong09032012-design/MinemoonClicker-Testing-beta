@@ -1,0 +1,3593 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thợ Mỏ Vũ Trụ - Cosmic Miner Ultimate</title>
+    <style>
+        :root {
+            --bg-space: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+            --card-bg: rgba(18, 25, 42, 0.88);
+            --primary: #00d2ff;
+            --primary-dark: #0082c8;
+            --secondary: #1e293b;
+            --accent: #a855f7;
+            --gold: #facc15;
+            --danger: #ef4444;
+            --maxed: #10b981;
+            --sp-color: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(0, 210, 255, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        html, body {
+            touch-action: manipulation;
+            overscroll-behavior: none;
+        }
+
+        body {
+            background: var(--bg-space);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Starfield background effect */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90px 140px, #00d2ff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 160px 80px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 250px 210px, #a855f7, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 320px 40px, #ffffff, rgba(0,0,0,0));
+            background-size: 350px 350px;
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* --- OPENING LOADING SCREEN --- */
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #111927 0%, #05070c 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-rocket {
+            font-size: 4.5rem;
+            animation: rocketFloat 1.2s infinite alternate ease-in-out;
+            filter: drop-shadow(0 0 20px rgba(0, 210, 255, 0.7));
+            margin-bottom: 16px;
+        }
+
+        @keyframes rocketFloat {
+            from { transform: translateY(0px) rotate(-5deg); }
+            to { transform: translateY(-16px) rotate(5deg); }
+        }
+
+        .loader-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+        }
+
+        .loader-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            min-height: 20px;
+        }
+
+        .loader-bar-wrap {
+            width: 100%;
+            max-width: 340px;
+            height: 12px;
+            background: #1e293b;
+            border-radius: 99px;
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0082c8, #00d2ff, #a855f7);
+            transition: width 0.12s linear;
+        }
+
+        .loader-percent {
+            margin-top: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #38bdf8;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(15, 23, 42, 0.94);
+            border-bottom: 1px solid var(--border-glow);
+            color: #fff;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 210, 255, 0.15);
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+
+        /* Level & XP Bar in Header */
+        .player-lv-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .lv-badge {
+            background: linear-gradient(135deg, #0284c7, #00d2ff);
+            color: #090a0f;
+            font-weight: 900;
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .xp-track {
+            width: 85px;
+            height: 8px;
+            background: #0f172a;
+            border-radius: 99px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .xp-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #a855f7);
+            transition: width 0.2s ease;
+        }
+
+        .xp-text {
+            font-size: 0.72rem;
+            color: #cbd5e1;
+            font-weight: 700;
+        }
+
+        /* Skill Points Pill */
+        .sp-pill {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(245, 158, 11, 0.65);
+            color: #fde68a;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+        }
+
+        .dark-matter-pill {
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.6);
+            color: #e9d5ff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-icon {
+            background: rgba(0, 210, 255, 0.12);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            color: #e2e8f0;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-icon:hover {
+            background: rgba(0, 210, 255, 0.25);
+            border-color: var(--primary);
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .game-container {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 18px;
+            max-width: 1240px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px;
+            flex: 1;
+            z-index: 1;
+        }
+
+        @media (max-width: 880px) {
+            .game-container {
+                grid-template-columns: 1fr;
+                padding: 12px;
+                gap: 14px;
+            }
+        }
+
+        /* --- LEFT ZONE: CLICKER AREA --- */
+        .clicker-zone {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-glow);
+            position: relative;
+            overflow: hidden;
+            /* Cho phép vuốt dọc trong vùng clicker; riêng nút thiên thạch/cúp vẫn nhận click. */
+            touch-action: pan-y;
+        }
+
+        .stats-box {
+            text-align: center;
+            width: 100%;
+            background: rgba(0, 210, 255, 0.08);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            padding: 12px 14px;
+            border-radius: 16px;
+        }
+
+        .score-display {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+            line-height: 1.1;
+            word-break: break-all;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .sub-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.15);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .sub-stat-item span {
+            color: #38bdf8;
+            font-weight: 800;
+        }
+
+        /* Combo / Overdrive Bar */
+        .overdrive-box {
+            width: 100%;
+            margin-top: 10px;
+            background: rgba(15, 23, 42, 0.7);
+            padding: 7px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .overdrive-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .overdrive-status {
+            color: var(--text-muted);
+        }
+
+        .overdrive-status.active {
+            color: #f97316;
+            text-shadow: 0 0 8px rgba(249, 115, 22, 0.7);
+            animation: blinkText 0.6s infinite alternate;
+        }
+
+        @keyframes blinkText {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #1e293b;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00d2ff, #f97316);
+            transition: width 0.1s linear;
+        }
+
+        .progress-fill.overdrive-mode {
+            background: linear-gradient(90deg, #f97316, #ef4444, #facc15);
+        }
+
+        /* Asteroid Button & Pickaxe Animation */
+        .asteroid-wrapper {
+            position: relative;
+            width: 240px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 6px 0;
+            touch-action: none;
+        }
+
+        .nebula-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.28) 0%, rgba(168, 85, 247, 0.12) 45%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            animation: pulseGlow 3s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .nebula-glow.overdrive {
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.45) 0%, rgba(239, 68, 68, 0.2) 50%, rgba(0, 0, 0, 0) 75%);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(0.95); opacity: 0.75; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        #click-target {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #334155, #0f172a);
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.4), inset 0 -8px 16px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5.8rem;
+            transition: transform 0.05s ease-out, border-color 0.3s;
+            position: relative;
+            z-index: 2;
+            touch-action: none;
+        }
+
+        #click-target:hover {
+            transform: scale(1.03);
+        }
+
+        #pickaxe-actor {
+            position: absolute;
+            top: 4px;
+            right: -14px;
+            width: 84px;
+            height: 84px;
+            pointer-events: none;
+            z-index: 15;
+            transform-origin: 75% 75%;
+            transform: rotate(25deg);
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.65));
+        }
+
+        /* Spark / Debris Particles */
+        .spark {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 12;
+            animation: sparkFly 0.5s ease-out forwards;
+        }
+
+        @keyframes sparkFly {
+            0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+        }
+
+        /* Floating Meteorite Bonus */
+        #golden-meteor {
+            position: absolute;
+            font-size: 2.7rem;
+            cursor: pointer;
+            z-index: 20;
+            filter: drop-shadow(0 0 14px #facc15);
+            animation: floatMeteor 1.4s infinite alternate ease-in-out;
+            display: none;
+            touch-action: none;
+        }
+
+        @keyframes floatMeteor {
+            from { transform: translateY(0px) rotate(-12deg); }
+            to { transform: translateY(-14px) rotate(12deg); }
+        }
+
+        /* Planet Selector */
+        .planet-selector {
+            width: 100%;
+            touch-action: pan-y;
+            overscroll-behavior: contain;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(0, 210, 255, 0.25);
+            padding: 8px 14px;
+            border-radius: 14px;
+            margin-top: 6px;
+        }
+
+        .planet-name {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #38bdf8;
+            display: block;
+        }
+
+        .planet-bonus {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .btn-planet {
+            background: linear-gradient(135deg, #0284c7, #00d2ff);
+            color: #090a0f;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .btn-planet:disabled {
+            background: #334155;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* --- RIGHT ZONE: 5 TABS & CONTENT --- */
+        .shop-zone {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-glow);
+            max-height: calc(100vh - 95px);
+        }
+
+        @media (max-width: 880px) {
+            .shop-zone {
+                max-height: 620px;
+            }
+        }
+
+        .shop-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        @media (max-width: 520px) {
+            .shop-tabs {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+            }
+            .tab-btn { min-height: 39px; font-size: .72rem; }
+            .clicker-zone { touch-action: pan-y; }
+            .planet-selector { gap: 8px; }
+            .planet-selector > div { min-width: 0; }
+            .btn-planet { max-width: 46%; white-space: normal; line-height: 1.2; }
+        }
+
+        .tab-btn {
+            padding: 8px 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.65);
+            color: var(--text-muted);
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.77rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #090a0f;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 210, 255, 0.35);
+        }
+
+        .tab-btn.prestige-tab.active {
+            background: linear-gradient(135deg, #7e22ce, #a855f7);
+            color: #fff;
+            border-color: #c084fc;
+        }
+
+        .tab-badge {
+            background: var(--sp-color);
+            color: #090a0f;
+            font-size: 0.66rem;
+            font-weight: 900;
+            padding: 1px 5px;
+            border-radius: 99px;
+            margin-left: 2px;
+        }
+
+        /* Filter Bar & SP Header for 60 Skills */
+        .skills-header-area {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .sp-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            color: #fde68a;
+        }
+
+        .skills-filter-bar {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-chip.active {
+            background: var(--primary);
+            color: #090a0f;
+            border-color: var(--primary);
+        }
+
+        .upgrade-list {
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding-right: 4px;
+            flex: 1;
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .upgrade-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .upgrade-list::-webkit-scrollbar-thumb {
+            background: rgba(0, 210, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .upgrade-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(30, 41, 59, 0.85);
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .upgrade-card.affordable {
+            border-color: rgba(0, 210, 255, 0.45);
+        }
+
+        .upgrade-card.sp-affordable {
+            border-color: rgba(245, 158, 11, 0.65);
+        }
+
+        .upgrade-card.affordable:hover, .upgrade-card.sp-affordable:hover {
+            transform: translateY(-2px);
+            background: rgba(30, 41, 59, 1);
+        }
+
+        .upgrade-card.disabled {
+            opacity: 0.52;
+            cursor: not-allowed;
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .upgrade-card.maxed {
+            opacity: 0.92;
+            cursor: default;
+            border-color: rgba(16, 185, 129, 0.5);
+            background: rgba(6, 78, 59, 0.25);
+        }
+
+        .upg-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .upg-icon {
+            font-size: 1.85rem;
+            width: 44px;
+            height: 44px;
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .upg-info {
+            flex: 1;
+        }
+
+        .upg-info h4 {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .upg-info p {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .upg-info strong {
+            color: #38bdf8;
+        }
+
+        .lvl-bar-bg {
+            width: 100%;
+            max-width: 170px;
+            height: 5px;
+            background: rgba(15, 23, 42, 0.85);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .lvl-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.2s;
+        }
+
+        .upgrade-card.sp-affordable .lvl-bar-fill {
+            background: var(--sp-color);
+        }
+
+        .upgrade-card.maxed .lvl-bar-fill {
+            background: var(--maxed);
+        }
+
+        .upg-right {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            margin-left: 8px;
+        }
+
+        .upg-cost {
+            background: var(--primary);
+            color: #090a0f;
+            padding: 4px 9px;
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .upg-cost.sp-cost {
+            background: var(--sp-color);
+            color: #090a0f;
+        }
+
+        .upgrade-card.disabled .upg-cost {
+            background: #475569;
+            color: #cbd5e1;
+        }
+
+        .upgrade-card.maxed .upg-cost {
+            background: var(--maxed);
+            color: #022c22;
+        }
+
+        .upg-count {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #94a3b8;
+        }
+
+        .upgrade-card.maxed .upg-count {
+            color: #34d399;
+        }
+
+        /* Achievements Card */
+        .ach-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(30, 41, 59, 0.65);
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+            opacity: 0.55;
+        }
+
+        .ach-card.unlocked {
+            opacity: 1;
+            border-color: rgba(250, 204, 21, 0.5);
+            background: rgba(66, 32, 6, 0.35);
+        }
+
+        .ach-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: #334155;
+            color: #94a3b8;
+        }
+
+        .ach-card.unlocked .ach-badge {
+            background: var(--gold);
+            color: #422006;
+        }
+
+        /* Prestige Panel */
+        .prestige-panel {
+            background: rgba(30, 27, 75, 0.55);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .prestige-reward-box {
+            background: rgba(15, 23, 42, 0.75);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px dashed rgba(168, 85, 247, 0.5);
+        }
+
+        .prestige-reward-val {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: #c084fc;
+        }
+
+        .btn-prestige {
+            background: linear-gradient(135deg, #7e22ce, #a855f7);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .btn-prestige:disabled {
+            background: #334155;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        /* Floating Click Text */
+        .floating-text {
+            position: fixed;
+            pointer-events: none;
+            font-weight: 900;
+            font-size: 1.25rem;
+            color: #38bdf8;
+            text-shadow: 0 0 8px rgba(0, 210, 255, 0.8);
+            animation: floatUp 0.85s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-70px) scale(1.2); opacity: 0; }
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 400;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #1e293b;
+            border: 1px solid var(--border-glow);
+            padding: 22px;
+            border-radius: 20px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 1.12rem;
+        }
+
+        .btn-close-modal {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.88rem;
+        }
+
+        .setting-row input[type="range"] {
+            width: 125px;
+            accent-color: var(--primary);
+        }
+
+        .client-id-box {
+            margin-top: 10px;
+            background: rgba(15, 23, 42, 0.75);
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 210, 255, 0.25);
+        }
+
+        .client-id-box label {
+            display: block;
+            font-size: 0.76rem;
+            color: #38bdf8;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .client-id-box input {
+            width: 100%;
+            padding: 7px 9px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #090a0f;
+            color: #f8fafc;
+            font-size: 0.78rem;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* Profile Grid */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            padding: 11px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card-val {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #38bdf8;
+            margin-bottom: 3px;
+        }
+
+        .stat-card-lbl {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, #0f172a, #13263c);
+            border: 1px solid var(--primary);
+            color: #f8fafc;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.35);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+            z-index: 500;
+            text-align: center;
+            max-width: min(92vw, 620px);
+            cursor: pointer;
+            pointer-events: auto;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.show:active {
+            transform: translateX(-50%) translateY(2px) scale(0.985);
+        }
+
+        /* Cosmic Miner expansion */
+        .cmu-planet-scene {
+            width: 100%; min-height: 154px; margin: 12px 0 8px;
+            display: flex; align-items: center; justify-content: center;
+            gap: 14px; position: relative; overflow: hidden;
+            border-radius: 18px;
+            border: 1px solid rgba(0,210,255,.22);
+            background: radial-gradient(ellipse at 50% 120%, rgba(0,210,255,.20), transparent 62%), linear-gradient(145deg, rgba(4,12,27,.96), rgba(16,25,48,.90));
+        }
+        .cmu-planet-stage { width: 132px; height: 132px; flex: 0 0 132px; position: relative; display: grid; place-items: center; }
+        .cmu-planet-aura { position:absolute; width:112px; height:112px; border-radius:50%; background:radial-gradient(circle,rgba(56,189,248,.26),transparent 70%); filter:blur(8px); animation:cmuAura 3s ease-in-out infinite alternate; }
+        .cmu-planet-orbit { position:absolute; width:128px; height:47px; border:1px solid rgba(147,197,253,.35); border-radius:50%; transform:rotate(-24deg); }
+        .cmu-planet-orbit.two { width:152px; height:59px; transform:rotate(34deg); border-color:rgba(168,85,247,.28); }
+        .cmu-planet-orb { width:92px; height:92px; border-radius:50%; position:relative; z-index:2; overflow:hidden; display:grid; place-items:center; background:radial-gradient(circle at 28% 24%,#f8fafc 0%,#9ca3af 9%,#53657c 35%,#1d2c46 68%,#080e1b 100%); border:1px solid rgba(255,255,255,.22); box-shadow:inset -15px -13px 24px rgba(0,0,0,.68),inset 7px 6px 13px rgba(255,255,255,.23),0 0 22px rgba(56,189,248,.35); }
+        .cmu-planet-orb:before { content:''; position:absolute; inset:-10%; border-radius:50%; background:repeating-linear-gradient(165deg,transparent 0 13px,rgba(255,255,255,.09) 14px 17px,transparent 18px 27px); opacity:.56; }
+        .cmu-planet-emoji { z-index:3; font-size:2.2rem; filter:drop-shadow(0 2px 5px rgba(0,0,0,.65)); }
+        .cmu-planet-orb.red { background:radial-gradient(circle at 28% 24%,#ffd2a2,#d46b42 28%,#792e29 65%,#210d18 100%); }
+        .cmu-planet-orb.gold { background:radial-gradient(circle at 28% 24%,#fff2c2,#d1a64b 28%,#70502b 65%,#1d1520 100%); }
+        .cmu-planet-orb.ice { background:radial-gradient(circle at 28% 24%,#efffff,#88d6e9 29%,#356b91 66%,#101d36 100%); }
+        .cmu-planet-orb.purple { background:radial-gradient(circle at 28% 24%,#f0d9ff,#b17de8 28%,#56318c 65%,#170d2f 100%); }
+        .cmu-planet-info { min-width:0; flex:1; padding:10px 12px 10px 0; z-index:2; }
+        .cmu-planet-info strong { display:block; color:#e0f2fe; font-size:.86rem; margin-bottom:5px; }
+        .cmu-planet-info small { color:#94a3b8; font-size:.7rem; line-height:1.4; display:block; }
+        .cmu-building-list { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+        .cmu-building-chip { font-size:.68rem; padding:4px 7px; border:1px solid rgba(56,189,248,.25); border-radius:9px; background:rgba(8,47,73,.46); color:#bae6fd; animation:cmuFloat 2.6s ease-in-out infinite alternate; }
+        .cmu-building-chip:nth-child(2n) { animation-delay:.35s; }
+        .cmu-building-chip em { color:#facc15; font-style:normal; font-weight:900; }
+        @keyframes cmuAura { from { transform:scale(.9); opacity:.55; } to { transform:scale(1.12); opacity:1; } }
+        @keyframes cmuFloat { from { transform:translateY(0); } to { transform:translateY(-3px); } }
+        .cmu-tool-card { display:flex; align-items:center; gap:10px; padding:11px; border-radius:14px; border:1px solid rgba(56,189,248,.22); background:rgba(15,23,42,.84); margin-bottom:9px; }
+        .cmu-tool-card.is-equipped { border-color:rgba(16,185,129,.72); background:rgba(6,78,59,.22); }
+        .cmu-tool-icon { width:46px; height:46px; display:grid; place-items:center; flex:0 0 46px; border-radius:12px; background:rgba(0,210,255,.12); font-size:1.75rem; }
+        .cmu-tool-copy { flex:1; min-width:0; }
+        .cmu-tool-copy strong { display:block; color:#f8fafc; font-size:.86rem; }
+        .cmu-tool-copy small { display:block; color:#94a3b8; font-size:.72rem; margin-top:3px; line-height:1.35; }
+        .cmu-tool-action { border:0; border-radius:9px; padding:8px 10px; font-weight:900; font-size:.72rem; background:#00d2ff; color:#07111f; cursor:pointer; white-space:nowrap; }
+        .cmu-tool-action:disabled { background:#334155; color:#cbd5e1; cursor:not-allowed; }
+        .cmu-cloud-box { margin-top:10px; padding:10px; border:1px solid rgba(168,85,247,.35); border-radius:12px; background:rgba(88,28,135,.12); }
+        #settings-modal .modal-box { width:min(440px, calc(100vw - 28px)); max-height:min(84vh, 620px); overflow-y:auto; overscroll-behavior:contain; padding:18px; }
+        #settings-modal .modal-header { position:sticky; top:-18px; z-index:5; background:#1e293b; padding-top:3px; }
+        #settings-modal .setting-row { padding:7px 0; }
+        .cmu-cloud-details { margin-top:10px; border:1px solid rgba(168,85,247,.32); border-radius:11px; background:rgba(88,28,135,.10); }
+        .cmu-cloud-details > summary { padding:9px 11px; color:#e9d5ff; font-size:.78rem; font-weight:800; cursor:pointer; list-style:none; }
+        .cmu-cloud-details > summary::-webkit-details-marker { display:none; }
+        .cmu-cloud-details > summary:after { content:'＋'; float:right; color:#c084fc; }
+        .cmu-cloud-details[open] > summary:after { content:'−'; }
+        .cmu-cloud-details .cmu-cloud-box { margin:0; border:0; border-top:1px solid rgba(168,85,247,.25); border-radius:0 0 11px 11px; }
+        .account-auth-note { display:block; margin-top:7px; color:#94a3b8; font-size:.72rem; line-height:1.45; }
+        .account-form { display:flex; flex-direction:column; gap:10px; }
+        .account-form label { display:block; color:#cbd5e1; font-size:.78rem; font-weight:700; margin-bottom:4px; }
+        .account-form input, .account-form select { width:100%; min-height:40px; border:1px solid #475569; border-radius:9px; background:#0b1220; color:#f8fafc; padding:9px 10px; font-size:.86rem; user-select:text; -webkit-user-select:text; }
+        .account-form input:focus, .account-form select:focus { outline:2px solid rgba(0,210,255,.35); border-color:#00d2ff; }
+        .account-form button, .account-action { width:100%; border:0; border-radius:10px; padding:11px 12px; background:linear-gradient(135deg,#0284c7,#00d2ff); color:#06111f; font-weight:900; cursor:pointer; }
+        .account-form button:disabled, .account-action:disabled { opacity:.55; cursor:wait; }
+        .account-mode-switch { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:12px; }
+        .account-mode-switch button { border:1px solid rgba(56,189,248,.25); border-radius:9px; padding:9px; color:#cbd5e1; background:#0f172a; font-weight:800; cursor:pointer; }
+        .account-mode-switch button.active { color:#06111f; background:#00d2ff; }
+        .account-status-box { margin:8px 0 12px; padding:11px; background:rgba(15,23,42,.8); border:1px solid rgba(56,189,248,.25); border-radius:11px; color:#cbd5e1; font-size:.8rem; line-height:1.5; overflow-wrap:anywhere; }
+        .account-user-pill { background:rgba(16,185,129,.16); border:1px solid rgba(16,185,129,.5); color:#a7f3d0; padding:6px 10px; border-radius:10px; font-size:.78rem; font-weight:800; cursor:pointer; max-width:210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .account-private-note { color:#94a3b8; font-size:.7rem; line-height:1.45; margin-top:7px; }
+        .profile-avatar-wrap { display:flex; align-items:center; justify-content:center; gap:14px; margin:4px 0 14px; }
+        .profile-avatar-preview { width:78px; height:78px; border-radius:50%; object-fit:cover; border:3px solid rgba(0,210,255,.75); background:#0f172a; box-shadow:0 0 18px rgba(0,210,255,.22); }
+        .profile-avatar-actions { display:flex; flex-direction:column; gap:7px; align-items:flex-start; }
+        .profile-avatar-actions button, .profile-avatar-actions label { border:0; border-radius:8px; padding:7px 10px; font-size:.73rem; font-weight:800; cursor:pointer; background:#00d2ff; color:#07111f; }
+        .profile-avatar-actions .avatar-reset { background:#334155; color:#e2e8f0; }
+        .profile-avatar-note { display:block; color:#94a3b8; font-size:.68rem; max-width:230px; line-height:1.35; }
+        .leaderboard-row { display:flex; align-items:center; gap:10px; padding:10px; margin-bottom:8px; border-radius:12px; border:1px solid rgba(56,189,248,.2); background:rgba(15,23,42,.82); }
+        .leaderboard-rank { width:28px; flex:0 0 28px; text-align:center; font-weight:900; color:#facc15; }
+        .leaderboard-avatar { width:38px; height:38px; flex:0 0 38px; border-radius:50%; object-fit:cover; background:#334155; }
+        .leaderboard-copy { min-width:0; flex:1; }
+        .leaderboard-copy strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.83rem; }
+        .leaderboard-copy small { display:block; color:#94a3b8; font-size:.68rem; margin-top:3px; }
+        .leaderboard-value { color:#38bdf8; font-weight:900; font-size:.78rem; text-align:right; }
+        .daily-reward-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin:12px 0; }
+        .daily-reward-day { padding:9px 3px; border-radius:9px; text-align:center; background:rgba(30,41,59,.9); border:1px solid rgba(255,255,255,.08); }
+        .daily-reward-day.claimed { background:rgba(6,78,59,.35); border-color:rgba(16,185,129,.5); }
+        .daily-reward-day strong { display:block; color:#facc15; font-size:.75rem; }
+        .daily-reward-day small { display:block; color:#cbd5e1; font-size:.62rem; margin-top:4px; }
+        .daily-claim-btn { width:100%; border:0; border-radius:11px; padding:12px; color:#08111f; background:linear-gradient(135deg,#facc15,#f59e0b); font-weight:900; cursor:pointer; }
+        .daily-claim-btn:disabled { background:#334155; color:#94a3b8; cursor:not-allowed; }
+        .panel-info { padding:10px; border-radius:10px; background:rgba(15,23,42,.75); color:#cbd5e1; font-size:.75rem; line-height:1.5; }
+        @media(max-width:520px) { .daily-reward-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } .profile-avatar-wrap { align-items:flex-start; } }
+        .cmu-cloud-box label { display:block; color:#e9d5ff; font-size:.78rem; font-weight:800; margin-bottom:6px; }
+        .cmu-cloud-box textarea { width:100%; min-height:82px; resize:vertical; border-radius:8px; border:1px solid rgba(168,85,247,.4); background:#0b1220; color:#e2e8f0; padding:8px; font-size:11px; user-select:text; -webkit-user-select:text; }
+        .cmu-cloud-box button { margin-top:7px; width:100%; border:0; border-radius:8px; padding:9px; background:linear-gradient(135deg,#7e22ce,#a855f7); color:white; font-weight:800; cursor:pointer; }
+        .cmu-cloud-status { color:#cbd5e1; font-size:.7rem; line-height:1.45; margin-top:7px; }
+        #loading-screen { background:radial-gradient(ellipse at 50% 42%,#183451 0%,#080d1b 46%,#02040a 100%); overflow:hidden; }
+        #loading-screen:before { content:''; position:absolute; inset:-30%; background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,rgba(56,189,248,.08) 7.2deg 7.5deg,transparent 7.7deg 14deg); animation:cmuWarp 28s linear infinite; }
+        #loading-screen:after { content:'✦     ·       ✧          ·        ✦          ·      ✧'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; white-space:pre-wrap; letter-spacing:18px; font-size:1.8rem; color:rgba(191,219,254,.20); text-shadow:0 0 25px #38bdf8; animation:cmuStars 4s ease-in-out infinite alternate; pointer-events:none; }
+        #loading-screen > * { z-index:1; }
+        #pickaxe-actor { overflow:visible; transform-origin:55% 72%; will-change:transform; }
+        #pickaxe-actor .tool-glow { filter: drop-shadow(0 0 5px currentColor); }
+        .loader-rocket { filter:drop-shadow(0 0 24px rgba(0,210,255,.95)); }
+        .loader-title { text-shadow:0 0 12px rgba(0,210,255,.8),0 0 35px rgba(168,85,247,.5); }
+        @keyframes cmuWarp { to { transform:rotate(360deg) scale(1.2); } }
+        @keyframes cmuStars { from { opacity:.25; transform:scale(.92); } to { opacity:.7; transform:scale(1.08); } }
+        @media(max-width:520px) { .cmu-planet-scene { min-height:140px; gap:6px; } .cmu-planet-stage { width:108px; height:108px; flex-basis:108px; } .cmu-planet-orb { width:78px; height:78px; } .cmu-planet-info { padding-right:7px; } .cmu-planet-info small { font-size:.65rem; } .cmu-tool-action { padding:7px 8px; font-size:.67rem; } }
+
+        .btn-modal {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-cancel { background: #334155; color: #e2e8f0; }
+    </style>
+</head>
+<body>
+<!-- 1. OPENING LOADING SCREEN -->
+<div id="loading-screen">
+    <div class="loader-rocket">🚀</div>
+    <div class="loader-title">Thợ Mỏ Vũ Trụ</div>
+    <div class="loader-subtitle" id="loader-tip">Đang khởi động lò phản ứng nhiệt hạch...</div>
+    <div class="loader-bar-wrap">
+        <div class="loader-bar-fill" id="loader-bar"></div>
+    </div>
+    <div class="loader-percent" id="loader-percent">0%</div>
+</div>
+<!-- 2. HEADER WITH PLAYER LEVEL, SKILLS, PROFILE, SETTINGS & ACCOUNT -->
+<header>
+    <div class="header-left">
+        <div class="logo">🚀 Thợ Mỏ Vũ Trụ</div>
+
+        <!-- Level & EXP Bar -->
+        <div class="player-lv-box" title="Mỗi lần lên LV nhận ngay +3 Điểm Kỹ Năng (SP)">
+            <span class="lv-badge" id="player-lv">LV. 1</span>
+            <div class="xp-track">
+                <div class="xp-fill" id="player-xp-bar"></div>
+            </div>
+            <span class="xp-text" id="player-xp-text">0/100 XP</span>
+        </div>
+
+        <!-- Skill Points Counter -->
+        <div class="sp-pill" title="Dùng Điểm Kỹ Năng (SP) để mở khóa và nâng cấp 60 Skills">
+            🌟 Điểm KN: <span id="sp-count">0</span> SP
+        </div>
+
+        <div class="dark-matter-pill" title="Mỗi Vật Chất Tối tăng +10% tổng sản lượng">
+            🌌 <span id="dm-count">0</span> (+<span id="dm-bonus">0</span>%)
+        </div>
+    </div>
+
+    <div class="header-controls">
+        <button class="btn-icon" id="btn-toggle-language" type="button" title="Đổi ngôn ngữ">🌐 EN</button>
+        <button class="btn-icon" id="btn-open-profile">📊 Hồ Sơ</button>
+        <button class="btn-icon" id="btn-open-settings">⚙️ Cài Đặt</button>
+        <div id="account-auth-container">
+            <button class="btn-icon" id="btn-account-open" type="button">👤 Tài khoản</button>
+        </div>
+    </div>
+</header>
+<!-- 3. MAIN GAMEPLAY -->
+<div class="game-container">
+    <!-- Left Zone: Main Clicker -->
+    <section class="clicker-zone">
+        <div class="stats-box">
+            <div class="score-label">Kho Tinh Thể Vũ Trụ</div>
+            <div class="score-display" id="crystal-count">0</div>
+            <div class="sub-stats">
+                <div class="sub-stat-item">Mỗi nhát cúp: <span id="cpc-display">+1</span></div>
+                <div class="sub-stat-item">Tự động: <span id="cps-display">0</span>/giây</div>
+            </div>
+
+            <!-- Combo Overdrive Meter -->
+            <div class="overdrive-box">
+                <div class="overdrive-header">
+                    <span>🔥 Nhiệt Năng Mũi Khoan</span>
+                    <span class="overdrive-status" id="overdrive-text">Bình thường (x1)</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="overdrive-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cmu-planet-scene" id="cmu-planet-scene">
+            <div class="cmu-planet-stage">
+                <div class="cmu-planet-aura"></div>
+                <div class="cmu-planet-orbit"></div>
+                <div class="cmu-planet-orbit two"></div>
+                <div class="cmu-planet-orb" id="cmu-planet-orb"><span class="cmu-planet-emoji" id="cmu-planet-emoji">💎</span></div>
+            </div>
+            <div class="cmu-planet-info">
+                <strong id="cmu-scene-name">Trạm Mặt Trăng</strong>
+                <small id="cmu-scene-description">Căn cứ khai thác của bạn.</small>
+                <div class="cmu-building-list" id="cmu-building-list"><span class="cmu-building-chip">Chưa có trạm tự động</span></div>
+            </div>
+        </div>
+
+        <div class="asteroid-wrapper" id="asteroid-wrapper">
+            <div class="nebula-glow" id="nebula-glow"></div>
+            <button id="click-target" aria-label="Đập khai thác tinh thể">💎</button>
+
+            <!-- Pickaxe SVG (Swings smoothly on EVERY click!) -->
+            <svg id="pickaxe-actor" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="46" y="22" width="8" height="72" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2" transform="rotate(-45 50 50)"/>
+                <path d="M18 32 Q50 10 82 32 L76 42 Q50 24 24 42 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5" transform="rotate(-45 50 50)"/>
+                <polygon points="15,34 24,31 22,42" fill="#e0f2fe" transform="rotate(-45 50 50)"/>
+                <polygon points="85,34 76,31 78,42" fill="#e0f2fe" transform="rotate(-45 50 50)"/>
+                <circle cx="50" cy="26" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="2" transform="rotate(-45 50 50)"/>
+            </svg>
+
+            <div id="golden-meteor" title="Thiên Thạch Năng Lượng! Nhấn ngay!">☄️</div>
+        </div>
+
+        <!-- Planet Exploration Bar -->
+        <div class="planet-selector">
+            <div>
+                <span class="planet-name" id="planet-name">🪐 Trạm Mặt Trăng</span>
+                <span class="planet-bonus" id="planet-bonus">Hệ số tài nguyên: x1.0</span>
+            </div>
+            <button class="btn-planet" id="btn-next-planet">Khám phá (10K 💎)</button>
+        </div>
+    </section>
+
+    <!-- Right Zone: 5 Tabs (Trạm Khoáng, Nâng Cấp Cúp, 60 Skills, Thành Tựu, Chuyển Sinh) -->
+    <section class="shop-zone">
+        <div class="shop-tabs">
+            <button class="tab-btn active" data-tab="auto">🛰️ Trạm Khoáng</button>
+            <button class="tab-btn" data-tab="click">⛏️ Nâng Cúp</button>
+            <button class="tab-btn" data-tab="skills">⚡ 60 Skills <span class="tab-badge" id="tab-sp-badge">0</span></button>
+            <button class="tab-btn" data-tab="achievements">🏆 Thành Tựu</button>
+            <button class="tab-btn prestige-tab" data-tab="prestige">🌌 Chuyển Sinh</button>
+            <button class="tab-btn" data-tab="inventory">🧰 Dụng Cụ</button>
+            <button class="tab-btn" data-tab="daily">🎁 Hằng Ngày</button>
+            <button class="tab-btn" data-tab="leaderboard">🏆 BXH</button>
+        </div>
+
+        <!-- SP Info & Filter bar shown only in 60 Skills tab -->
+        <div class="skills-header-area" id="skills-header-area" style="display: none;">
+            <div class="sp-banner">
+                <span>🌟 Điểm Kỹ Năng hiện có: <strong id="banner-sp-count" style="color:#facc15;">0 SP</strong></span>
+                <span>Lên 1 LV = <strong>+3 SP</strong></span>
+            </div>
+            <div class="skills-filter-bar" id="skills-filter-bar">
+                <button class="filter-chip active" data-filter="all">Tất cả (60)</button>
+                <button class="filter-chip" data-filter="click">⛏️ Sức Mạnh Cúp</button>
+                <button class="filter-chip" data-filter="auto">🤖 Tăng Tốc Tự Động</button>
+                <button class="filter-chip" data-filter="crit">💥 Chí Mạng & Nhiệt</button>
+                <button class="filter-chip" data-filter="special">✨ Tinh Thông Vũ Trụ</button>
+            </div>
+        </div>
+
+        <div class="upgrade-list" id="upgrade-list">
+            <!-- Rendered dynamically -->
+        </div>
+    </section>
+</div>
+<!-- Toast Notification -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-label="Thông báo. Nhấn hoặc chạm để đóng" tabindex="0" title="Nhấn hoặc chạm để đóng thông báo">Thông báo</div>
+<!-- MODAL: SETTINGS -->
+<div class="modal-overlay" id="settings-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>⚙️ Cài Đặt</h3>
+            <button class="btn-close-modal" data-close="settings-modal">✖</button>
+        </div>
+        <div class="setting-row">
+            <span>🎵 Nhạc nền không gian (BGM)</span>
+            <input type="checkbox" id="set-bgm-toggle" checked style="width:20px;height:20px;accent-color:#00d2ff;">
+        </div>
+        <div class="setting-row">
+            <span>🔊 Âm lượng nhạc nền</span>
+            <input type="range" id="set-bgm-vol" min="0" max="100" value="40">
+        </div>
+        <div class="setting-row">
+            <span>⛏️ Hiệu ứng âm thanh (SFX)</span>
+            <input type="checkbox" id="set-sfx-toggle" checked style="width:20px;height:20px;accent-color:#00d2ff;">
+        </div>
+        <div class="setting-row">
+            <span>✨ Hiệu ứng hạt & tia lửa</span>
+            <input type="checkbox" id="set-particles-toggle" checked style="width:20px;height:20px;accent-color:#00d2ff;">
+        </div>
+        <div class="client-id-box">
+            <strong style="display:block;color:#38bdf8;font-size:.78rem;">☁️ Lưu tài khoản & tiến trình</strong>
+            <div class="cmu-cloud-status" id="cmu-cloud-status">Đang kiểm tra kết nối Firebase...</div>
+            <div class="account-auth-note">Tài nguyên, cấp độ, kỹ năng, dụng cụ, hành tinh và phần thưởng sẽ được lưu trong Firestore theo UID của tài khoản. Dữ liệu vẫn còn khi chủ game cập nhật phiên bản HTML.</div>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:space-between;gap:10px;">
+            <button class="btn-modal btn-cancel" id="btn-manual-save" style="flex:1;">💾 Lưu Ngay</button>
+        </div>
+    </div>
+</div>
+<!-- MODAL: ACCOUNT SIGN UP / LOGIN -->
+<div class="modal-overlay" id="account-modal">
+    <div class="modal-box" style="max-width:460px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;">
+        <div class="modal-header">
+            <h3>👤 Tài Khoản Thợ Mỏ</h3>
+            <button class="btn-close-modal" data-close="account-modal">✖</button>
+        </div>
+        <div id="account-forms-panel">
+            <div class="account-mode-switch">
+                <button type="button" id="account-mode-login" class="active">Đăng nhập</button>
+                <button type="button" id="account-mode-signup">Tạo tài khoản</button>
+            </div>
+            <form id="account-login-form" class="account-form">
+                <div><label for="account-login-email">Gmail thật</label><input id="account-login-email" type="email" autocomplete="username" placeholder="tenban@gmail.com" required></div>
+                <div><label for="account-login-password">Mật khẩu</label><input id="account-login-password" type="password" autocomplete="current-password" minlength="8" placeholder="Nhập mật khẩu" required></div>
+                <button type="submit" id="account-login-submit">Đăng nhập</button>
+                <p class="account-auth-note">Chỉ chấp nhận địa chỉ @gmail.com. Tài khoản cần xác minh email để bật lưu Cloud.</p>
+            </form>
+            <form id="account-signup-form" class="account-form" style="display:none;">
+                <div><label for="account-signup-email">Gmail thật</label><input id="account-signup-email" type="email" autocomplete="email" placeholder="tenban@gmail.com" required></div>
+                <div><label for="account-signup-password">Mật khẩu (ít nhất 8 ký tự)</label><input id="account-signup-password" type="password" autocomplete="new-password" minlength="8" placeholder="Tạo mật khẩu mới" required></div>
+                <div><label for="account-signup-gender">Giới tính</label><select id="account-signup-gender"><option value="Không muốn tiết lộ">Không muốn tiết lộ</option><option value="Nam">Nam</option><option value="Nữ">Nữ</option><option value="Khác">Khác</option></select></div>
+                <div><label for="account-signup-age">Tuổi</label><input id="account-signup-age" type="number" min="13" max="120" step="1" placeholder="Từ 13 tuổi trở lên" required></div>
+                <label style="display:flex;align-items:flex-start;gap:8px;font-weight:500;"><input id="account-signup-consent" type="checkbox" required style="width:17px;min-height:17px;flex:0 0 17px;margin-top:2px;">Tôi xác nhận mình từ 13 tuổi trở lên và đồng ý lưu email, tuổi, giới tính (nếu cung cấp) riêng tư để quản lý tài khoản.</label>
+                <button type="submit" id="account-signup-submit">Tạo tài khoản</button>
+                <p class="account-auth-note">Firebase gửi email xác minh đến Gmail của bạn. Mật khẩu được Firebase Authentication xử lý; game không lưu hoặc đọc mật khẩu. Giới tính có thể để “Không muốn tiết lộ”.</p>
+            </form>
+        </div>
+        <div id="account-verify-panel" style="display:none;">
+            <div class="account-status-box" id="account-verify-message">Hãy xác minh Gmail để bật lưu Cloud.</div>
+            <button type="button" class="account-action" id="account-resend-verification">📧 Gửi lại email xác minh</button>
+            <button type="button" class="account-action" id="account-refresh-verification" style="margin-top:8px;background:#a7f3d0;">✅ Tôi đã xác minh – Kiểm tra</button>
+            <button type="button" class="account-action" id="account-verify-logout" style="margin-top:8px;background:#334155;color:#e2e8f0;">Đăng xuất</button>
+        </div>
+        <div id="account-signed-panel" style="display:none;">
+            <div class="account-status-box" id="account-signed-details"></div>
+            <p class="account-private-note">Email, tuổi và giới tính chỉ nằm trong hồ sơ riêng tư của tài khoản. BXH không hiển thị những thông tin này.</p>
+            <button type="button" class="account-action" id="account-logout">Đăng xuất</button>
+        </div>
+        <div class="account-status-box" id="account-general-status" style="display:none;"></div>
+    </div>
+</div>
+<!-- MODAL: PLAYER PROFILE -->
+<div class="modal-overlay" id="profile-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>📊 Hồ Sơ Thợ Mỏ Vũ Trụ</h3>
+            <button class="btn-close-modal" data-close="profile-modal">✖</button>
+        </div>
+        <div class="profile-avatar-wrap" id="profile-avatar-controls" style="display:none;">
+            <img class="profile-avatar-preview" id="prof-avatar-preview" alt="Ảnh đại diện tài khoản">
+            <div class="profile-avatar-actions">
+                <label for="prof-avatar-file">🖼️ Đổi ảnh đại diện</label>
+                <input type="file" id="prof-avatar-file" accept="image/*" style="display:none;">
+                <button type="button" class="avatar-reset" id="prof-avatar-reset">Xóa ảnh tùy chỉnh</button>
+                <span class="profile-avatar-note">Chỉ tài khoản đã đăng nhập và xác minh Gmail mới đổi được ảnh. Ảnh được thu nhỏ trước khi lưu.</span>
+            </div>
+        </div>
+        <div style="text-align:center;margin-bottom:12px;">
+            <div style="font-size:1.05rem;font-weight:800;color:#f8fafc;" id="prof-user-name">Thợ Mỏ Khách</div>
+            <div style="font-size:.8rem;color:#38bdf8;" id="prof-rank-title">Cấp độ 1 • Trạm Mặt Trăng</div>
+            <div style="font-size:.72rem;color:#94a3b8;margin-top:4px;" id="prof-account-details">Đang chơi ở chế độ khách</div>
+        </div>
+        <div class="profile-grid">
+            <div class="stat-card">
+                <div class="stat-card-val" id="prof-playtime">00:00:00</div>
+                <div class="stat-card-lbl">⏱️ Thời gian chơi</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-val" id="prof-clicks">0</div>
+                <div class="stat-card-lbl">👆 Tổng số lần Click</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-val" id="prof-total-crystals">0</div>
+                <div class="stat-card-lbl">💎 Tổng tinh thể đào được</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-val" id="prof-skills-learned">0/60</div>
+                <div class="stat-card-lbl">⚡ Kỹ năng đã mở khóa</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-val" id="prof-achievements">0/14</div>
+                <div class="stat-card-lbl">🏆 Thành tựu đạt được</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-val" id="prof-prestiges">0</div>
+                <div class="stat-card-lbl">🌌 Số lần Chuyển Sinh</div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    // LOADING FAILSAFE: start before Firebase, audio, or UI initialization.
+    // This prevents a startup exception from trapping the player behind the overlay.
+    try {
+        runOpeningLoader(); // Function declaration is hoisted and only touches the loading-screen elements.
+    } catch (loadingStartError) {
+        console.error('Không thể khởi chạy màn hình tải:', loadingStartError);
+        const emergencyLoadingScreen = document.getElementById('loading-screen');
+        if (emergencyLoadingScreen) emergencyLoadingScreen.classList.add('hidden');
+    }
+    // =========================================================================
+    // ANTI-ZOOM PROTECTION FOR MOBILE RAPID TAPPING (iOS Safari & Android)
+    // =========================================================================
+    let lastTouchEndTime = 0;
+    document.addEventListener('touchend', function(event) {
+        const now = Date.now();
+        // Prevent browser double-tap zoom when tapping rapidly
+        if (now - lastTouchEndTime <= 350) {
+            // Allow normal clicks on buttons/cards while blocking native double-tap zoom
+            if (event.cancelable) {
+                event.preventDefault();
+            }
+            const target = event.target.closest('button, .upgrade-card, .tab-btn, .filter-chip, #golden-meteor');
+            if (target && typeof target.click === 'function') {
+                target.click();
+            }
+        }
+        lastTouchEndTime = now;
+    }, { passive: false });
+
+    // Prevent pinch-to-zoom gestures on iOS Safari
+    document.addEventListener('gesturestart', function(e) {
+        e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('gesturechange', function(e) {
+        e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('gestureend', function(e) {
+        e.preventDefault();
+    }, { passive: false });
+
+    // =========================================================================
+    // CẤU HÌNH CHỦ GAME: Firebase Web App config (không phải mật khẩu/secret).
+    // Firebase Console > Project settings > Your apps > Web app.
+    // Bật Authentication > Sign-in method > Email/Password và tạo Firestore Database.
+    const DEFAULT_FIREBASE_CONFIG = { 
+  apiKey : "AIzaSyDqn4PoMDjinhVoQVS_6xSVFIIWAQlQXRk" , 
+  authDomain : "mine-moon-clicker.firebaseapp.com" , 
+  projectId : "mine-moon-clicker" , 
+  storageBucket : "mine-moon-clicker.firebasestorage.app" , 
+  messagingSenderId : "828407833890" , 
+  appId : "1:828407833890:web:c1a78d5aefc39e241b317b" , 
+  measurementId : "G-TYVGX6EKW5" 
+};
+    /*
+      FIRESTORE RULES (Firebase Console > Firestore Database > Rules):
+      rules_version = '2';
+      service cloud.firestore {
+        match /databases/{database}/documents {
+          // Hồ sơ riêng tư và gameState: chỉ đúng chủ tài khoản mới được đọc/ghi.
+          match /users/{userId} {
+            allow read, create, update: if request.auth != null && request.auth.uid == userId;
+            allow delete: if false;
+          }
+          // BXH chỉ chứa tên hiển thị ngẫu nhiên, avatar, cấp độ và thành tích.
+          // Không ghi email, mật khẩu, tuổi hoặc giới tính vào collection này.
+          match /leaderboard/{userId} {
+            allow read: if true;
+            allow create, update: if request.auth != null && request.auth.uid == userId;
+            allow delete: if false;
+          }
+        }
+      }
+      Lưu ý: BXH client-side phù hợp game cá nhân/giải trí, không chống gian lận bằng DevTools.
+    */
+
+    // --- 1. GENERATE 50 UNIQUE SKILLS WITH SKILL POINT (SP) COSTS & MAX LEVELS ---
+    function generate50Skills() {
+        const categories = [
+            { type: 'click', icons: ['⛏️', '🔨', '🪓', '🗡️', '🔱'], desc: 'Tăng sức mạnh đập tinh thể' },
+            { type: 'auto', icons: ['🤖', '⚙️', '🔋', '🛰️', '🛸'], desc: 'Tăng sản lượng trạm tự động' },
+            { type: 'crit', icons: ['💥', '🔥', '⚡', '☄️', '🌟'], desc: 'Tăng tỷ lệ đập chí mạng x3' },
+            { type: 'special', icons: ['🧬', '🔮', '🌌', '⚛️', '👑'], desc: 'Khuếch đại toàn bộ tài nguyên vũ trụ' }
+        ];
+
+        const skillNames = [
+            "Lưỡi Cúp Titan", "Mũi Khoan Siêu Âm", "Cảm Biến Quặng", "Pin Mặt Trời Mini", "Tia Lửa Hồ Quang",
+            "Tay Cầm Trợ Lực", "Bánh Răng Hợp Kim", "Nhiệt Luyện Nhanh", "Mắt Thần Dò Mỏ", "Bụi Sao Cô Đặc",
+            "Cúp Plasma Xanh", "Bộ Lọc Từ Trường", "Xung Điện Cao Áp", "Robot Phân Loại", "Hấp Thụ Trọng Lực",
+            "Mũi Khoan Kim Cương", "Lò Phản Ứng Phụ", "Bùng Nổ Nhiệt Năng", "Vệ Tinh Định Vị", "Tinh Thể Cộng Hưởng",
+            "Cúp Phản Vật Chất", "Mạng Lưới Drone", "Sóng Xung Kích", "Trạm Tiếp Nhiên Liệu", "Khuếch Đại Lượng Tử",
+            "Lưỡi Hái Thiên Thạch", "Động Cơ Ion Kép", "Bão Từ Vũ Trụ", "Cổng Dịch Chuyển Nhỏ", "Mật Mã Không Gian",
+            "Cúp Lõi Sao Chổi", "Nhà Máy Nano", "Phá Vỡ Nguyên Tử", "Hạm Đội Khai Thác", "Trường Lực Vĩnh Cửu",
+            "Búa Thần Sấm Sét", "Siêu Máy Tính AI", "Nhiệt Hạch Cực Đại", "Vòng Xoáy Hố Đen", "Hào Quang Thiên Hà",
+            "Cúp Ánh Sáng Trắng", "Trí Tuệ Nhân Tạo Lõi", "Vụ Nổ Siêu Tân Tinh", "Đế Chế Liên Hành Tinh", "Bản Nguyên Vũ Trụ",
+            "Thần Khí Khai Thiên", "Ma Trận Vô Cực", "Quá Tải Tuyệt Đối", "Chúa Tể Tinh Vân", "Quyền Năng Sáng Thế"
+        ];
+
+        const skills = [];
+        for (let i = 0; i < 50; i++) {
+            const cat = categories[i % 4];
+            const tier = Math.floor(i / 10) + 1;
+            const maxLevel = Math.max(5, 16 - (tier * 2));
+            const baseSpCost = tier;
+            const reqLevel = i === 0 ? 1 : Math.floor(i * 0.6) + 1;
+            const icon = cat.icons[i % cat.icons.length];
+
+            let bonusValue = 0;
+            let detailText = '';
+            if (cat.type === 'click') {
+                bonusValue = Math.ceil(Math.pow(1.32, i) * 2);
+                detailText = `+${formatNumber(bonusValue)} tinh thể/nhát`;
+            } else if (cat.type === 'auto') {
+                bonusValue = Number((Math.pow(1.30, i) * 1.2).toFixed(1));
+                detailText = `+${formatNumber(bonusValue)} tinh thể/giây`;
+            } else if (cat.type === 'crit') {
+                bonusValue = 2.0;
+                detailText = `+2% tỷ lệ chí mạng x3`;
+            } else {
+                bonusValue = 5;
+                detailText = `+5% tổng sản lượng`;
+            }
+
+            skills.push({
+                id: `skill_${i + 1}`,
+                index: i + 1,
+                name: `#${i + 1} ${skillNames[i]}`,
+                category: cat.type,
+                icon: icon,
+                baseSpCost: baseSpCost,
+                reqLevel: reqLevel,
+                bonusValue: bonusValue,
+                count: 0,
+                maxLevel: maxLevel,
+                desc: `${cat.desc} (${detailText})`
+            });
+        }
+        return skills;
+    }
+
+    // 10 kỹ năng cao cấp mới (51-60), dành cho giai đoạn cuối game.
+    function generateExtraSkills() {
+        const data = [
+            ['skill_51','#51 Lưỡi Cắt Sao Lùn','click','🗡️',32000,42,12,85000,'Tăng mạnh tinh thể mỗi nhát'],
+            ['skill_52','#52 Động Cơ Drone Hạt Nhân','auto','☢️',12,44,12,18000,'Tăng sản lượng tự động'],
+            ['skill_53','#53 Mắt Bão Chí Mạng','crit','🎯',3,46,10,3,'Tăng thêm 3% chí mạng mỗi cấp'],
+            ['skill_54','#54 Mạng Lưới Lượng Tử','special','🕸️',8,48,10,9,'Tăng 9% tổng sản lượng mỗi cấp'],
+            ['skill_55','#55 Búa Phá Vỡ Thiên Thạch','click','🔨',125000,50,10,320000,'Tăng sức mạnh khai thác'],
+            ['skill_56','#56 Lò Phản Ứng Dị Thường','auto','⚛️',65,53,10,95000,'Tăng sản lượng tự động'],
+            ['skill_57','#57 Cộng Hưởng Hố Đen','special','🌀',12,56,10,14,'Tăng 14% tổng sản lượng mỗi cấp'],
+            ['skill_58','#58 Xung Kích Siêu Tân Tinh','crit','💥',4,59,9,4,'Tăng thêm 4% chí mạng mỗi cấp'],
+            ['skill_59','#59 Máy Khai Thác Đa Vũ Trụ','auto','🌌',280,62,9,450000,'Tăng sản lượng tự động cực lớn'],
+            ['skill_60','#60 Quyền Năng Sáng Thế II','special','👑',18,66,8,22,'Tăng 22% tổng sản lượng mỗi cấp']
+        ];
+        return data.map(([id,name,category,icon,baseSpCost,reqLevel,maxLevel,bonusValue,desc],i) => ({
+            id, index:51+i, name, category, icon, baseSpCost, reqLevel, maxLevel, bonusValue, count:0, desc
+        }));
+    }
+
+    // --- ADD-ON: CÁC DỤNG CỤ KHAI THÁC CÓ THỂ MUA & TRANG BỊ ---
+    const cmuTools = [
+        { id: 'starter_drill', name: 'Máy Khoan Cơ Bản', icon: '⛏️', cost: 0, multiplier: 1, desc: 'Dụng cụ khởi đầu. Sức mạnh khai thác x1.' },
+        { id: 'steel_pick', name: 'Cúp Hợp Kim', icon: '🔨', cost: 1000, multiplier: 1.5, desc: 'Tăng 50% sức mạnh mỗi lần khai thác.' },
+        { id: 'plasma_drill', name: 'Máy Khoan Plasma', icon: '⚡', cost: 18000, multiplier: 2.5, desc: 'Tăng 150% sức mạnh khai thác.' },
+        { id: 'quantum_extractor', name: 'Máy Tách Lượng Tử', icon: '💠', cost: 240000, multiplier: 5, desc: 'Sức mạnh khai thác x5.' },
+        { id: 'star_core_cutter', name: 'Máy Cắt Lõi Sao', icon: '🌟', cost: 4200000, multiplier: 10, desc: 'Sức mạnh khai thác x10.' },
+        { id: 'nebula_harvester', name: 'Máy Gặt Tinh Vân', icon: '🌌', cost: 65000000, multiplier: 20, desc: 'Sức mạnh khai thác x20.' },
+        { id: 'pulsar_lance', name: 'Thương Xung Sao Neutron', icon: '🔱', cost: 420000000, multiplier: 38, desc: 'Mũi thương năng lượng tăng sức mạnh khai thác x38.' },
+        { id: 'void_hammer', name: 'Búa Đập Hư Không', icon: '🪐', cost: 6800000000, multiplier: 75, desc: 'Búa trọng lực tăng sức mạnh khai thác x75.' },
+        { id: 'cosmic_singularity', name: 'Máy Cắt Điểm Kỳ Dị', icon: '🕳️', cost: 95000000000, multiplier: 150, desc: 'Công cụ tối thượng tăng sức mạnh khai thác x150.' }
+    ];
+
+    // --- 2. DEFAULT STATE ---
+    const defaultState = {
+        crystals: 0,
+        totalCrystalsEarned: 0,
+        clickPower: 1,
+        darkMatter: 0,
+        prestigeCount: 0,
+        planetIndex: 0,
+        // Level, XP & Skill Points (3 SP per Level Up!)
+        level: 1,
+        xp: 0,
+        skillPoints: 0,
+        // Profile Stats
+        totalClicks: 0,
+        playTimeSeconds: 0,
+        customAvatar: '',
+        dailyRewardLastClaim: null,
+        dailyRewardStreak: 0,
+        dailyRewardTotalClaims: 0,
+        ownedTools: ['starter_drill'],
+        equippedToolId: 'starter_drill',
+        // Settings
+        settings: {
+            bgmEnabled: true,
+            bgmVolume: 0.35,
+            sfxEnabled: true,
+            particlesEnabled: true,
+            language: 'vi'
+        },
+        autoUpgrades: [
+            { id: 'drone', name: 'Robot Khoan Mini', icon: '🤖', baseCost: 15, cps: 0.6, count: 0, maxLevel: 30, desc: 'Tự động đục đá trên tiểu hành tinh' },
+            { id: 'rover', name: 'Xe Tự Hành Mặt Trăng', icon: '🚜', baseCost: 110, cps: 3.5, count: 0, maxLevel: 25, desc: 'Thu gom quặng quý trên bề mặt' },
+            { id: 'satellite', name: 'Vệ Tinh Bắn Laser', icon: '🛰️', baseCost: 600, cps: 16, count: 0, maxLevel: 25, desc: 'Chiếu tia nhiệt tách tinh thể từ quỹ đạo' },
+            { id: 'shuttle', name: 'Tàu Vận Tải Không Gian', icon: '🚀', baseCost: 2600, cps: 65, count: 0, maxLevel: 20, desc: 'Chở khoáng sản từ vành đai thiên thạch' },
+            { id: 'station', name: 'Trạm Vũ Trụ Khai Khoáng', icon: '🛸', baseCost: 13500, cps: 280, count: 0, maxLevel: 20, desc: 'Căn cứ lọc tinh thể quy mô lớn' },
+            { id: 'dyson', name: 'Vòng Năng Lượng Mặt Trời', icon: '☀️', baseCost: 70000, cps: 1300, count: 0, maxLevel: 15, desc: 'Hấp thụ năng lượng sao để tạo vật chất' },
+            { id: 'wormhole', name: 'Cổng Không Gian Đa Vũ Trụ', icon: '🌌', baseCost: 380000, cps: 6500, count: 0, maxLevel: 15, desc: 'Khai thác tài nguyên từ các thiên hà xa xôi' },
+            { id: 'antimatter_array', name: 'Mảng Thu Năng Lượng Phản Vật Chất', icon: '🧿', baseCost: 7500000, cps: 28000, count: 0, maxLevel: 12, desc: 'Thu gom phản vật chất từ vùng không gian sâu' },
+            { id: 'singularity_forge', name: 'Lò Rèn Điểm Kỳ Dị', icon: '🕳️', baseCost: 95000000, cps: 145000, count: 0, maxLevel: 10, desc: 'Nén vật chất thành tinh thể siêu đậm đặc' }
+        ],
+        clickUpgrades: [
+            { id: 'pickaxe_1', name: 'Lưỡi Cúp Titan', icon: '⛏️', baseCost: 45, bonus: 1, count: 0, maxLevel: 25, desc: 'Tăng +1 tinh thể mỗi nhát đập' },
+            { id: 'pickaxe_2', name: 'Mũi Khoan Plasma', icon: '⚡', baseCost: 280, bonus: 6, count: 0, maxLevel: 20, desc: 'Tăng +6 tinh thể mỗi nhát đập' },
+            { id: 'pickaxe_3', name: 'Cúp Phản Vật Chất', icon: '💠', baseCost: 1750, bonus: 28, count: 0, maxLevel: 15, desc: 'Tăng +28 tinh thể mỗi nhát đập' },
+            { id: 'pickaxe_4', name: 'Găng Tay Hấp Dẫn', icon: '🧤', baseCost: 9500, bonus: 135, count: 0, maxLevel: 15, desc: 'Tăng +135 tinh thể mỗi nhát đập' },
+            { id: 'pickaxe_5', name: 'Lõi Năng Lượng Sao Nơ-tron', icon: '⚛️', baseCost: 55000, bonus: 720, count: 0, maxLevel: 10, desc: 'Tăng +720 tinh thể mỗi nhát đập' },
+            { id: 'pickaxe_6', name: 'Búa Sao Chổi', icon: '☄️', baseCost: 480000, bonus: 6200, count: 0, maxLevel: 12, desc: 'Tăng +6.200 tinh thể mỗi nhát đập' },
+            { id: 'pickaxe_7', name: 'Lõi Phá Vỡ Hư Không', icon: '🕳️', baseCost: 5200000, bonus: 42000, count: 0, maxLevel: 10, desc: 'Tăng +42.000 tinh thể mỗi nhát đập' }
+        ],
+        skills: [...generate50Skills(), ...generateExtraSkills()],
+        unlockedAchievements: []
+    };
+
+    const planets = [
+        { name: 'Trạm Mặt Trăng', emoji: '💎', mult: 1.0, cost: 0, color: '#00d2ff' },
+        { name: 'Hỏa Tinh Đỏ', emoji: '🔴', mult: 1.5, cost: 10000, color: '#f97316' },
+        { name: 'Vành Đai Thổ Tinh', emoji: '🪐', mult: 2.2, cost: 85000, color: '#eab308' },
+        { name: 'Hành Tinh Băng Giá', emoji: '❄️', mult: 3.5, cost: 600000, color: '#38bdf8' },
+        { name: 'Lõi Tinh Vân Tím', emoji: '🔮', mult: 5.5, cost: 4500000, color: '#c084fc' },
+        { name: 'Tinh Cầu Cổ Đại', emoji: '🪬', mult: 8.5, cost: 48000000, color: '#34d399' },
+        { name: 'Hố Đen Vĩnh Hằng', emoji: '🕳️', mult: 13, cost: 650000000, color: '#a78bfa' },
+        { name: 'Thiên Hà Pha Lê', emoji: '💠', mult: 21, cost: 12500000000, color: '#67e8f9' }
+    ];
+
+    const achievementsList = [
+        { id: 'click_1', name: 'Nhát Cúp Đầu Tiên', desc: 'Nhấn khai thác 1 lần', check: s => s.totalClicks >= 1 },
+        { id: 'click_100', name: 'Thợ Mỏ Chăm Chỉ', desc: 'Đạt 100 lần nhấn khai thác', check: s => s.totalClicks >= 100 },
+        { id: 'click_1000', name: 'Bàn Tay Thép', desc: 'Đạt 1.000 lần nhấn khai thác', check: s => s.totalClicks >= 1000 },
+        { id: 'lv_2', name: 'Khởi Đầu Tiềm Năng', desc: 'Đạt LV. 2 và nhận 3 Điểm Kỹ Năng đầu tiên', check: s => s.level >= 2 },
+        { id: 'lv_10', name: 'Chuyên Gia Khai Khoáng', desc: 'Đạt cấp độ nhân vật LV. 10', check: s => s.level >= 10 },
+        { id: 'crys_10k', name: 'Triệu Phú Tinh Thể', desc: 'Tích lũy tổng 10.000 tinh thể', check: s => s.totalCrystalsEarned >= 10000 },
+        { id: 'crys_1m', name: 'Tài Phiệt Vũ Trụ', desc: 'Tích lũy tổng 1.000.000 tinh thể', check: s => s.totalCrystalsEarned >= 1000000 },
+        { id: 'skill_5', name: 'Học Giả Không Gian', desc: 'Mở khóa ít nhất 5 kỹ năng khác nhau', check: s => s.skills.filter(k => k.count > 0).length >= 5 },
+        { id: 'skill_20', name: 'Bậc Thầy Kỹ Năng', desc: 'Mở khóa ít nhất 20 kỹ năng khác nhau', check: s => s.skills.filter(k => k.count > 0).length >= 20 },
+        { id: 'planet_2', name: 'Nhà Du Hành Vũ Trụ', desc: 'Mở khóa Hỏa Tinh Đỏ', check: s => s.planetIndex >= 1 },
+        { id: 'prestige_1', name: 'Vượt Qua Thực Tại', desc: 'Thực hiện Chuyển Sinh lần đầu', check: s => s.prestigeCount >= 1 },
+        { id: 'account_registered', name: 'Thợ Mỏ Có Tài Khoản', desc: 'Tạo và xác minh tài khoản Gmail', check: s => !!cmuAccountUser?.emailVerified },
+        { id: 'daily_7', name: 'Điểm Danh Bền Bỉ', desc: 'Nhận phần thưởng hằng ngày 7 lần', check: s => (s.dailyRewardTotalClaims || 0) >= 7 },
+        { id: 'planet_8', name: 'Kẻ Chinh Phục Thiên Hà', desc: 'Mở khóa Thiên Hà Pha Lê', check: s => s.planetIndex >= 7 }
+    ];
+
+    let state = JSON.parse(JSON.stringify(defaultState));
+    let currentTab = 'auto';
+    let currentSkillFilter = 'all';
+
+    // Overdrive / Heat Combo State
+    let heat = 0;
+    let isOverdrive = false;
+    let overdriveTimer = 0;
+
+    // --- 3. FIREBASE EMAIL/PASSWORD ACCOUNTS + CLOUD SAVE ---
+    // Gmail phải được xác minh qua email. Mật khẩu không được lưu trong state/Firestore.
+    let cmuFirebaseApp = null;
+    let cmuFirebaseAuth = null;
+    let cmuFirestore = null;
+    let cmuCloudReady = false;
+    let cmuCloudLoading = false;
+    let cmuCloudSaveTimer = null;
+    let cmuFirebaseListenerAdded = false;
+    let cmuAccountUser = null;
+    let cmuAccountProfile = null; // private profile (age/gender/email), never sent to leaderboard.
+    let cmuLoadedAccountUid = null;
+    let cmuHandlingAccountUid = null;
+    let cmuPendingAccountProfile = null;
+    const CMU_FIREBASE_VERSION = '13.4.0';
+
+    function cmuIsFirebaseConfigReady(config) {
+        return !!(config && config.apiKey && config.projectId && config.appId && config.authDomain &&
+            !String(config.apiKey).includes('PASTE_') && !String(config.projectId).includes('YOUR_PROJECT_ID') &&
+            !String(config.appId).includes('PASTE_'));
+    }
+
+    function cmuGetConfiguredFirebase() {
+        return cmuIsFirebaseConfigReady(DEFAULT_FIREBASE_CONFIG) ? DEFAULT_FIREBASE_CONFIG : null;
+    }
+
+    function cmuLoadExternalScript(src) {
+        return new Promise((resolve, reject) => {
+            const existing = [...document.scripts].find(script => script.src === src);
+            if (existing) {
+                if (window.firebase) return resolve();
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', () => reject(new Error('Không tải được Firebase SDK.')), { once: true });
+                return;
+            }
+            const script = document.createElement('script');
+            script.src = src;
+            script.onload = resolve;
+            script.onerror = () => reject(new Error('Không tải được Firebase SDK. Kiểm tra Internet.'));
+            document.head.appendChild(script);
+        });
+    }
+
+    function cmuMergeCloudState(saved) {
+        if (!saved || typeof saved !== 'object') return;
+        const merged = JSON.parse(JSON.stringify(defaultState));
+        Object.keys(saved).forEach(key => {
+            // Ignore identity fields from earlier builds; credentials/profile are stored separately.
+            if (['autoUpgrades', 'clickUpgrades', 'skills', 'googleUser', 'accountUser'].includes(key)) return;
+            if (key === 'settings') merged.settings = { ...merged.settings, ...(saved.settings || {}) };
+            else merged[key] = saved[key];
+        });
+        ['autoUpgrades', 'clickUpgrades', 'skills'].forEach(key => {
+            if (!Array.isArray(saved[key])) return;
+            merged[key].forEach(item => {
+                const fromCloud = saved[key].find(entry => entry.id === item.id);
+                if (fromCloud && Number.isFinite(Number(fromCloud.count))) {
+                    item.count = Math.max(0, Math.min(item.maxLevel, Number(fromCloud.count)));
+                }
+            });
+        });
+        if (!Array.isArray(merged.ownedTools)) merged.ownedTools = ['starter_drill'];
+        if (!merged.ownedTools.includes('starter_drill')) merged.ownedTools.unshift('starter_drill');
+        if (!cmuTools.some(tool => tool.id === merged.equippedToolId) || !merged.ownedTools.includes(merged.equippedToolId)) {
+            merged.equippedToolId = 'starter_drill';
+        }
+        merged.planetIndex = Math.max(0, Math.min(planets.length - 1, Number(merged.planetIndex) || 0));
+        state = merged;
+    }
+
+    function cmuAccountErrorMessage(error) {
+        const code = error?.code || '';
+        const messages = {
+            'auth/email-already-in-use': 'Gmail này đã có tài khoản. Hãy chuyển sang Đăng nhập.',
+            'auth/invalid-email': 'Địa chỉ Gmail không hợp lệ.',
+            'auth/weak-password': 'Mật khẩu quá yếu. Hãy dùng ít nhất 8 ký tự.',
+            'auth/user-not-found': 'Không tìm thấy tài khoản này.',
+            'auth/wrong-password': 'Mật khẩu không đúng.',
+            'auth/invalid-credential': 'Gmail hoặc mật khẩu không đúng.',
+            'auth/too-many-requests': 'Bạn thao tác quá nhiều lần. Hãy thử lại sau.',
+            'auth/network-request-failed': 'Lỗi mạng. Hãy kiểm tra kết nối Internet.',
+            'auth/operation-not-allowed': 'Chủ game chưa bật Email/Password trong Firebase Authentication.',
+            'auth/requires-recent-login': 'Hãy đăng nhập lại rồi thử lại.'
+        };
+        return messages[code] || error?.message || 'Đã xảy ra lỗi tài khoản. Hãy kiểm tra cấu hình Firebase.';
+    }
+
+    function cmuIsGmailAddress(email) {
+        return /^[a-z0-9._%+-]+@gmail\.com$/i.test(String(email || '').trim());
+    }
+
+    function cmuSetAccountMode(mode) {
+        const isSignup = mode === 'signup';
+        document.getElementById('account-login-form').style.display = isSignup ? 'none' : 'flex';
+        document.getElementById('account-signup-form').style.display = isSignup ? 'flex' : 'none';
+        document.getElementById('account-mode-login').classList.toggle('active', !isSignup);
+        document.getElementById('account-mode-signup').classList.toggle('active', isSignup);
+    }
+
+    function cmuRenderAccountUI() {
+        const container = document.getElementById('account-auth-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.id = 'btn-account-open';
+        if (cmuAccountUser?.emailVerified) {
+            button.className = 'account-user-pill';
+            button.textContent = `👤 ${cmuAccountUser.email}`;
+            button.title = `Tài khoản: ${cmuAccountUser.email}`;
+        } else if (cmuAccountUser) {
+            button.className = 'btn-icon';
+            button.textContent = '📧 Xác minh Gmail';
+        } else {
+            button.className = 'btn-icon';
+            button.textContent = '👤 Đăng nhập';
+        }
+        button.addEventListener('click', () => {
+            cmuRenderAccountModal();
+            openModal('account-modal');
+        });
+        container.appendChild(button);
+    }
+
+    function cmuRenderAccountModal() {
+        const forms = document.getElementById('account-forms-panel');
+        const verify = document.getElementById('account-verify-panel');
+        const signed = document.getElementById('account-signed-panel');
+        const general = document.getElementById('account-general-status');
+        if (general) general.style.display = 'none';
+        if (cmuAccountUser && !cmuAccountUser.emailVerified) {
+            forms.style.display = 'none'; verify.style.display = 'block'; signed.style.display = 'none';
+            document.getElementById('account-verify-message').textContent = `Tài khoản ${cmuAccountUser.email} đã được tạo. Hãy mở Gmail và nhấn liên kết xác minh Firebase gửi đến bạn. Sau đó quay lại đây và nhấn “Tôi đã xác minh – Kiểm tra”.`;
+        } else if (cmuAccountUser?.emailVerified) {
+            forms.style.display = 'none'; verify.style.display = 'none'; signed.style.display = 'block';
+            const profile = cmuAccountProfile || {};
+            document.getElementById('account-signed-details').textContent = `✅ Đã đăng nhập và xác minh\nGmail: ${cmuAccountUser.email}\nTuổi: ${profile.age || 'Chưa có'}\nGiới tính: ${profile.gender || 'Không muốn tiết lộ'}\n\n${cmuCloudReady ? '☁️ Tiến trình đã đồng bộ với tài khoản.' : '⚠️ Đã xác minh, nhưng Cloud chưa kết nối thành công. Hãy kiểm tra Firebase/Firestore.'}`;
+        } else {
+            forms.style.display = 'block'; verify.style.display = 'none'; signed.style.display = 'none';
+            cmuSetAccountMode('login');
+            if (!cmuFirebaseAuth) {
+                general.style.display = 'block';
+                general.textContent = 'Hệ thống tài khoản chưa được kết nối. Chủ game cần điền Firebase Web Config, bật Authentication > Email/Password và tạo Firestore Database.';
+            }
+        }
+    }
+
+    function cmuSetAccountBusy(isBusy, formId) {
+        const form = document.getElementById(formId);
+        if (!form) return;
+        form.querySelectorAll('button[type="submit"]').forEach(button => {
+            button.disabled = isBusy;
+            button.textContent = isBusy ? 'Đang xử lý...' : (formId === 'account-login-form' ? 'Đăng nhập' : 'Tạo tài khoản');
+        });
+    }
+
+    async function cmuRegisterAccount(event) {
+        event.preventDefault();
+        if (!cmuFirebaseAuth || !cmuFirestore) {
+            showToast('⚠️ Chủ game chưa cấu hình Firebase hoặc chưa bật Email/Password.');
+            return;
+        }
+        const email = document.getElementById('account-signup-email').value.trim().toLowerCase();
+        const password = document.getElementById('account-signup-password').value;
+        const gender = document.getElementById('account-signup-gender').value;
+        const age = Number(document.getElementById('account-signup-age').value);
+        const consent = document.getElementById('account-signup-consent').checked;
+        if (!cmuIsGmailAddress(email)) { showToast('⚠️ Vui lòng dùng địa chỉ Gmail kết thúc bằng @gmail.com.'); return; }
+        if (password.length < 8) { showToast('⚠️ Mật khẩu cần ít nhất 8 ký tự.'); return; }
+        if (!Number.isInteger(age) || age < 13 || age > 120 || !consent) {
+            showToast('⚠️ Tạo tài khoản yêu cầu xác nhận từ 13 tuổi trở lên và nhập tuổi hợp lệ.'); return;
+        }
+        cmuSetAccountBusy(true, 'account-signup-form');
+        const guestState = JSON.parse(JSON.stringify(state));
+        const privateProfile = { email, gender, age, createdAt: new Date().toISOString() };
+        try {
+            const result = await cmuFirebaseAuth.createUserWithEmailAndPassword(email, password);
+            cmuAccountUser = { uid: result.user.uid, email: result.user.email, emailVerified: !!result.user.emailVerified };
+            cmuAccountProfile = privateProfile;
+            cmuPendingAccountProfile = privateProfile;
+            await result.user.sendEmailVerification();
+            // Transfer guest progress into the new account once. Firestore stores game resources, never the password.
+            await cmuFirestore.collection('users').doc(result.user.uid).set({
+                privateProfile,
+                gameState: guestState,
+                schemaVersion: 2,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+            cmuRenderAccountUI();
+            cmuRenderAccountModal();
+            showToast('📧 Đã tạo tài khoản! Hãy mở Gmail để xác minh rồi quay lại game.');
+        } catch (error) {
+            console.error('Account registration:', error);
+            showToast(`⚠️ ${cmuAccountErrorMessage(error)}`);
+            cmuRenderAccountUI();
+            cmuRenderAccountModal();
+        } finally {
+            document.getElementById('account-signup-password').value = '';
+            cmuSetAccountBusy(false, 'account-signup-form');
+        }
+    }
+
+    async function cmuLoginAccount(event) {
+        event.preventDefault();
+        if (!cmuFirebaseAuth) {
+            showToast('⚠️ Chủ game chưa cấu hình Firebase hoặc chưa bật Email/Password.');
+            return;
+        }
+        const email = document.getElementById('account-login-email').value.trim().toLowerCase();
+        const password = document.getElementById('account-login-password').value;
+        if (!cmuIsGmailAddress(email)) { showToast('⚠️ Vui lòng dùng đúng địa chỉ @gmail.com.'); return; }
+        cmuSetAccountBusy(true, 'account-login-form');
+        try {
+            const result = await cmuFirebaseAuth.signInWithEmailAndPassword(email, password);
+            await result.user.reload();
+            cmuAccountUser = { uid: result.user.uid, email: result.user.email, emailVerified: !!result.user.emailVerified };
+            cmuRenderAccountUI();
+            cmuRenderAccountModal();
+            if (result.user.emailVerified) {
+                await cmuHandleFirebaseUser(result.user);
+                closeModal('account-modal');
+                showToast('✅ Đăng nhập thành công. Đang tải dữ liệu đã lưu!');
+            } else {
+                showToast('📧 Tài khoản chưa xác minh. Hãy mở Gmail và xác minh trước.');
+            }
+        } catch (error) {
+            console.error('Account login:', error);
+            showToast(`⚠️ ${cmuAccountErrorMessage(error)}`);
+        } finally {
+            document.getElementById('account-login-password').value = '';
+            cmuSetAccountBusy(false, 'account-login-form');
+        }
+    }
+
+    async function cmuResendVerification() {
+        const user = cmuFirebaseAuth?.currentUser;
+        if (!user) { showToast('Hãy đăng nhập lại để gửi email xác minh.'); return; }
+        try { await user.sendEmailVerification(); showToast('📧 Đã gửi lại email xác minh. Kiểm tra cả thư mục Spam.'); }
+        catch (error) { showToast(`⚠️ ${cmuAccountErrorMessage(error)}`); }
+    }
+
+    async function cmuRefreshVerification() {
+        const user = cmuFirebaseAuth?.currentUser;
+        if (!user) return;
+        try {
+            await user.reload();
+            const refreshed = cmuFirebaseAuth.currentUser;
+            if (refreshed?.emailVerified) {
+                cmuAccountUser = { uid: refreshed.uid, email: refreshed.email, emailVerified: true };
+                await cmuHandleFirebaseUser(refreshed);
+                cmuRenderAccountUI(); cmuRenderAccountModal();
+                if (cmuCloudReady) closeModal('account-modal');
+                showToast('✅ Gmail đã xác minh! Đã bật lưu Cloud.');
+            } else {
+                showToast('Chưa thấy trạng thái xác minh. Hãy mở email và nhấn liên kết trước.');
+            }
+        } catch (error) { showToast(`⚠️ ${cmuAccountErrorMessage(error)}`); }
+    }
+
+    async function cmuLogoutAccount() {
+        if (!cmuFirebaseAuth) return;
+        try {
+            await cmuFirebaseAuth.signOut();
+            cmuCloudReady = false;
+            cmuAccountUser = null;
+            cmuAccountProfile = null;
+            // Keep the signed-out screen clean; the previous account's save remains safely in its UID document.
+            state = JSON.parse(JSON.stringify(defaultState));
+            heat = 0; isOverdrive = false; overdriveTimer = 0;
+            cmuRenderedToolId = '';
+            cmuRefreshToolAppearance();
+            updatePlanetUI(); renderTabContent(); updateStatsUI(); updateProfileModal();
+            cmuRenderAccountUI(); cmuRenderAccountModal();
+            closeModal('account-modal');
+            saveGame();
+            showToast('👋 Đã đăng xuất. Tiến trình tài khoản cũ vẫn được giữ trên Cloud.');
+        } catch (error) { showToast(`⚠️ ${cmuAccountErrorMessage(error)}`); }
+    }
+
+    async function cmuHandleFirebaseUser(user) {
+        if (!user) {
+            cmuCloudReady = false;
+            cmuAccountUser = null;
+            cmuAccountProfile = null;
+            cmuRenderAccountUI();
+            cmuRenderAccountModal();
+            return;
+        }
+        const hasEmailPasswordProvider = (user.providerData || []).some(provider => provider.providerId === 'password');
+        if (!hasEmailPasswordProvider || !cmuIsGmailAddress(user.email)) {
+            // Do not silently restore legacy Google OAuth sessions from an older build.
+            cmuCloudReady = false;
+            try { await cmuFirebaseAuth.signOut(); } catch (signOutError) { console.warn('Could not clear legacy auth session:', signOutError); }
+            cmuAccountUser = null;
+            cmuAccountProfile = null;
+            cmuRenderAccountUI();
+            return;
+        }
+        cmuAccountUser = { uid: user.uid, email: user.email || '', emailVerified: !!user.emailVerified };
+        cmuRenderAccountUI();
+        if (!user.emailVerified) {
+            cmuCloudReady = false;
+            const status = document.getElementById('cmu-cloud-status');
+            if (status) status.textContent = '📧 Hãy xác minh Gmail để bật lưu tài nguyên lên Cloud.';
+            cmuRenderAccountModal();
+            return;
+        }
+        if (cmuCloudReady && cmuLoadedAccountUid === user.uid) return;
+        if (cmuHandlingAccountUid === user.uid) return;
+        cmuHandlingAccountUid = user.uid;
+        cmuCloudLoading = true;
+        try {
+            const docRef = cmuFirestore.collection('users').doc(user.uid);
+            const snapshot = await docRef.get();
+            const data = snapshot.exists ? (snapshot.data() || {}) : {};
+            if (data.gameState) {
+                cmuMergeCloudState(data.gameState);
+            } else if (cmuLoadedAccountUid && cmuLoadedAccountUid !== user.uid) {
+                state = JSON.parse(JSON.stringify(defaultState));
+            }
+            if (data.privateProfile) {
+                cmuAccountProfile = data.privateProfile;
+            } else if (cmuPendingAccountProfile) {
+                cmuAccountProfile = cmuPendingAccountProfile;
+            } else {
+                cmuAccountProfile = { email: user.email || '', gender: 'Không muốn tiết lộ', age: null };
+            }
+            await docRef.set({
+                privateProfile: cmuAccountProfile,
+                gameState: JSON.parse(JSON.stringify(state)),
+                schemaVersion: 2,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+            cmuPendingAccountProfile = null;
+            cmuLoadedAccountUid = user.uid;
+            cmuCloudReady = true;
+            renderTabContent();
+            updatePlanetUI();
+            updateStatsUI();
+            updateProfileModal();
+            cmuRenderAccountUI();
+            cmuRenderAccountModal();
+            const status = document.getElementById('cmu-cloud-status');
+            if (status) status.textContent = `✅ Đang lưu Cloud cho ${user.email}. Tiến trình được giữ theo UID.`;
+            checkAchievements();
+            saveGame();
+            if (data.gameState) showToast('☁️ Đã tải tiến trình đã lưu của bạn!');
+        } catch (error) {
+            console.error('Cloud load:', error);
+            cmuCloudReady = false;
+            const status = document.getElementById('cmu-cloud-status');
+            if (status) status.textContent = '⚠️ Không tải được Cloud. Kiểm tra Firestore Rules và kết nối.';
+            showToast('⚠️ Chưa đồng bộ được Cloud. Dữ liệu trên trình duyệt vẫn được giữ.');
+        } finally {
+            cmuCloudLoading = false;
+            cmuHandlingAccountUid = null;
+        }
+    }
+
+    async function cmuWriteCloudSave() {
+        if (!cmuFirebaseAuth?.currentUser || !cmuFirebaseAuth.currentUser.emailVerified || !cmuFirestore || !cmuCloudReady || cmuCloudLoading) return;
+        try {
+            await cmuFirestore.collection('users').doc(cmuFirebaseAuth.currentUser.uid).set({
+                gameState: JSON.parse(JSON.stringify(state)),
+                schemaVersion: 2,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+            const status = document.getElementById('cmu-cloud-status');
+            if (status) status.textContent = `✅ Đã lưu tài nguyên và tiến trình lên Cloud: ${cmuFirebaseAuth.currentUser.email}`;
+            try { await cmuWriteLeaderboardEntry(); }
+            catch (leaderboardError) { console.warn('Không cập nhật được BXH:', leaderboardError); }
+        } catch (error) {
+            console.error('Cloud save:', error);
+            const status = document.getElementById('cmu-cloud-status');
+            if (status) status.textContent = '⚠️ Chưa lưu được Cloud. Kiểm tra Firestore Rules và Internet.';
+        }
+    }
+
+    function cmuQueueCloudSave() {
+        if (!cmuFirebaseAuth?.currentUser?.emailVerified || !cmuCloudReady || cmuCloudLoading) return;
+        clearTimeout(cmuCloudSaveTimer);
+        cmuCloudSaveTimer = setTimeout(() => { cmuWriteCloudSave(); }, 1100);
+    }
+
+    async function cmuConnectFirebase(config, automatic = false) {
+        const status = document.getElementById('cmu-cloud-status');
+        try {
+            if (status) status.textContent = 'Đang tải Firebase SDK...';
+            const base = `https://www.gstatic.com/firebasejs/${CMU_FIREBASE_VERSION}`;
+            await cmuLoadExternalScript(`${base}/firebase-app-compat.js`);
+            await cmuLoadExternalScript(`${base}/firebase-auth-compat.js`);
+            await cmuLoadExternalScript(`${base}/firebase-firestore-compat.js`);
+            if (!window.firebase) throw new Error('Firebase SDK chưa sẵn sàng.');
+            if (firebase.apps.length) {
+                cmuFirebaseApp = firebase.app();
+                if (cmuFirebaseApp.options.projectId !== config.projectId) throw new Error('Trang đang dùng dự án Firebase khác. Hãy tải lại trang.');
+            } else {
+                cmuFirebaseApp = firebase.initializeApp(config);
+            }
+            cmuFirebaseAuth = cmuFirebaseApp.auth();
+            cmuFirestore = cmuFirebaseApp.firestore();
+            // Google Sites may restrict third-party storage. Try persistent LOCAL, then SESSION, then memory-only.
+            try {
+                await cmuFirebaseAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+            } catch (localError) {
+                console.warn('Firebase LOCAL persistence unavailable:', localError);
+                try { await cmuFirebaseAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION); }
+                catch (sessionError) {
+                    console.warn('Firebase SESSION persistence unavailable:', sessionError);
+                    try { await cmuFirebaseAuth.setPersistence(firebase.auth.Auth.Persistence.NONE); }
+                    catch (memoryError) { console.warn('Firebase memory persistence unavailable:', memoryError); }
+                }
+            }
+            if (!cmuFirebaseListenerAdded) {
+                cmuFirebaseListenerAdded = true;
+                cmuFirebaseAuth.onAuthStateChanged(cmuHandleFirebaseUser);
+            }
+            if (status) status.textContent = '✅ Firebase đã kết nối. Bạn có thể tạo tài khoản hoặc đăng nhập bằng Gmail.';
+            cmuRenderAccountUI();
+            return true;
+        } catch (error) {
+            console.error('Firebase initialize:', error);
+            if (status) status.textContent = `⚠️ ${error.message}`;
+            if (!automatic) showToast(`⚠️ Firebase: ${error.message}`);
+            cmuRenderAccountUI();
+            return false;
+        }
+    }
+
+    document.getElementById('account-mode-login').addEventListener('click', () => cmuSetAccountMode('login'));
+    document.getElementById('account-mode-signup').addEventListener('click', () => cmuSetAccountMode('signup'));
+    document.getElementById('account-login-form').addEventListener('submit', cmuLoginAccount);
+    document.getElementById('account-signup-form').addEventListener('submit', cmuRegisterAccount);
+    document.getElementById('account-resend-verification').addEventListener('click', cmuResendVerification);
+    document.getElementById('account-refresh-verification').addEventListener('click', cmuRefreshVerification);
+    document.getElementById('account-verify-logout').addEventListener('click', cmuLogoutAccount);
+    document.getElementById('account-logout').addEventListener('click', cmuLogoutAccount);
+
+    // --- 4. SPACE AMBIENT BGM & SFX ENGINE (WEB AUDIO API) ---
+    let audioCtx = null;
+    try {
+        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextConstructor) audioCtx = new AudioContextConstructor();
+    } catch (audioInitError) {
+        console.warn('Web Audio không khả dụng; game sẽ chạy không có âm thanh:', audioInitError);
+    }
+    let bgmInterval = null;
+    let bgmStep = 0;
+
+    const spaceScale = [220.00, 261.63, 329.63, 392.00, 493.88, 523.25, 659.25, 587.33];
+
+    function startBackgroundMusic() {
+        if (!audioCtx || bgmInterval) return;
+        bgmInterval = setInterval(() => {
+            if (!state.settings.bgmEnabled || state.settings.bgmVolume <= 0) return;
+            if (audioCtx.state === 'suspended') return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            const note = spaceScale[bgmStep % spaceScale.length];
+            osc.type = bgmStep % 4 === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(note, now);
+
+            const vol = state.settings.bgmVolume * 0.08;
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(vol, now + 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.0005, now + 1.4);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 1.45);
+            bgmStep++;
+        }, 750);
+    }
+
+    function playSound(type) {
+        if (!audioCtx || !state.settings.sfxEnabled) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+            osc.type = 'triangle';
+            const baseFreq = isOverdrive ? 880 : 620;
+            osc.frequency.setValueAtTime(baseFreq + Math.random() * 140, now);
+            osc.frequency.exponentialRampToValueAtTime(180, now + 0.065);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.065);
+            osc.start(now);
+            osc.stop(now + 0.065);
+        } else if (type === 'crit') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(980, now);
+            osc.frequency.exponentialRampToValueAtTime(320, now + 0.12);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+        } else if (type === 'buy') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.setValueAtTime(780, now + 0.07);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+            osc.start(now);
+            osc.stop(now + 0.16);
+        } else if (type === 'levelup') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.09);
+            osc.frequency.setValueAtTime(1174.66, now + 0.18);
+            gain.gain.setValueAtTime(0.22, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+            osc.start(now);
+            osc.stop(now + 0.35);
+        }
+    }
+
+    document.addEventListener('pointerdown', () => {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        startBackgroundMusic();
+    }, { once: true });
+
+    // --- 5. FORMATTING & MATH HELPERS ---
+    function formatNumber(num) {
+        if (num < 1000) return Math.floor(num).toLocaleString('vi-VN');
+        const units = ['K', 'M', 'B', 'T', 'Qa', 'Qi'];
+        let unitIndex = -1;
+        let scaled = num;
+        while (scaled >= 1000 && unitIndex < units.length - 1) {
+            scaled /= 1000;
+            unitIndex++;
+        }
+        return scaled.toFixed(2).replace(/\.00$/, '') + ' ' + units[unitIndex];
+    }
+
+    function formatTime(sec) {
+        const h = Math.floor(sec / 3600).toString().padStart(2, '0');
+        const m = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
+        const s = Math.floor(sec % 60).toString().padStart(2, '0');
+        return `${h}:${m}:${s}`;
+    }
+
+    function getBuildingCost(item, growth = 1.26) {
+        // Giá mới cao hơn bản cũ, nhất là cấp nâng cấp về sau.
+        return Math.floor(item.baseCost * 2.45 * Math.pow(growth, item.count));
+    }
+
+    function getSkillSpCost(sk) {
+        return Math.ceil((sk.baseSpCost + Math.floor(sk.count / 2)) * 1.4);
+    }
+
+    function getSkillBonuses() {
+        let clickFlat = 0;
+        let autoFlat = 0;
+        let critChance = 5;
+        let specialMultPct = 0;
+
+        state.skills.forEach(sk => {
+            if (sk.count > 0) {
+                if (sk.category === 'click') clickFlat += sk.bonusValue * sk.count;
+                else if (sk.category === 'auto') autoFlat += sk.bonusValue * sk.count;
+                else if (sk.category === 'crit') critChance += sk.bonusValue * sk.count;
+                else if (sk.category === 'special') specialMultPct += sk.bonusValue * sk.count;
+            }
+        });
+
+        return { clickFlat, autoFlat, critChance: Math.min(85, critChance), specialMultPct };
+    }
+
+    function getGlobalMultiplier() {
+        const dmBonus = 1 + (state.darkMatter * 0.10);
+        const lvBonus = 1 + ((state.level - 1) * 0.02);
+        const skillMult = 1 + (getSkillBonuses().specialMultPct / 100);
+        const planetBonus = planets[state.planetIndex].mult;
+        const overdriveMult = isOverdrive ? 2.0 : 1.0;
+        return dmBonus * lvBonus * skillMult * planetBonus * overdriveMult;
+    }
+
+    function getEffectiveClickPower() {
+        const base = state.clickPower + getSkillBonuses().clickFlat;
+        const equippedTool = cmuTools.find(tool => tool.id === state.equippedToolId) || cmuTools[0];
+        return Math.floor(base * getGlobalMultiplier() * equippedTool.multiplier);
+    }
+
+    function getTotalCPS() {
+        const buildingCps = state.autoUpgrades.reduce((sum, item) => sum + (item.cps * item.count), 0);
+        const skillCps = getSkillBonuses().autoFlat;
+        return (buildingCps + skillCps) * getGlobalMultiplier();
+    }
+
+    function getNextLevelXP() {
+        return Math.floor(100 * Math.pow(1.32, state.level - 1));
+    }
+
+    function addXP(amount) {
+        state.xp += amount;
+        let needed = getNextLevelXP();
+        let levelsGained = 0;
+
+        while (state.xp >= needed) {
+            state.xp -= needed;
+            state.level += 1;
+            state.skillPoints += 3; // AWARD 3 SKILL POINTS ON EVERY LEVEL UP!
+            levelsGained += 1;
+            needed = getNextLevelXP();
+        }
+
+        if (levelsGained > 0) {
+            playSound('levelup');
+            const totalSpGained = levelsGained * 3;
+            showToast(`🎉 LÊN CẤP LV. ${state.level}! Nhận +${totalSpGained} Điểm Kỹ Năng (SP)!`);
+            if (currentTab === 'skills') {
+                renderTabContent();
+            }
+        }
+    }
+
+    function calculatePrestigeGain() {
+        return Math.floor(Math.sqrt(state.totalCrystalsEarned / 15000));
+    }
+
+    let toastTimer = null;
+
+    function hideToast() {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.classList.remove('show');
+        if (toastTimer) {
+            clearTimeout(toastTimer);
+            toastTimer = null;
+        }
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = `${msg}  ×`;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 2800);
+    }
+
+    // Chạm/click vào thông báo để đóng ngay; Enter/Space cũng đóng được.
+    document.getElementById('toast').addEventListener('click', hideToast);
+    document.getElementById('toast').addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            hideToast();
+        }
+    });
+
+    // --- 6. SAVE & LOAD ---
+    // Firebase Cloud Save is authoritative for signed-in verified accounts.
+    // localStorage/sessionStorage is a guest/offline fallback and migrates old v5 saves.
+    function cmuStorageGet(key) {
+        try { const value = window.localStorage.getItem(key); if (value !== null) return value; } catch (error) { console.warn('localStorage không khả dụng:', error); }
+        try { return window.sessionStorage.getItem(key); } catch (error) { return null; }
+    }
+    function cmuStorageSet(key, value) {
+        try { window.localStorage.setItem(key, value); return true; } catch (error) { console.warn('Không ghi được localStorage:', error); }
+        try { window.sessionStorage.setItem(key, value); return true; } catch (error) { console.warn('Không ghi được sessionStorage:', error); return false; }
+    }
+    function cmuStorageRemove(key) {
+        try { window.localStorage.removeItem(key); } catch (error) {}
+        try { window.sessionStorage.removeItem(key); } catch (error) {}
+    }
+    function getStorageKey() { return 'cosmicMinerUltimate_v6_guest'; }
+
+    function saveGame() {
+        try {
+            const serialized = JSON.stringify(state);
+            cmuStorageSet(getStorageKey(), serialized);
+            // Keep an older key too, so older local builds can still read the guest save.
+            cmuStorageSet('cosmicMinerUltimate_v5', serialized);
+        } catch (error) {
+            console.error('Không thể chuẩn bị dữ liệu lưu:', error);
+        }
+        cmuQueueCloudSave();
+    }
+
+    function loadGame() {
+        const saved = cmuStorageGet(getStorageKey()) || cmuStorageGet('cosmicMinerUltimate_v5');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                state.crystals = parsed.crystals || 0;
+                state.totalCrystalsEarned = parsed.totalCrystalsEarned || 0;
+                state.clickPower = parsed.clickPower || 1;
+                state.darkMatter = parsed.darkMatter || 0;
+                state.prestigeCount = parsed.prestigeCount || 0;
+                state.planetIndex = Math.max(0, Math.min(planets.length - 1, Number(parsed.planetIndex) || 0));
+                state.level = parsed.level || 1;
+                state.xp = parsed.xp || 0;
+                state.skillPoints = parsed.skillPoints !== undefined ? parsed.skillPoints : 0;
+                state.totalClicks = parsed.totalClicks || 0;
+                state.playTimeSeconds = parsed.playTimeSeconds || 0;
+                state.customAvatar = parsed.customAvatar || '';
+                state.dailyRewardLastClaim = parsed.dailyRewardLastClaim || null;
+                state.dailyRewardStreak = Math.max(0, Number(parsed.dailyRewardStreak) || 0);
+                state.dailyRewardTotalClaims = Math.max(0, Number(parsed.dailyRewardTotalClaims) || 0);
+                state.ownedTools = Array.isArray(parsed.ownedTools) ? parsed.ownedTools : ['starter_drill'];
+                if (!state.ownedTools.includes('starter_drill')) state.ownedTools.unshift('starter_drill');
+                state.equippedToolId = parsed.equippedToolId || 'starter_drill';
+                if (!cmuTools.some(tool => tool.id === state.equippedToolId) || !state.ownedTools.includes(state.equippedToolId)) state.equippedToolId = 'starter_drill';
+                state.unlockedAchievements = Array.isArray(parsed.unlockedAchievements) ? parsed.unlockedAchievements : [];
+                if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+                ['autoUpgrades', 'clickUpgrades', 'skills'].forEach(key => {
+                    if (!Array.isArray(parsed[key])) return;
+                    parsed[key].forEach(savedItem => {
+                        const target = state[key].find(item => item.id === savedItem.id);
+                        if (target) target.count = Math.max(0, Math.min(target.maxLevel, Number(savedItem.count) || 0));
+                    });
+                });
+                // Old builds stored a Google profile object; do not restore its login state.
+            } catch (error) {
+                console.error('Lỗi tải dữ liệu:', error);
+            }
+        }
+        syncSettingsUI();
+        cmuRenderAccountUI();
+        updatePlanetUI();
+        cmuRefreshToolAppearance();
+    }
+
+    // --- 7. PICKAXE CONTINUOUS SWING ANIMATION ---
+    const clickTarget = document.getElementById('click-target');
+    const pickaxeActor = document.getElementById('pickaxe-actor');
+    const asteroidWrapper = document.getElementById('asteroid-wrapper');
+
+    // Mỗi dụng cụ có hình SVG riêng, không chỉ đổi emoji trong kho.
+    const cmuToolArtworks = {
+        starter_drill: `
+            <g transform="rotate(-42 60 60)">
+                <rect x="54" y="38" width="12" height="76" rx="5" fill="#b86b25" stroke="#713f12" stroke-width="3"/>
+                <path d="M17 35 Q60 7 103 35 L94 49 Q60 28 26 49 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="4"/>
+                <path d="M20 37 L31 34 L29 50 Z M100 37 L89 34 L91 50 Z" fill="#e0f2fe"/>
+                <circle cx="60" cy="38" r="8" fill="#facc15" stroke="#a16207" stroke-width="3"/>
+            </g>`,
+        steel_pick: `
+            <g transform="rotate(-42 60 60)">
+                <rect x="54" y="42" width="13" height="76" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+                <rect x="51" y="85" width="19" height="8" rx="3" fill="#475569"/>
+                <path d="M10 35 Q20 13 44 20 L60 31 L76 20 Q100 13 110 35 L99 48 L76 39 L60 48 L44 39 L21 48 Z" fill="#cbd5e1" stroke="#475569" stroke-width="4"/>
+                <path d="M18 34 L43 31 M102 34 L77 31" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="60" cy="36" r="8" fill="#64748b" stroke="#e2e8f0" stroke-width="3"/>
+            </g>`,
+        plasma_drill: `
+            <g transform="rotate(-38 60 60)">
+                <rect x="52" y="42" width="16" height="69" rx="7" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+                <rect x="55" y="58" width="10" height="26" rx="4" fill="#38bdf8"/>
+                <path d="M60 8 L75 27 L67 41 L53 41 L45 27 Z" fill="#67e8f9" stroke="#0284c7" stroke-width="4"/>
+                <path d="M60 8 L60 41 M45 27 L75 27" stroke="#ecfeff" stroke-width="3"/>
+                <path d="M34 17 Q17 31 34 45 M86 17 Q103 31 86 45" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="60" cy="48" r="7" fill="#facc15" stroke="#0369a1" stroke-width="2"/>
+            </g>`,
+        quantum_extractor: `
+            <g transform="rotate(-42 60 60)">
+                <rect x="54" y="44" width="12" height="70" rx="5" fill="#312e81" stroke="#1e1b4b" stroke-width="3"/>
+                <path d="M60 5 L84 31 L60 57 L36 31 Z" fill="#a5f3fc" stroke="#0891b2" stroke-width="4"/>
+                <path d="M60 5 L60 57 M36 31 L84 31" stroke="#ecfeff" stroke-width="3"/>
+                <ellipse cx="60" cy="31" rx="41" ry="14" fill="none" stroke="#22d3ee" stroke-width="3" transform="rotate(28 60 31)"/>
+                <circle cx="60" cy="31" r="6" fill="#ffffff"/>
+            </g>`,
+        star_core_cutter: `
+            <g transform="rotate(-42 60 60)">
+                <rect x="54" y="42" width="12" height="73" rx="5" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+                <path d="M60 4 L72 23 L96 17 L84 39 L101 55 L75 53 L60 75 L45 53 L19 55 L36 39 L24 17 L48 23 Z" fill="#facc15" stroke="#b45309" stroke-width="4"/>
+                <path d="M60 15 L67 34 L87 34 L71 46 L77 64 L60 53 L43 64 L49 46 L33 34 L53 34 Z" fill="#fff7ae" stroke="#f59e0b" stroke-width="2"/>
+                <circle cx="60" cy="41" r="7" fill="#fff"/>
+            </g>`,
+        nebula_harvester: `
+            <g transform="rotate(-38 60 60)">
+                <rect x="54" y="47" width="12" height="68" rx="5" fill="#581c87" stroke="#2e1065" stroke-width="3"/>
+                <path d="M58 43 C13 38 21 1 52 11 C37 22 39 31 58 31" fill="#c084fc" stroke="#7e22ce" stroke-width="4"/>
+                <path d="M62 43 C107 38 99 1 68 11 C83 22 81 31 62 31" fill="#a78bfa" stroke="#6d28d9" stroke-width="4"/>
+                <circle cx="60" cy="37" r="15" fill="#581c87" stroke="#e9d5ff" stroke-width="4"/>
+                <circle cx="60" cy="37" r="7" fill="#f5d0fe"/>
+                <path d="M31 20 Q60 -3 89 20" fill="none" stroke="#e879f9" stroke-width="3" stroke-linecap="round"/>
+            </g>`,
+        pulsar_lance: `
+            <g transform="rotate(-42 60 60)">
+                <rect x="55" y="35" width="10" height="83" rx="4" fill="#075985" stroke="#082f49" stroke-width="3"/>
+                <path d="M60 2 L76 30 L60 54 L44 30 Z" fill="#67e8f9" stroke="#0e7490" stroke-width="4"/>
+                <path d="M60 10 L60 49" stroke="#fff" stroke-width="4"/>
+                <path d="M28 25 Q60 -5 92 25" fill="none" stroke="#22d3ee" stroke-width="4"/>
+            </g>`,
+        void_hammer: `
+            <g transform="rotate(-42 60 60)">
+                <rect x="55" y="34" width="10" height="86" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+                <rect x="19" y="17" width="82" height="32" rx="9" fill="#312e81" stroke="#a78bfa" stroke-width="4"/>
+                <circle cx="60" cy="33" r="10" fill="#e9d5ff"/>
+                <path d="M31 33 H45 M75 33 H89" stroke="#c4b5fd" stroke-width="4"/>
+            </g>`,
+        cosmic_singularity: `
+            <g transform="rotate(-40 60 60)">
+                <rect x="55" y="38" width="10" height="82" rx="4" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="60" cy="30" r="26" fill="#111827" stroke="#c084fc" stroke-width="5"/>
+                <circle cx="60" cy="30" r="11" fill="#020617" stroke="#f0abfc" stroke-width="3"/>
+                <ellipse cx="60" cy="30" rx="41" ry="12" fill="none" stroke="#67e8f9" stroke-width="4"/>
+            </g>`
+    };
+
+    let cmuRenderedToolId = '';
+    function cmuRefreshToolAppearance() {
+        const tool = cmuTools.find(item => item.id === state.equippedToolId) || cmuTools[0];
+        if (!pickaxeActor || cmuRenderedToolId === tool.id) return;
+        cmuRenderedToolId = tool.id;
+        pickaxeActor.setAttribute('viewBox', '0 0 120 120');
+        pickaxeActor.innerHTML = cmuToolArtworks[tool.id] || cmuToolArtworks.starter_drill;
+        pickaxeActor.setAttribute('aria-label', tool.name);
+        pickaxeActor.style.filter = `drop-shadow(0 4px 10px rgba(0,0,0,.7)) drop-shadow(0 0 7px ${tool.id === 'nebula_harvester' ? '#c084fc' : tool.id === 'star_core_cutter' ? '#facc15' : tool.id === 'steel_pick' ? '#94a3b8' : '#38bdf8'})`;
+    }
+
+    const cmuToolSwingProfiles = {
+        starter_drill: {
+            duration: 210, easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            frames: [
+                { transform: 'rotate(38deg) translate(6px,-6px) scale(1.08)' },
+                { transform: 'rotate(-58deg) translate(-28px,26px) scale(1.18)', offset: .35 },
+                { transform: 'rotate(25deg) translate(0,0) scale(1)' }
+            ]
+        },
+        steel_pick: {
+            duration: 290, easing: 'cubic-bezier(.2,.8,.25,1)',
+            frames: [
+                { transform: 'rotate(5deg) translate(0,-10px) scale(1.08)' },
+                { transform: 'rotate(-78deg) translate(-21px,32px) scale(1.24)', offset: .48 },
+                { transform: 'rotate(-22deg) translate(3px,5px) scale(.96)' },
+                { transform: 'rotate(25deg) translate(0,0) scale(1)' }
+            ]
+        },
+        plasma_drill: {
+            duration: 190, easing: 'ease-in-out',
+            frames: [
+                { transform: 'rotate(15deg) translate(12px,-4px) scale(.94)' },
+                { transform: 'rotate(-18deg) translate(-35px,21px) scale(1.25)' , offset: .32 },
+                { transform: 'rotate(18deg) translate(3px,0) scale(1.04)' },
+                { transform: 'rotate(15deg) translate(0,0) scale(1)' }
+            ]
+        },
+        quantum_extractor: {
+            duration: 360, easing: 'cubic-bezier(.2,.75,.3,1)',
+            frames: [
+                { transform: 'rotate(35deg) scale(.92)' },
+                { transform: 'rotate(145deg) translate(-7px,10px) scale(1.16)', offset: .35 },
+                { transform: 'rotate(270deg) translate(-10px,4px) scale(1.12)', offset: .7 },
+                { transform: 'rotate(385deg) scale(1)' }
+            ]
+        },
+        star_core_cutter: {
+            duration: 330, easing: 'cubic-bezier(.15,.85,.2,1)',
+            frames: [
+                { transform: 'rotate(70deg) translate(8px,-16px) scale(1.13)' },
+                { transform: 'rotate(-92deg) translate(-26px,36px) scale(1.30)', offset: .5 },
+                { transform: 'rotate(10deg) translate(0,2px) scale(.94)' },
+                { transform: 'rotate(25deg) scale(1)' }
+            ]
+        },
+        nebula_harvester: {
+            duration: 410, easing: 'cubic-bezier(.22,.7,.25,1)',
+            frames: [
+                { transform: 'rotate(-18deg) translate(8px,-8px) scale(.90)' },
+                { transform: 'rotate(92deg) translate(-22px,7px) scale(1.12)', offset: .3 },
+                { transform: 'rotate(215deg) translate(-27px,28px) scale(1.24)', offset: .68 },
+                { transform: 'rotate(342deg) translate(0,0) scale(1)' }
+            ]
+        },
+        pulsar_lance: { duration: 245, easing: 'cubic-bezier(.2,.8,.2,1)', frames: [
+            { transform: 'rotate(52deg) translate(7px,-14px) scale(1.05)' },
+            { transform: 'rotate(-105deg) translate(-32px,34px) scale(1.25)', offset: .42 },
+            { transform: 'rotate(25deg) translate(0,0) scale(1)' }
+        ] },
+        void_hammer: { duration: 390, easing: 'cubic-bezier(.18,.75,.2,1)', frames: [
+            { transform: 'rotate(75deg) translate(12px,-14px) scale(1.08)' },
+            { transform: 'rotate(-125deg) translate(-31px,36px) scale(1.32)', offset: .5 },
+            { transform: 'rotate(25deg) translate(0,0) scale(1)' }
+        ] },
+        cosmic_singularity: { duration: 470, easing: 'cubic-bezier(.15,.8,.18,1)', frames: [
+            { transform: 'rotate(-30deg) scale(.88)' },
+            { transform: 'rotate(130deg) translate(-18px,22px) scale(1.3)', offset: .45 },
+            { transform: 'rotate(390deg) translate(0,0) scale(1)' }
+        ] }
+    };
+
+    function triggerPickaxeSwing(isCrit = false) {
+        cmuRefreshToolAppearance();
+        pickaxeActor.getAnimations().forEach(anim => anim.cancel());
+        const selectedTool = state.equippedToolId || 'starter_drill';
+        const swing = cmuToolSwingProfiles[selectedTool] || cmuToolSwingProfiles.starter_drill;
+        pickaxeActor.animate(swing.frames, {
+            duration: swing.duration,
+            easing: swing.easing
+        });
+
+        clickTarget.getAnimations().forEach(anim => anim.cancel());
+        clickTarget.animate([
+            { transform: isCrit ? 'scale(0.84) rotate(-5deg)' : 'scale(0.90) rotate(-2deg)' },
+            { transform: 'scale(1.05) rotate(2deg)', offset: 0.45 },
+            { transform: 'scale(1) rotate(0deg)' }
+        ], {
+            duration: 200,
+            easing: 'ease-out'
+        });
+
+        if (!state.settings.particlesEnabled) return;
+
+        const toolSparkColors = {
+            starter_drill: ['#38bdf8', '#00d2ff', '#a855f7'],
+            steel_pick: ['#cbd5e1', '#94a3b8', '#f8fafc'],
+            plasma_drill: ['#22d3ee', '#38bdf8', '#ffffff'],
+            quantum_extractor: ['#67e8f9', '#a5f3fc', '#c084fc'],
+            star_core_cutter: ['#facc15', '#f59e0b', '#fff7ae'],
+            nebula_harvester: ['#c084fc', '#e879f9', '#a78bfa'],
+            pulsar_lance: ['#67e8f9', '#22d3ee', '#ffffff'],
+            void_hammer: ['#a78bfa', '#7c3aed', '#e9d5ff'],
+            cosmic_singularity: ['#f0abfc', '#67e8f9', '#ffffff']
+        };
+        const baseToolColors = toolSparkColors[state.equippedToolId] || toolSparkColors.starter_drill;
+        const colors = isCrit
+            ? ['#facc15', '#ef4444', '#ffffff']
+            : (isOverdrive ? ['#f97316', '#facc15', '#ffffff'] : baseToolColors);
+
+        const sparkCount = isCrit ? 10 : 5;
+        for (let i = 0; i < sparkCount; i++) {
+            const spark = document.createElement('div');
+            spark.className = 'spark';
+            spark.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            spark.style.boxShadow = `0 0 6px ${spark.style.backgroundColor}`;
+            spark.style.left = '122px';
+            spark.style.top = '95px';
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 40 + Math.random() * 65;
+            spark.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+            spark.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+
+            asteroidWrapper.appendChild(spark);
+            setTimeout(() => spark.remove(), 500);
+        }
+    }
+
+    function spawnFloatingText(x, y, text, styleType = 'normal') {
+        const el = document.createElement('div');
+        el.className = 'floating-text';
+        el.textContent = text;
+
+        if (styleType === 'crit') {
+            el.style.color = '#facc15';
+            el.style.textShadow = '0 0 12px rgba(239, 68, 68, 0.95)';
+            el.style.fontSize = '1.55rem';
+        } else if (styleType === 'golden') {
+            el.style.color = '#facc15';
+            el.style.fontSize = '1.7rem';
+        } else if (isOverdrive) {
+            el.style.color = '#fb923c';
+        }
+
+        const offsetX = (Math.random() - 0.5) * 45;
+        el.style.left = `${x + offsetX}px`;
+        el.style.top = `${y - 25}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 850);
+    }
+
+    clickTarget.addEventListener('click', (e) => {
+        state.totalClicks += 1;
+
+        if (!isOverdrive) {
+            heat = Math.min(100, heat + 7);
+            if (heat >= 100) {
+                isOverdrive = true;
+                overdriveTimer = 8.0;
+                playSound('levelup');
+                showToast('🔥 QUÁ TẢI MŨI KHOAN! Nhân đôi sản lượng trong 8 giây!');
+                updatePlanetUI();
+            }
+        }
+
+        const { critChance } = getSkillBonuses();
+        const isCrit = (Math.random() * 100) < critChance;
+        let earned = getEffectiveClickPower();
+        if (isCrit) earned *= 3;
+
+        state.crystals += earned;
+        state.totalCrystalsEarned += earned;
+        addXP(isCrit ? 8 : 3);
+
+        playSound(isCrit ? 'crit' : 'click');
+        triggerPickaxeSwing(isCrit);
+
+        const rect = clickTarget.getBoundingClientRect();
+        const x = e.clientX || (rect.left + rect.width / 2);
+        const y = e.clientY || (rect.top + rect.height / 2);
+
+        spawnFloatingText(
+            x,
+            y,
+            isCrit ? `💥 CHÍ MẠNG +${formatNumber(earned)}!` : `+${formatNumber(earned)}`,
+            isCrit ? 'crit' : 'normal'
+        );
+
+        checkAchievements();
+        updateStatsUI();
+    });
+
+    function cmuLocalDateKey(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function cmuDayDifference(fromKey, toKey) {
+        if (!fromKey || !toKey) return null;
+        const [fy,fm,fd] = fromKey.split('-').map(Number);
+        const [ty,tm,td] = toKey.split('-').map(Number);
+        return Math.round((Date.UTC(ty,tm-1,td) - Date.UTC(fy,fm-1,fd)) / 86400000);
+    }
+
+    function cmuDailyRewardAmount(day) {
+        return Math.floor((2500 + state.level * 350) * (1 + (day - 1) * 0.22));
+    }
+
+    function cmuClaimDailyReward() {
+        const today = cmuLocalDateKey();
+        if (state.dailyRewardLastClaim === today) {
+            showToast('🎁 Bạn đã nhận phần thưởng hôm nay. Hãy quay lại vào ngày mai!');
+            return;
+        }
+        const gap = cmuDayDifference(state.dailyRewardLastClaim, today);
+        state.dailyRewardStreak = gap === 1 ? Math.min(7, (state.dailyRewardStreak || 0) + 1) : 1;
+        const reward = cmuDailyRewardAmount(state.dailyRewardStreak);
+        state.dailyRewardLastClaim = today;
+        state.dailyRewardTotalClaims = (state.dailyRewardTotalClaims || 0) + 1;
+        state.crystals += reward;
+        state.totalCrystalsEarned += reward;
+        addXP(100 + state.dailyRewardStreak * 25);
+        playSound('levelup');
+        showToast(`🎁 Nhận ${formatNumber(reward)} tinh thể và XP! Chuỗi ${state.dailyRewardStreak}/7 ngày.`);
+        checkAchievements();
+        saveGame();
+        renderTabContent();
+        updateStatsUI();
+    }
+
+    function cmuRenderDailyRewards(container) {
+        const today = cmuLocalDateKey();
+        const alreadyClaimed = state.dailyRewardLastClaim === today;
+        const title = document.createElement('div');
+        title.className = 'panel-info';
+        title.innerHTML = `<strong style="color:#facc15;font-size:.95rem;">🎁 Phần thưởng đăng nhập hằng ngày</strong><br>Nhận tinh thể và XP mỗi ngày. Chuỗi liên tiếp tăng phần thưởng, tối đa 7 ngày.<br><span style="color:#38bdf8;">Chuỗi hiện tại: ${state.dailyRewardStreak || 0}/7 • Đã nhận: ${state.dailyRewardTotalClaims || 0} lần</span>`;
+        container.appendChild(title);
+        const grid = document.createElement('div');
+        grid.className = 'daily-reward-grid';
+        for (let day = 1; day <= 7; day++) {
+            const card = document.createElement('div');
+            card.className = `daily-reward-day ${(state.dailyRewardStreak || 0) >= day ? 'claimed' : ''}`;
+            card.innerHTML = `<strong>Ngày ${day}</strong><small>💎 ${formatNumber(cmuDailyRewardAmount(day))}</small>${(state.dailyRewardStreak || 0) >= day ? '<small>✓ Đã đạt</small>' : ''}`;
+            grid.appendChild(card);
+        }
+        container.appendChild(grid);
+        const button = document.createElement('button');
+        button.className = 'daily-claim-btn';
+        button.disabled = alreadyClaimed;
+        button.textContent = alreadyClaimed ? '✅ ĐÃ NHẬN HÔM NAY' : `🎁 NHẬN ${formatNumber(cmuDailyRewardAmount(Math.min(7, (state.dailyRewardStreak || 0) + 1)))} TINH THỂ`;
+        button.addEventListener('click', cmuClaimDailyReward);
+        container.appendChild(button);
+        const note = document.createElement('p');
+        note.className = 'panel-info';
+        note.style.marginTop = '10px';
+        note.textContent = 'Khi đăng nhập bằng Gmail đã xác minh, chuỗi nhận thưởng và số tinh thể được lưu Cloud theo tài khoản.';
+        container.appendChild(note);
+    }
+
+    async function cmuWriteLeaderboardEntry() {
+        if (!cmuFirestore || !cmuFirebaseAuth?.currentUser || !cmuCloudReady) return;
+        const user = cmuFirebaseAuth.currentUser;
+        const profile = {
+            uid: user.uid,
+            name: `Thợ Mỏ ${String(user.uid).slice(-5).toUpperCase()}`, 
+            avatar: state.customAvatar || '',
+            level: Number(state.level) || 1,
+            totalCrystalsEarned: Number(state.totalCrystalsEarned) || 0,
+            prestigeCount: Number(state.prestigeCount) || 0,
+            playTimeSeconds: Number(state.playTimeSeconds) || 0,
+            planetName: planets[state.planetIndex]?.name || 'Trạm Mặt Trăng',
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        await cmuFirestore.collection('leaderboard').doc(user.uid).set(profile, { merge: true });
+    }
+
+    async function cmuRenderLeaderboard(container) {
+        const heading = document.createElement('div');
+        heading.className = 'panel-info';
+        heading.innerHTML = '<strong style="color:#facc15;font-size:.95rem;">🏆 Bảng xếp hạng Thợ Mỏ</strong><br>Xếp hạng theo tổng số tinh thể đã khai thác. Dữ liệu được công khai cho người chơi đã tham gia BXH.';
+        container.appendChild(heading);
+        if (!cmuAccountUser?.emailVerified) {
+            const hint = document.createElement('div'); hint.className = 'panel-info'; hint.style.marginTop = '10px';
+            hint.textContent = 'Hãy tạo tài khoản hoặc đăng nhập bằng Gmail đã xác minh để tham gia BXH.'; container.appendChild(hint); return;
+        }
+        if (!cmuFirestore || !cmuCloudReady) {
+            const hint = document.createElement('div'); hint.className = 'panel-info'; hint.style.marginTop = '10px';
+            hint.textContent = 'BXH cần Firebase Cloud Save đã được chủ game cấu hình. Khi chưa kết nối, game chỉ lưu cục bộ và chưa thể so sánh người chơi.'; container.appendChild(hint); return;
+        }
+        const loading = document.createElement('div'); loading.className = 'panel-info'; loading.style.marginTop = '10px'; loading.textContent = 'Đang tải BXH...'; container.appendChild(loading);
+        try {
+            const snapshot = await cmuFirestore.collection('leaderboard').orderBy('totalCrystalsEarned', 'desc').limit(20).get();
+            if (currentTab !== 'leaderboard') return;
+            loading.remove();
+            if (snapshot.empty) { const empty = document.createElement('div'); empty.className = 'panel-info'; empty.textContent = 'Chưa có dữ liệu BXH. Hãy chơi và lưu tiến trình để xuất hiện tại đây.'; container.appendChild(empty); return; }
+            let rank = 0;
+            snapshot.forEach(doc => {
+                rank += 1; const item = doc.data() || {};
+                const row = document.createElement('div'); row.className = 'leaderboard-row';
+                const badge = document.createElement('div'); badge.className = 'leaderboard-rank'; badge.textContent = rank <= 3 ? ['🥇','🥈','🥉'][rank-1] : `#${rank}`;
+                const avatar = document.createElement('img'); avatar.className = 'leaderboard-avatar'; avatar.alt = 'Avatar'; avatar.referrerPolicy = 'no-referrer';
+                if (typeof item.avatar === 'string' && item.avatar.startsWith('https://') || (typeof item.avatar === 'string' && item.avatar.startsWith('data:image/'))) avatar.src = item.avatar;
+                else avatar.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#334155"/><text x="32" y="42" text-anchor="middle" font-size="32">⛏️</text></svg>');
+                const copy = document.createElement('div'); copy.className = 'leaderboard-copy';
+                const name = document.createElement('strong'); name.textContent = item.name || 'Thợ Mỏ';
+                const small = document.createElement('small'); small.textContent = `LV.${Number(item.level)||1} • ${item.planetName || 'Vũ trụ'} • ${Number(item.prestigeCount)||0} chuyển sinh`;
+                copy.append(name, small);
+                const value = document.createElement('div'); value.className = 'leaderboard-value'; value.textContent = `${formatNumber(Number(item.totalCrystalsEarned)||0)} 💎`;
+                row.append(badge, avatar, copy, value); container.appendChild(row);
+            });
+        } catch (error) {
+            console.error('Leaderboard load:', error);
+            loading.textContent = 'Không tải được BXH. Kiểm tra Firestore Rules: người chơi phải được phép đọc collection leaderboard.';
+        }
+    }
+
+    // --- 8. RENDER GAME TABS (AUTO, CLICK, 60 SKILLS, ACHIEVEMENTS, PRESTIGE, TOOLS, DAILY, LEADERBOARD) ---
+    function renderTabContent() {
+        const container = document.getElementById('upgrade-list');
+        const headerArea = document.getElementById('skills-header-area');
+        container.innerHTML = '';
+
+        headerArea.style.display = currentTab === 'skills' ? 'flex' : 'none';
+
+        if (currentTab === 'auto') {
+            state.autoUpgrades.forEach(item => {
+                const isMaxed = item.count >= item.maxLevel;
+                const cost = getBuildingCost(item, 1.26);
+                const canAfford = !isMaxed && state.crystals >= cost;
+                const pct = (item.count / item.maxLevel) * 100;
+
+                const card = document.createElement('div');
+                card.id = `upg-${item.id}`;
+                card.className = `upgrade-card ${isMaxed ? 'maxed' : (canAfford ? 'affordable' : 'disabled')}`;
+                card.innerHTML = `
+                    <div class="upg-left">
+                        <div class="upg-icon">${item.icon}</div>
+                        <div class="upg-info">
+                            <h4>${item.name}</h4>
+                            <p>${item.desc} (<strong>+${item.cps}/giây</strong>)</p>
+                            <div class="lvl-bar-bg"><div class="lvl-bar-fill" style="width:${pct}%"></div></div>
+                        </div>
+                    </div>
+                    <div class="upg-right">
+                        <div class="upg-count">${isMaxed ? 'TỐI ĐA' : `Cấp ${item.count}/${item.maxLevel}`}</div>
+                        <div class="upg-cost">${isMaxed ? '✅ MAX' : `💎 ${formatNumber(cost)}`}</div>
+                    </div>
+                `;
+                if (!isMaxed) {
+                    card.addEventListener('click', () => {
+                        const c = getBuildingCost(item, 1.26);
+                        if (state.crystals < c || item.count >= item.maxLevel) return;
+                        state.crystals -= c;
+                        item.count += 1;
+                        addXP(18);
+                        playSound('buy');
+                        renderTabContent();
+                        updateStatsUI();
+                        saveGame();
+                    });
+                }
+                container.appendChild(card);
+            });
+        } else if (currentTab === 'click') {
+            state.clickUpgrades.forEach(item => {
+                const isMaxed = item.count >= item.maxLevel;
+                const cost = getBuildingCost(item, 1.38);
+                const canAfford = !isMaxed && state.crystals >= cost;
+                const pct = (item.count / item.maxLevel) * 100;
+
+                const card = document.createElement('div');
+                card.id = `upg-${item.id}`;
+                card.className = `upgrade-card ${isMaxed ? 'maxed' : (canAfford ? 'affordable' : 'disabled')}`;
+                card.innerHTML = `
+                    <div class="upg-left">
+                        <div class="upg-icon">${item.icon}</div>
+                        <div class="upg-info">
+                            <h4>${item.name}</h4>
+                            <p>${item.desc} (<strong>+${formatNumber(item.bonus)}/nhát</strong>)</p>
+                            <div class="lvl-bar-bg"><div class="lvl-bar-fill" style="width:${pct}%"></div></div>
+                        </div>
+                    </div>
+                    <div class="upg-right">
+                        <div class="upg-count">${isMaxed ? 'TỐI ĐA' : `Cấp ${item.count}/${item.maxLevel}`}</div>
+                        <div class="upg-cost">${isMaxed ? '✅ MAX' : `💎 ${formatNumber(cost)}`}</div>
+                    </div>
+                `;
+                if (!isMaxed) {
+                    card.addEventListener('click', () => {
+                        const c = getBuildingCost(item, 1.38);
+                        if (state.crystals < c || item.count >= item.maxLevel) return;
+                        state.crystals -= c;
+                        item.count += 1;
+                        state.clickPower += item.bonus;
+                        addXP(18);
+                        playSound('buy');
+                        renderTabContent();
+                        updateStatsUI();
+                        saveGame();
+                    });
+                }
+                container.appendChild(card);
+            });
+        } else if (currentTab === 'skills') {
+            document.getElementById('banner-sp-count').textContent = `${state.skillPoints} SP`;
+
+            const filtered = currentSkillFilter === 'all'
+                ? state.skills
+                : state.skills.filter(s => s.category === currentSkillFilter);
+
+            filtered.forEach(sk => {
+                const isMaxed = sk.count >= sk.maxLevel;
+                const isLockedByLv = state.level < sk.reqLevel && sk.count === 0;
+                const spCost = getSkillSpCost(sk);
+                const canAfford = !isMaxed && !isLockedByLv && state.skillPoints >= spCost;
+                const pct = (sk.count / sk.maxLevel) * 100;
+
+                const card = document.createElement('div');
+                card.id = `upg-${sk.id}`;
+                card.className = `upgrade-card ${isMaxed ? 'maxed' : (canAfford ? 'sp-affordable' : 'disabled')}`;
+
+                let costLabel = `🌟 ${spCost} SP`;
+                if (isMaxed) costLabel = '✅ MAX';
+                else if (isLockedByLv) costLabel = `🔒 Cần LV.${sk.reqLevel}`;
+                else if (sk.count === 0) costLabel = `🔓 Mở (${spCost} SP)`;
+
+                card.innerHTML = `
+                    <div class="upg-left">
+                        <div class="upg-icon">${sk.icon}</div>
+                        <div class="upg-info">
+                            <h4>${sk.name}</h4>
+                            <p>${sk.desc}</p>
+                            <div class="lvl-bar-bg"><div class="lvl-bar-fill" style="width:${pct}%"></div></div>
+                        </div>
+                    </div>
+                    <div class="upg-right">
+                        <div class="upg-count">${isMaxed ? 'TỐI ĐA' : `Cấp ${sk.count}/${sk.maxLevel}`}</div>
+                        <div class="upg-cost sp-cost">${costLabel}</div>
+                    </div>
+                `;
+                if (!isMaxed && !isLockedByLv) {
+                    card.addEventListener('click', () => {
+                        const cost = getSkillSpCost(sk);
+                        if (state.skillPoints < cost || sk.count >= sk.maxLevel) {
+                            showToast(`⚠️ Không đủ Điểm Kỹ Năng! Hãy cày thêm XP để lên LV (+3 SP/cấp).`);
+                            return;
+                        }
+                        const wasLocked = sk.count === 0;
+                        state.skillPoints -= cost;
+                        sk.count += 1;
+                        playSound('buy');
+                        if (wasLocked) {
+                            showToast(`🔓 Đã mở khóa kỹ năng: ${sk.name}!`);
+                        }
+                        checkAchievements();
+                        renderTabContent();
+                        updateStatsUI();
+                        saveGame();
+                    });
+                }
+                container.appendChild(card);
+            });
+        } else if (currentTab === 'achievements') {
+            achievementsList.forEach(ach => {
+                const isUnlocked = state.unlockedAchievements.includes(ach.id);
+                const card = document.createElement('div');
+                card.className = `ach-card ${isUnlocked ? 'unlocked' : ''}`;
+                card.innerHTML = `
+                    <div>
+                        <h4 style="font-size:0.92rem; color:${isUnlocked ? '#facc15' : '#e2e8f0'};">
+                            ${isUnlocked ? '🏅' : '🔒'} ${ach.name}
+                        </h4>
+                        <p style="font-size:0.78rem; color:#94a3b8;">${ach.desc}</p>
+                    </div>
+                    <span class="ach-badge">${isUnlocked ? 'ĐÃ ĐẠT' : 'CHƯA MỞ'}</span>
+                `;
+                container.appendChild(card);
+            });
+        } else if (currentTab === 'prestige') {
+            const gain = calculatePrestigeGain();
+            const panel = document.createElement('div');
+            panel.className = 'prestige-panel';
+            panel.innerHTML = `
+                <h3 style="color:#d8b4fe;">🌌 Bước Nhảy Không Gian (Chuyển Sinh)</h3>
+                <p style="font-size:0.84rem; color:#cbd5e1; line-height:1.45;">
+                    Đặt lại tinh thể, hành tinh, trạm khoáng, nâng cấp cúp và hoàn trả toàn bộ Điểm Kỹ Năng (SP) để thu hoạch <strong>Vật Chất Tối</strong> vĩnh viễn. Mỗi đơn vị Vật Chất Tối tăng <strong>+10%</strong> toàn bộ sản lượng!
+                </p>
+                <div class="prestige-reward-box">
+                    <div style="font-size:0.78rem; color:#94a3b8;">Nhận được khi chuyển sinh ngay:</div>
+                    <div class="prestige-reward-val" id="prestige-gain-val">+${formatNumber(gain)} Vật Chất Tối</div>
+                    <div style="font-size:0.74rem; color:#94a3b8; margin-top:4px;">(Yêu cầu tích lũy tối thiểu 15.000 💎)</div>
+                </div>
+                <button class="btn-prestige" id="btn-do-prestige" ${gain <= 0 ? 'disabled' : ''}>
+                    🚀 Kích Hoạt Chuyển Sinh
+                </button>
+            `;
+            container.appendChild(panel);
+            document.getElementById('btn-do-prestige').addEventListener('click', doPrestige);
+        } else if (currentTab === 'inventory') {
+            const equippedTool = cmuTools.find(tool => tool.id === state.equippedToolId) || cmuTools[0];
+            const intro = document.createElement('div');
+            intro.style.cssText = 'padding:4px 2px 12px;color:#cbd5e1;font-size:.82rem;line-height:1.5;';
+            intro.innerHTML = `<strong style="color:#38bdf8">Kho dụng cụ khai thác</strong><br>Đang trang bị: ${equippedTool.icon} <b>${equippedTool.name}</b> • Sức mạnh x${equippedTool.multiplier}<br><span style="color:#94a3b8;font-size:.73rem">Mua dụng cụ mới rồi bấm Trang Bị để thay đổi máy khai thác.</span>`;
+            container.appendChild(intro);
+
+            cmuTools.forEach(tool => {
+                const owned = state.ownedTools.includes(tool.id);
+                const equipped = state.equippedToolId === tool.id;
+                const canBuy = !owned && state.crystals >= tool.cost;
+                const card = document.createElement('div');
+                card.className = `cmu-tool-card${equipped ? ' is-equipped' : ''}`;
+                card.innerHTML = `
+                    <div class="cmu-tool-icon">${tool.icon}</div>
+                    <div class="cmu-tool-copy">
+                        <strong>${tool.name}</strong>
+                        <small>${tool.desc}<br>Hệ số sức mạnh: x${tool.multiplier}</small>
+                    </div>
+                    <button type="button" class="cmu-tool-action" ${equipped || (!owned && !canBuy) ? 'disabled' : ''}>
+                        ${equipped ? 'ĐANG DÙNG' : (owned ? 'TRANG BỊ' : `MUA ${formatNumber(tool.cost)} 💎`)}
+                    </button>
+                `;
+                const actionButton = card.querySelector('button');
+            actionButton.dataset.toolId = tool.id;
+            actionButton.addEventListener('click', () => {
+                    if (equipped) return;
+                    if (owned) {
+                        state.equippedToolId = tool.id;
+                        showToast(`✅ Đã trang bị ${tool.name}!`);
+                    } else {
+                        if (state.crystals < tool.cost) return;
+                        state.crystals -= tool.cost;
+                        state.ownedTools.push(tool.id);
+                        state.equippedToolId = tool.id;
+                        addXP(25);
+                        playSound('buy');
+                        showToast(`🧰 Đã mua và trang bị ${tool.name}!`);
+                    }
+                    cmuRefreshToolAppearance();
+                    saveGame();
+                    renderTabContent();
+                    updateStatsUI();
+                });
+                container.appendChild(card);
+            });
+        } else if (currentTab === 'daily') {
+            cmuRenderDailyRewards(container);
+        } else if (currentTab === 'leaderboard') {
+            cmuRenderLeaderboard(container);
+        }
+    }
+
+    function doPrestige() {
+        const gain = calculatePrestigeGain();
+        if (gain <= 0) return;
+
+        state.darkMatter += gain;
+        state.prestigeCount += 1;
+        state.crystals = 0;
+        state.totalCrystalsEarned = 0;
+        state.clickPower = 1;
+        state.planetIndex = 0;
+        heat = 0;
+        isOverdrive = false;
+
+        // Reset buildings, click upgrades & refund all Skill Points based on current Level!
+        state.autoUpgrades.forEach(u => u.count = 0);
+        state.clickUpgrades.forEach(c => c.count = 0);
+        state.skills.forEach(s => s.count = 0);
+        state.skillPoints = (state.level - 1) * 3;
+
+        playSound('levelup');
+        showToast(`🌌 Chuyển sinh thành công! +${formatNumber(gain)} Vật Chất Tối & hoàn lại ${state.skillPoints} SP!`);
+        checkAchievements();
+        updatePlanetUI();
+        renderTabContent();
+        updateStatsUI();
+        saveGame();
+    }
+
+    function checkAchievements() {
+        let newlyUnlocked = false;
+        achievementsList.forEach(ach => {
+            if (!state.unlockedAchievements.includes(ach.id) && ach.check(state)) {
+                state.unlockedAchievements.push(ach.id);
+                newlyUnlocked = true;
+                showToast(`🏆 Mở khóa thành tựu: ${ach.name}!`);
+            }
+        });
+        if (newlyUnlocked && currentTab === 'achievements') {
+            renderTabContent();
+        }
+    }
+
+    // --- 9. UI UPDATES ---
+    function updatePlanetUI() {
+        const cur = planets[state.planetIndex];
+        const next = planets[state.planetIndex + 1];
+
+        clickTarget.textContent = cur.emoji;
+        clickTarget.style.borderColor = isOverdrive ? '#f97316' : cur.color;
+
+        document.getElementById('planet-name').textContent = `🪐 ${cur.name}`;
+        document.getElementById('planet-bonus').textContent = `Hệ số hành tinh: x${cur.mult.toFixed(1)}`;
+
+        const nextBtn = document.getElementById('btn-next-planet');
+        if (next) {
+            nextBtn.textContent = `Bay tới ${next.name} (${formatNumber(next.cost)} 💎)`;
+            nextBtn.disabled = state.crystals < next.cost;
+        } else {
+            nextBtn.textContent = '✨ Đã khám phá tối đa';
+            nextBtn.disabled = true;
+        }
+        cmuUpdatePlanetScene();
+    }
+
+    let cmuBuildingSignature = '';
+    function cmuUpdatePlanetScene() {
+        const globe = document.getElementById('cmu-planet-orb');
+        const emoji = document.getElementById('cmu-planet-emoji');
+        const name = document.getElementById('cmu-scene-name');
+        const description = document.getElementById('cmu-scene-description');
+        const buildingList = document.getElementById('cmu-building-list');
+        if (!globe || !emoji || !name || !description || !buildingList) return;
+
+        const planet = planets[Math.max(0, Math.min(planets.length - 1, state.planetIndex))];
+        name.textContent = `${planet.emoji} ${planet.name}`;
+        emoji.textContent = planet.emoji;
+        globe.style.boxShadow = `inset -15px -13px 24px rgba(0,0,0,.68), inset 7px 6px 13px rgba(255,255,255,.23), 0 0 24px ${planet.color}66`;
+        globe.className = 'cmu-planet-orb';
+        if (state.planetIndex === 1) globe.classList.add('red');
+        if (state.planetIndex === 2) globe.classList.add('gold');
+        if (state.planetIndex === 3) globe.classList.add('ice');
+        if (state.planetIndex >= 4) globe.classList.add('purple');
+
+        const owned = state.autoUpgrades.filter(item => item.count > 0);
+        const signature = owned.map(item => `${item.id}:${item.count}`).join('|');
+        if (signature !== cmuBuildingSignature) {
+            cmuBuildingSignature = signature;
+            if (!owned.length) {
+                buildingList.innerHTML = '<span class="cmu-building-chip">Chưa có trạm tự động</span>';
+            } else {
+                buildingList.innerHTML = owned.map(item => `<span class="cmu-building-chip">${item.icon} ${item.name} <em>×${item.count}</em></span>`).join('');
+            }
+        }
+        const total = state.autoUpgrades.reduce((sum, item) => sum + item.count, 0);
+        description.textContent = `${total} trạm/máy tự động đang hoạt động • ${formatNumber(getTotalCPS())} tinh thể mỗi giây.`;
+    }
+
+    document.getElementById('btn-next-planet').addEventListener('click', () => {
+        const next = planets[state.planetIndex + 1];
+        if (!next || state.crystals < next.cost) return;
+        state.crystals -= next.cost;
+        state.planetIndex += 1;
+        addXP(120);
+        playSound('levelup');
+        showToast(`🪐 Đã đáp xuống ${next.name}! Sản lượng x${next.mult}`);
+        checkAchievements();
+        updatePlanetUI();
+        updateStatsUI();
+        saveGame();
+    });
+
+    function updateStatsUI() {
+        document.getElementById('crystal-count').textContent = formatNumber(state.crystals);
+        document.getElementById('cpc-display').textContent = '+' + formatNumber(getEffectiveClickPower());
+        const cps = getTotalCPS();
+        document.getElementById('cps-display').textContent = cps < 10 ? cps.toFixed(1) : formatNumber(cps);
+
+        document.getElementById('dm-count').textContent = formatNumber(state.darkMatter);
+        document.getElementById('dm-bonus').textContent = formatNumber(state.darkMatter * 10);
+
+        // Skill Points UI
+        document.getElementById('sp-count').textContent = state.skillPoints;
+        document.getElementById('tab-sp-badge').textContent = state.skillPoints;
+        const bannerSp = document.getElementById('banner-sp-count');
+        if (bannerSp) bannerSp.textContent = `${state.skillPoints} SP`;
+
+        // Level & XP UI
+        const neededXP = getNextLevelXP();
+        document.getElementById('player-lv').textContent = `LV. ${state.level}`;
+        document.getElementById('player-xp-bar').style.width = `${Math.min(100, (state.xp / neededXP) * 100)}%`;
+        document.getElementById('player-xp-text').textContent = `${formatNumber(state.xp)}/${formatNumber(neededXP)} XP`;
+
+        // Overdrive Bar
+        const bar = document.getElementById('overdrive-bar');
+        const statusText = document.getElementById('overdrive-text');
+        const nebula = document.getElementById('nebula-glow');
+
+        if (isOverdrive) {
+            bar.style.width = `${(overdriveTimer / 8) * 100}%`;
+            bar.classList.add('overdrive-mode');
+            statusText.textContent = `QUÁ TẢI x2! (${overdriveTimer.toFixed(1)}s)`;
+            statusText.classList.add('active');
+            nebula.classList.add('overdrive');
+        } else {
+            bar.style.width = `${heat}%`;
+            bar.classList.remove('overdrive-mode');
+            statusText.textContent = heat > 0 ? `Tích nhiệt ${Math.floor(heat)}%` : 'Bình thường (x1)';
+            statusText.classList.remove('active');
+            nebula.classList.remove('overdrive');
+        }
+
+        // Next Planet button
+        const next = planets[state.planetIndex + 1];
+        if (next) {
+            document.getElementById('btn-next-planet').disabled = state.crystals < next.cost;
+        }
+
+        // Hành tinh và các trạm tự động đang sở hữu.
+        cmuUpdatePlanetScene();
+        cmuRefreshToolAppearance();
+
+        // Update affordability in active list
+        if (currentTab === 'auto' || currentTab === 'click') {
+            const list = currentTab === 'auto' ? state.autoUpgrades : state.clickUpgrades;
+            const growth = currentTab === 'auto' ? 1.26 : 1.38;
+            list.forEach(item => {
+                const card = document.getElementById(`upg-${item.id}`);
+                if (card && item.count < item.maxLevel) {
+                    const cost = getBuildingCost(item, growth);
+                    card.classList.toggle('affordable', state.crystals >= cost);
+                    card.classList.toggle('disabled', state.crystals < cost);
+                }
+            });
+        } else if (currentTab === 'inventory') {
+            document.querySelectorAll('.cmu-tool-action[data-tool-id]').forEach(button => {
+                const tool = cmuTools.find(item => item.id === button.dataset.toolId);
+                if (!tool) return;
+                const owned = state.ownedTools.includes(tool.id);
+                const equipped = state.equippedToolId === tool.id;
+                button.disabled = equipped || (!owned && state.crystals < tool.cost);
+            });
+        } else if (currentTab === 'prestige') {
+            const gain = calculatePrestigeGain();
+            const gEl = document.getElementById('prestige-gain-val');
+            const bEl = document.getElementById('btn-do-prestige');
+            if (gEl) gEl.textContent = `+${formatNumber(gain)} Vật Chất Tối`;
+            if (bEl) bEl.disabled = gain <= 0;
+        }
+    }
+
+    // --- 10. GOLDEN METEOR EVENT ---
+    const goldenMeteor = document.getElementById('golden-meteor');
+    let goldenTimeout = null;
+
+    function triggerGoldenMeteor() {
+        const wrapper = document.querySelector('.clicker-zone');
+        goldenMeteor.style.left = `${Math.max(20, Math.random() * (wrapper.clientWidth - 80))}px`;
+        goldenMeteor.style.top = `${Math.max(80, Math.random() * (wrapper.clientHeight - 80))}px`;
+        goldenMeteor.style.display = 'block';
+        goldenTimeout = setTimeout(() => { goldenMeteor.style.display = 'none'; }, 7500);
+    }
+
+    goldenMeteor.addEventListener('click', (e) => {
+        clearTimeout(goldenTimeout);
+        goldenMeteor.style.display = 'none';
+        const reward = Math.max(75, Math.floor(getTotalCPS() * 25 + getEffectiveClickPower() * 30));
+        state.crystals += reward;
+        state.totalCrystalsEarned += reward;
+        addXP(45);
+        playSound('levelup');
+        spawnFloatingText(e.clientX, e.clientY, `☄️ +${formatNumber(reward)}!`, 'golden');
+        showToast(`☄️ Thu hoạch Thiên Thạch Năng Lượng: +${formatNumber(reward)} tinh thể!`);
+        updateStatsUI();
+        saveGame();
+    });
+
+    setInterval(() => {
+        if (goldenMeteor.style.display !== 'block') triggerGoldenMeteor();
+    }, 38000);
+
+    // --- 11. TABS, FILTERS, MODALS & SETTINGS ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentTab = btn.dataset.tab;
+            renderTabContent();
+            updateStatsUI();
+        });
+    });
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentSkillFilter = chip.dataset.filter;
+            renderTabContent();
+            updateStatsUI();
+        });
+    });
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    document.querySelectorAll('.btn-close-modal, [data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    function syncSettingsUI() {
+        document.getElementById('set-bgm-toggle').checked = state.settings.bgmEnabled;
+        document.getElementById('set-bgm-vol').value = Math.round(state.settings.bgmVolume * 100);
+        document.getElementById('set-sfx-toggle').checked = state.settings.sfxEnabled;
+        document.getElementById('set-particles-toggle').checked = state.settings.particlesEnabled;
+        const cloudConfig = cmuGetConfiguredFirebase();
+        const cloudStatus = document.getElementById('cmu-cloud-status');
+        if (cloudStatus && !cmuCloudReady && !cmuCloudLoading) {
+            cloudStatus.textContent = cloudConfig
+                ? 'Đã có Firebase config. Đang kết nối Cloud Save...'
+                : 'Chưa cấu hình Firebase. Hiện chỉ lưu trong trình duyệt/phiên hiện tại; điền DEFAULT_FIREBASE_CONFIG để bật Cloud Save.';
+        }
+    }
+
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+        syncSettingsUI();
+        openModal('settings-modal');
+    });
+
+    document.getElementById('set-bgm-toggle').addEventListener('change', (e) => {
+        state.settings.bgmEnabled = e.target.checked;
+        saveGame();
+    });
+
+    document.getElementById('set-bgm-vol').addEventListener('input', (e) => {
+        state.settings.bgmVolume = Number(e.target.value) / 100;
+        saveGame();
+    });
+
+    document.getElementById('set-sfx-toggle').addEventListener('change', (e) => {
+        state.settings.sfxEnabled = e.target.checked;
+        saveGame();
+    });
+
+    document.getElementById('set-particles-toggle').addEventListener('change', (e) => {
+        state.settings.particlesEnabled = e.target.checked;
+        saveGame();
+    });
+
+    document.getElementById('btn-manual-save').addEventListener('click', async () => {
+        saveGame();
+        if (cmuAccountUser?.emailVerified) await cmuWriteCloudSave();
+        showToast(cmuAccountUser?.emailVerified && cmuCloudReady ? '☁️ Đã lưu tài nguyên lên Cloud!' : '💾 Đã lưu bản trên thiết bị. Đăng nhập và xác minh Gmail để đồng bộ Cloud.');
+    });
+
+    // --- NGÔN NGỮ VI / EN ---
+    function applyGameLanguage() {
+        const english = state.settings.language === 'en';
+        document.getElementById('btn-toggle-language').textContent = english ? '🌐 VI' : '🌐 EN';
+        document.getElementById('btn-open-profile').textContent = english ? '📊 Profile' : '📊 Hồ Sơ';
+        document.getElementById('btn-open-settings').textContent = english ? '⚙️ Settings' : '⚙️ Cài Đặt';
+        document.querySelector('.score-label').textContent = english ? 'Cosmic Crystal Storage' : 'Kho Tinh Thể Vũ Trụ';
+        const labels = {
+            auto: english ? '🛰️ Mining' : '🛰️ Trạm Khoáng',
+            click: english ? '⛏️ Pickaxe' : '⛏️ Nâng Cúp',
+            skills: english ? '⚡ 60 Skills' : '⚡ 60 Skills',
+            achievements: english ? '🏆 Achievements' : '🏆 Thành Tựu',
+            prestige: english ? '🌌 Rebirth' : '🌌 Chuyển Sinh',
+            inventory: english ? '🧰 Tools' : '🧰 Dụng Cụ',
+            daily: english ? '🎁 Daily' : '🎁 Hằng Ngày',
+            leaderboard: english ? '🏆 Ranking' : '🏆 BXH'
+        };
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            const key = btn.dataset.tab;
+            if (key === 'skills') {
+                const badge = document.getElementById('tab-sp-badge');
+                btn.textContent = labels[key] + ' ';
+                if (badge) btn.appendChild(badge);
+            } else if (labels[key]) {
+                btn.textContent = labels[key];
+            }
+        });
+    }
+
+    document.getElementById('btn-toggle-language').addEventListener('click', () => {
+        state.settings.language = state.settings.language === 'en' ? 'vi' : 'en';
+        applyGameLanguage();
+        saveGame();
+    });
+
+    // Profile Modal
+    function updateProfileModal() {
+        document.getElementById('prof-user-name').textContent = cmuAccountUser?.emailVerified
+            ? `Thợ Mỏ ${String(cmuAccountUser.uid).slice(-5).toUpperCase()}`
+            : 'Thợ Mỏ Khách';
+        const privateDetails = document.getElementById('prof-account-details');
+        if (privateDetails) {
+            if (cmuAccountUser?.emailVerified) {
+                const profile = cmuAccountProfile || {};
+                privateDetails.textContent = `${cmuAccountUser.email} • Tuổi: ${profile.age || '—'} • Giới tính: ${profile.gender || 'Không muốn tiết lộ'}`;
+            } else privateDetails.textContent = 'Đang chơi ở chế độ khách';
+        }
+        const avatarControls = document.getElementById('profile-avatar-controls');
+        const avatarPreview = document.getElementById('prof-avatar-preview');
+        if (avatarControls && avatarPreview) {
+            avatarControls.style.display = cmuAccountUser?.emailVerified ? 'flex' : 'none';
+            const avatarSource = state.customAvatar || '';
+            if (avatarSource) { avatarPreview.src = avatarSource; avatarPreview.style.display = 'block'; }
+            else { avatarPreview.removeAttribute('src'); avatarPreview.style.display = 'none'; }
+        }
+        document.getElementById('prof-rank-title').textContent = `Cấp độ LV. ${state.level} • ${planets[state.planetIndex].name}`;
+        document.getElementById('prof-playtime').textContent = formatTime(state.playTimeSeconds);
+        document.getElementById('prof-clicks').textContent = formatNumber(state.totalClicks);
+        document.getElementById('prof-total-crystals').textContent = formatNumber(state.totalCrystalsEarned);
+
+        const learnedCount = state.skills.filter(s => s.count > 0).length;
+        document.getElementById('prof-skills-learned').textContent = `${learnedCount}/60`;
+        document.getElementById('prof-achievements').textContent = `${state.unlockedAchievements.length}/${achievementsList.length}`;
+        document.getElementById('prof-prestiges').textContent = state.prestigeCount;
+    }
+
+    async function cmuCompressAvatar(file) {
+        if (!file || !file.type.startsWith('image/')) throw new Error('Vui lòng chọn một tệp hình ảnh.');
+        if (file.size > 8 * 1024 * 1024) throw new Error('Ảnh gốc quá lớn. Hãy chọn ảnh dưới 8 MB.');
+        const objectUrl = URL.createObjectURL(file);
+        try {
+            const img = await new Promise((resolve, reject) => {
+                const image = new Image(); image.onload = () => resolve(image); image.onerror = () => reject(new Error('Không đọc được ảnh.')); image.src = objectUrl;
+            });
+            const canvas = document.createElement('canvas'); canvas.width = 192; canvas.height = 192;
+            const ctx = canvas.getContext('2d');
+            const side = Math.min(img.width, img.height);
+            const sx = (img.width - side) / 2; const sy = (img.height - side) / 2;
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, 192, 192);
+            return canvas.toDataURL('image/jpeg', 0.68);
+        } finally { URL.revokeObjectURL(objectUrl); }
+    }
+
+    document.getElementById('prof-avatar-file').addEventListener('change', async event => {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = '';
+        if (!file) return;
+        if (!cmuAccountUser?.emailVerified) { showToast('Hãy đăng nhập và xác minh Gmail để đổi ảnh đại diện.'); return; }
+        try {
+            state.customAvatar = await cmuCompressAvatar(file);
+            updateProfileModal(); saveGame();
+            showToast('✅ Đã cập nhật ảnh đại diện!');
+        } catch (error) { showToast(`⚠️ ${error.message}`); }
+    });
+
+    document.getElementById('prof-avatar-reset').addEventListener('click', () => {
+        if (!cmuAccountUser?.emailVerified) return;
+        state.customAvatar = ''; updateProfileModal(); saveGame();
+        showToast('✅ Đã xóa ảnh đại diện tùy chỉnh.');
+    });
+
+    document.getElementById('btn-open-profile').addEventListener('click', () => {
+        updateProfileModal();
+        openModal('profile-modal');
+    });
+
+    // --- 12. OPENING LOADING SEQUENCE ---
+    function runOpeningLoader() {
+        const bar = document.getElementById('loader-bar');
+        const pctText = document.getElementById('loader-percent');
+        const tipText = document.getElementById('loader-tip');
+        const screen = document.getElementById('loading-screen');
+        if (!screen || !bar || !pctText || !tipText) return;
+
+        const tips = [
+            'Đang hiệu chỉnh lưỡi cúp plasma...',
+            'Đang tải cây 60 kỹ năng & Điểm KN (SP)...',
+            'Đang chuẩn bị hệ thống tài khoản và Cloud Save...',
+            'Sẵn sàng xuất phát!'
+        ];
+
+        let progress = 0;
+        let completed = false;
+        const revealGame = () => {
+            if (completed) return;
+            completed = true;
+            screen.classList.add('hidden');
+        };
+
+        // Hard timeout: always let the player enter, even if another startup task fails.
+        const fallbackTimer = setTimeout(() => {
+            console.warn('Loading failsafe activated.');
+            revealGame();
+        }, 6500);
+
+        const timer = setInterval(() => {
+            if (completed) { clearInterval(timer); return; }
+            progress = Math.min(100, progress + Math.floor(Math.random() * 8) + 4);
+            bar.style.width = `${progress}%`;
+            pctText.textContent = `${progress}%`;
+            const tipIdx = progress >= 100 ? 3 : Math.min(2, Math.floor(progress / 34));
+            tipText.textContent = tips[tipIdx];
+
+            if (progress >= 100) {
+                clearInterval(timer);
+                clearTimeout(fallbackTimer);
+                setTimeout(revealGame, 350);
+            }
+        }, 150);
+    }
+
+    // --- 13. MAIN LOOPS ---
+    setInterval(() => {
+        if (isOverdrive) {
+            overdriveTimer -= 0.1;
+            if (overdriveTimer <= 0) {
+                isOverdrive = false;
+                heat = 0;
+                updatePlanetUI();
+            }
+        } else if (heat > 0) {
+            heat = Math.max(0, heat - 1.8);
+        }
+
+        const cps = getTotalCPS();
+        if (cps > 0) {
+            const earned = cps / 10;
+            state.crystals += earned;
+            state.totalCrystalsEarned += earned;
+        }
+
+        updateStatsUI();
+    }, 100);
+
+    setInterval(() => {
+        state.playTimeSeconds += 1;
+        checkAchievements();
+        if (document.getElementById('profile-modal').style.display === 'flex') {
+            document.getElementById('prof-playtime').textContent = formatTime(state.playTimeSeconds);
+        }
+    }, 1000);
+
+    setInterval(saveGame, 10000);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+            saveGame();
+            cmuWriteCloudSave();
+        }
+    });
+    window.addEventListener('beforeunload', () => {
+        saveGame();
+        cmuWriteCloudSave();
+    });
+    window.addEventListener('pagehide', () => {
+        saveGame();
+        cmuWriteCloudSave();
+    });
+
+    // --- INITIALIZE ---
+    loadGame();
+    applyGameLanguage();
+    renderTabContent();
+    updateStatsUI();
+    const savedFirebaseConfig = cmuGetConfiguredFirebase();
+    if (savedFirebaseConfig) {
+        cmuConnectFirebase(savedFirebaseConfig, true);
+    } else {
+        const status = document.getElementById('cmu-cloud-status');
+        if (status) status.textContent = 'Chủ game cần điền DEFAULT_FIREBASE_CONFIG, bật Email/Password và tạo Firestore để bật đăng ký, đăng nhập và Cloud Save.';
+    }
+    // Loading screen already started at the beginning of this script.
+</script>
+</body>
+</html>
+
+
