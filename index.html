@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Thợ Mỏ Vũ Trụ - Cosmic Miner Ultimate</title>
+    <title>Thợ Mỏ Vũ Trụ - Cosmic Miner Ultimate • Neon Event</title>
     <style>
         :root {
             --bg-space: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
@@ -1104,9 +1104,69 @@
         .cmu-tool-action { border:0; border-radius:9px; padding:8px 10px; font-weight:900; font-size:.72rem; background:#00d2ff; color:#07111f; cursor:pointer; white-space:nowrap; }
         .cmu-tool-action:disabled { background:#334155; color:#cbd5e1; cursor:not-allowed; }
         .cmu-cloud-box { margin-top:10px; padding:10px; border:1px solid rgba(168,85,247,.35); border-radius:12px; background:rgba(88,28,135,.12); }
-        #settings-modal .modal-box { width:min(440px, calc(100vw - 28px)); max-height:min(84vh, 620px); overflow-y:auto; overscroll-behavior:contain; padding:18px; }
-        #settings-modal .modal-header { position:sticky; top:-18px; z-index:5; background:#1e293b; padding-top:3px; }
-        #settings-modal .setting-row { padding:7px 0; }
+        /* Settings modal: compact size only; other windows remain unchanged. */
+        #settings-modal .modal-box {
+            width: min(350px, calc(100vw - 32px));
+            max-width: 350px;
+            max-height: min(74vh, 480px);
+            height: auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 14px;
+            border-radius: 16px;
+        }
+        #settings-modal .modal-header {
+            position: sticky;
+            top: -14px;
+            z-index: 5;
+            background: #1e293b;
+            padding-top: 2px;
+            margin-bottom: 9px;
+            padding-bottom: 7px;
+        }
+        #settings-modal .modal-header h3 { font-size: 1rem; }
+        #settings-modal .setting-row { padding: 6px 0; font-size: .8rem; }
+        #settings-modal .client-id-box { padding: 8px; margin-top: 8px; }
+        #settings-modal .account-auth-note { font-size: .66rem; line-height: 1.35; }
+
+        /* Profile modal: compact dimensions; scroll inside instead of expanding. */
+        #profile-modal .modal-box {
+            width: min(390px, calc(100vw - 28px));
+            max-width: 390px;
+            max-height: min(76vh, 600px);
+            height: auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 14px;
+            border-radius: 16px;
+        }
+        #profile-modal .modal-header {
+            position: sticky;
+            top: -14px;
+            z-index: 5;
+            background: #1e293b;
+            padding-top: 2px;
+            margin-bottom: 9px;
+            padding-bottom: 7px;
+        }
+        #profile-modal .modal-header h3 { font-size: 1rem; }
+        #profile-modal .profile-avatar-wrap { gap: 10px; margin: 3px 0 10px; }
+        #profile-modal .profile-avatar-preview { width: 64px; height: 64px; }
+        #profile-modal .profile-edit-box { margin: 9px 0; padding: 9px; }
+        #profile-modal .profile-edit-box textarea { min-height: 48px; }
+        #profile-modal .profile-save-btn { padding: 8px; margin-top: 7px; }
+        #profile-modal .profile-achievements { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+        #profile-modal .profile-achievement-chip { padding: 7px 4px; font-size: .63rem; }
+        #profile-modal .profile-grid { gap: 7px; margin-top: 8px; }
+        #profile-modal .stat-card { padding: 8px; }
+        #profile-modal .stat-card-val { font-size: 1rem; }
+        @media(max-width:520px) {
+            #profile-modal .modal-box { width: min(370px, calc(100vw - 24px)); max-height: 78vh; padding: 12px; }
+            #profile-modal .profile-achievements { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            #profile-modal .profile-achievement-chip { font-size: .59rem; padding: 6px 3px; }
+        }
         .cmu-cloud-details { margin-top:10px; border:1px solid rgba(168,85,247,.32); border-radius:11px; background:rgba(88,28,135,.10); }
         .cmu-cloud-details > summary { padding:9px 11px; color:#e9d5ff; font-size:.78rem; font-weight:800; cursor:pointer; list-style:none; }
         .cmu-cloud-details > summary::-webkit-details-marker { display:none; }
@@ -1147,6 +1207,42 @@
         .daily-claim-btn { width:100%; border:0; border-radius:11px; padding:12px; color:#08111f; background:linear-gradient(135deg,#facc15,#f59e0b); font-weight:900; cursor:pointer; }
         .daily-claim-btn:disabled { background:#334155; color:#94a3b8; cursor:not-allowed; }
         .panel-info { padding:10px; border-radius:10px; background:rgba(15,23,42,.75); color:#cbd5e1; font-size:.75rem; line-height:1.5; }
+        /* Social: global chat, public profiles and G-rated GIF picker. */
+        .leaderboard-row { flex-wrap:wrap; }
+        .leaderboard-profile-btn { border:1px solid rgba(56,189,248,.35); border-radius:8px; padding:7px 9px; background:rgba(14,116,144,.22); color:#bae6fd; font-size:.68rem; font-weight:900; cursor:pointer; white-space:nowrap; }
+        .leaderboard-type { color:#94a3b8; font-weight:700; }
+        #chat-modal .modal-box { width:min(560px,calc(100vw - 24px)); max-width:560px; height:min(690px,86vh); max-height:86vh; padding:14px; display:flex; flex-direction:column; }
+        #chat-modal .modal-header { flex:0 0 auto; }
+        .cmu-chat-note { padding:8px 10px; margin-bottom:9px; border-radius:9px; background:rgba(15,23,42,.8); color:#cbd5e1; font-size:.7rem; line-height:1.4; }
+        #chat-messages { flex:1 1 auto; min-height:120px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:5px 3px 12px; overscroll-behavior:contain; }
+        .cmu-chat-msg { max-width:88%; align-self:flex-start; padding:8px 10px; border:1px solid rgba(56,189,248,.2); border-radius:12px 12px 12px 4px; background:rgba(15,23,42,.88); overflow-wrap:anywhere; }
+        .cmu-chat-msg.own { align-self:flex-end; border-color:rgba(168,85,247,.38); background:rgba(88,28,135,.24); border-radius:12px 12px 4px 12px; }
+        .cmu-chat-meta { display:flex; align-items:center; gap:7px; margin-bottom:4px; color:#94a3b8; font-size:.65rem; }
+        .cmu-chat-author { border:0; padding:0; background:transparent; color:#7dd3fc; font-weight:900; cursor:pointer; }
+        .cmu-chat-body { color:#f1f5f9; font-size:.8rem; line-height:1.45; white-space:pre-wrap; word-break:break-word; }
+        .cmu-chat-gif { display:block; width:min(230px,100%); max-height:190px; object-fit:contain; margin-top:5px; border-radius:9px; background:#020617; }
+        #chat-fast-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:8px; }
+        .cmu-fast-btn { border:1px solid rgba(56,189,248,.28); border-radius:9px; padding:8px 5px; background:rgba(14,116,144,.2); color:#e0f2fe; font-size:.72rem; font-weight:800; cursor:pointer; }
+        #chat-normal-composer { display:flex; gap:7px; align-items:flex-end; margin-top:8px; }
+        #chat-text-input { flex:1; min-width:0; min-height:42px; max-height:100px; resize:vertical; border:1px solid #475569; border-radius:9px; background:#0b1220; color:#f8fafc; padding:9px; font-size:.8rem; user-select:text; -webkit-user-select:text; }
+        .cmu-chat-action { border:0; border-radius:9px; padding:10px 11px; background:#0284c7; color:white; font-weight:900; font-size:.75rem; cursor:pointer; }
+        .cmu-chat-action.secondary { background:#334155; color:#e2e8f0; }
+        #chat-gif-panel { display:none; margin-top:8px; border:1px solid rgba(168,85,247,.3); border-radius:10px; padding:8px; background:rgba(15,23,42,.76); }
+        .cmu-gif-search { display:flex; gap:6px; }
+        #chat-gif-search-input { flex:1; min-width:0; border:1px solid #475569; border-radius:8px; background:#0b1220; color:#f8fafc; padding:8px; font-size:.78rem; user-select:text; }
+        #chat-gif-results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; max-height:190px; overflow:auto; margin-top:8px; }
+        .cmu-gif-option { border:1px solid rgba(148,163,184,.2); padding:2px; border-radius:8px; background:#020617; cursor:pointer; min-width:0; }
+        .cmu-gif-option img { width:100%; height:76px; object-fit:cover; border-radius:5px; display:block; }
+        .cmu-chat-footer { color:#64748b; font-size:.62rem; line-height:1.35; margin-top:6px; }
+        #prof-public-actions { display:none; margin:8px 0 12px; }
+        #prof-public-chat-btn { width:100%; border:0; border-radius:9px; padding:9px; color:#06111f; background:linear-gradient(135deg,#0284c7,#00d2ff); font-weight:900; cursor:pointer; }
+        @media(max-width:520px) {
+            #chat-modal { padding:8px; }
+            #chat-modal .modal-box { width:calc(100vw - 16px); height:88vh; max-height:88vh; padding:10px; }
+            #chat-fast-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .cmu-fast-btn { font-size:.68rem; }
+            #chat-gif-results { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        }
         @media(max-width:520px) { .daily-reward-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } .profile-avatar-wrap { align-items:flex-start; } }
         .cmu-cloud-box label { display:block; color:#e9d5ff; font-size:.78rem; font-weight:800; margin-bottom:6px; }
         .cmu-cloud-box textarea { width:100%; min-height:82px; resize:vertical; border-radius:8px; border:1px solid rgba(168,85,247,.4); background:#0b1220; color:#e2e8f0; padding:8px; font-size:11px; user-select:text; -webkit-user-select:text; }
@@ -1173,18 +1269,134 @@
         }
         .btn-danger { background: #ef4444; color: white; }
         .btn-cancel { background: #334155; color: #e2e8f0; }
+
+        /* Intro/loading scene: animated, lightweight pseudo-3D planet and bottom progress area. */
+        #loading-screen { justify-content:center; }
+        .loading-main { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; width:100%; padding:14px 16px 190px; }
+        .loader-planet-stage { width:138px; height:138px; position:relative; display:grid; place-items:center; margin:0 auto 8px; perspective:700px; }
+        .loader-planet { width:94px; height:94px; border-radius:50%; position:relative; overflow:hidden; background:radial-gradient(circle at 27% 24%,#f8fdff 0%,#9de8ff 8%,#397caa 28%,#142e63 64%,#030817 100%); box-shadow:inset -17px -12px 24px rgba(0,0,0,.78),inset 7px 6px 14px rgba(255,255,255,.48),0 0 30px rgba(0,210,255,.55); animation:loaderPlanetFloat 3.2s ease-in-out infinite alternate, loaderPlanetTurn 18s linear infinite; transform-style:preserve-3d; }
+        .loader-planet:before { content:''; position:absolute; inset:-20% -45%; border-radius:50%; background:repeating-linear-gradient(165deg,transparent 0 9px,rgba(160,235,255,.34) 10px 13px,transparent 14px 23px); transform:rotate(-20deg); animation:loaderClouds 12s linear infinite; }
+        .loader-planet:after { content:''; position:absolute; left:8%; top:7%; width:42%; height:32%; border-radius:50%; background:radial-gradient(ellipse,rgba(255,255,255,.68),rgba(255,255,255,0) 72%); filter:blur(5px); }
+        .loader-planet-ring { position:absolute; width:137px; height:43px; border:2px solid rgba(147,197,253,.58); border-left-color:rgba(147,197,253,.10); border-bottom-color:rgba(147,197,253,.28); border-radius:50%; transform:rotate(-22deg) rotateX(58deg); box-shadow:0 0 12px rgba(56,189,248,.18); animation:loaderRing 10s linear infinite; }
+        .loader-planet-ring.ring-back { width:151px; height:52px; transform:rotate(28deg) rotateX(60deg); border-color:rgba(192,132,252,.34); animation-direction:reverse; }
+        .loading-bottom { position:absolute; z-index:3; left:50%; bottom:max(18px,env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(560px,calc(100% - 34px)); padding:15px 18px 12px; border:1px solid rgba(56,189,248,.25); border-radius:18px; background:rgba(3,8,20,.73); box-shadow:0 10px 35px rgba(0,0,0,.35),0 0 25px rgba(0,210,255,.10); backdrop-filter:blur(12px); text-align:center; }
+        .loading-bottom .loader-subtitle { margin-bottom:11px; min-height:18px; }
+        .loading-bottom .loader-bar-wrap { max-width:none; height:10px; }
+        .loading-bottom .loader-percent { margin-top:6px; }
+        .intro-actions { display:none; grid-template-columns:1fr 1fr; gap:9px; margin-top:13px; }
+        .intro-actions button { border:1px solid rgba(125,211,252,.45); border-radius:11px; padding:12px 10px; font-weight:900; font-size:.82rem; cursor:pointer; color:#06111f; background:linear-gradient(135deg,#38bdf8,#a5f3fc); box-shadow:0 0 16px rgba(56,189,248,.20); }
+        .intro-actions button.guest { color:#e2e8f0; background:linear-gradient(135deg,#334155,#1e293b); border-color:#64748b; }
+        .intro-note { margin-top:8px; color:#94a3b8; font-size:.67rem; line-height:1.4; }
+        #loading-screen.neon-skin-active { background:radial-gradient(ellipse at 50% 42%,#45116d 0%,#09051b 48%,#02030a 100%); }
+        #loading-screen.neon-skin-active .loader-title { color:#f0abfc; text-shadow:0 0 10px #ec4899,0 0 28px #a855f7,0 0 52px #22d3ee; }
+        #loading-screen.neon-skin-active .loader-rocket { filter:drop-shadow(0 0 9px #f0abfc) drop-shadow(0 0 25px #d946ef); }
+        #loading-screen.neon-skin-active .loader-planet { background:radial-gradient(circle at 28% 24%,#fff1ff 0%,#f0abfc 9%,#9333ea 32%,#3b0764 67%,#10051e 100%); box-shadow:inset -17px -12px 24px rgba(0,0,0,.78),inset 7px 6px 14px rgba(255,255,255,.50),0 0 38px rgba(217,70,239,.72); }
+        #loading-screen.neon-skin-active .loader-bar-fill { background:linear-gradient(90deg,#ec4899,#a855f7,#22d3ee); }
+        #loading-screen.neon-skin-active .loading-bottom { border-color:rgba(217,70,239,.48); box-shadow:0 10px 35px rgba(0,0,0,.35),0 0 25px rgba(217,70,239,.19); }
+        .profile-edit-box { margin:14px 0; padding:12px; border:1px solid rgba(56,189,248,.22); border-radius:13px; background:rgba(15,23,42,.58); }
+        .profile-edit-box label { display:block; font-size:.75rem; color:#bae6fd; font-weight:800; margin:8px 0 5px; }
+        .profile-edit-box input,.profile-edit-box textarea { width:100%; border:1px solid #475569; border-radius:9px; background:#0b1220; color:#f8fafc; padding:9px 10px; font-size:.82rem; user-select:text; -webkit-user-select:text; }
+        .profile-edit-box textarea { min-height:62px; resize:vertical; }
+        .profile-save-btn { width:100%; border:0; border-radius:9px; padding:10px; margin-top:9px; background:linear-gradient(135deg,#0284c7,#00d2ff); color:#06111f; font-weight:900; cursor:pointer; }
+        .profile-achievements { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:8px; }
+        .profile-achievement-chip { min-width:0; padding:9px 6px; border:1px solid rgba(250,204,21,.32); border-radius:10px; background:rgba(66,32,6,.25); text-align:center; color:#fde68a; font-size:.68rem; line-height:1.35; overflow-wrap:anywhere; }
+        .profile-achievement-chip small { display:block; color:#94a3b8; font-size:.62rem; margin-top:4px; }
+        .skin-card { display:flex; align-items:center; gap:10px; padding:11px; border-radius:13px; margin:7px 0; border:1px solid rgba(168,85,247,.25); background:rgba(30,27,75,.35); }
+        .skin-card.equipped { border-color:rgba(16,185,129,.65); background:rgba(6,78,59,.22); }
+        .skin-preview { width:56px; height:56px; flex:0 0 56px; display:grid; place-items:center; border-radius:12px; font-size:1.7rem; background:linear-gradient(135deg,#172554,#0f172a); border:1px solid rgba(56,189,248,.35); }
+        .skin-preview.neon { background:linear-gradient(135deg,#701a75,#312e81,#0e7490); box-shadow:inset 0 0 14px rgba(244,114,182,.3),0 0 12px rgba(217,70,239,.25); }
+        .skin-copy { min-width:0; flex:1; }
+        .skin-copy strong { display:block; color:#f8fafc; font-size:.82rem; }
+        .skin-copy small { display:block; color:#94a3b8; font-size:.68rem; line-height:1.4; margin-top:3px; }
+        .skin-action { flex:0 0 auto; border:0; border-radius:8px; padding:8px 9px; background:#a855f7; color:#fff; font-size:.68rem; font-weight:900; cursor:pointer; }
+        .skin-action:disabled { background:#334155; color:#cbd5e1; cursor:not-allowed; }
+        .skin-actions { display:flex; flex-direction:column; gap:6px; flex:0 0 auto; min-width:92px; }
+        .skin-preview-action { border:1px solid rgba(56,189,248,.48); border-radius:8px; padding:8px 9px; background:rgba(8,47,73,.8); color:#bae6fd; font-size:.68rem; font-weight:900; cursor:pointer; white-space:nowrap; }
+        .skin-actions .skin-action { width:100%; }
+        .tab-more-toggle { grid-column:1 / -1; width:100%; border:1px dashed rgba(56,189,248,.42); background:rgba(8,47,73,.4); color:#bae6fd; border-radius:10px; padding:9px; font-weight:900; font-size:.75rem; cursor:pointer; }
+        .shop-tabs:not(.expanded) > .tab-btn[data-tab]:nth-of-type(n+6) { display:none; }
+        .skin-preview-modal-box { max-width:520px; }
+        .skin-preview-stage { position:relative; min-height:280px; overflow:hidden; border-radius:16px; border:1px solid rgba(56,189,248,.35); background:radial-gradient(ellipse at 50% 42%,#123b63 0%,#08172e 52%,#020711 100%); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:22px 14px 14px; text-align:center; }
+        .skin-preview-stage.neon { background:radial-gradient(ellipse at 50% 42%,#45116d 0%,#09051b 52%,#02030a 100%); border-color:rgba(217,70,239,.58); box-shadow:inset 0 0 35px rgba(168,85,247,.16); }
+        .skin-preview-planet { position:absolute; width:132px; height:132px; border-radius:50%; top:30px; left:50%; transform:translateX(-50%); background:radial-gradient(circle at 28% 24%,#fff 0%,#93c5fd 7%,#2563eb 35%,#0f274e 70%,#050b19 100%); box-shadow:inset -18px -12px 24px rgba(0,0,0,.7),0 0 30px rgba(56,189,248,.35); }
+        .skin-preview-stage.neon .skin-preview-planet { background:radial-gradient(circle at 28% 24%,#fff1ff 0%,#f0abfc 9%,#9333ea 32%,#3b0764 67%,#10051e 100%); box-shadow:inset -17px -12px 24px rgba(0,0,0,.78),inset 7px 6px 14px rgba(255,255,255,.5),0 0 38px rgba(217,70,239,.72); }
+        .skin-preview-rocket { position:relative; z-index:1; margin-top:58px; font-size:2.2rem; filter:drop-shadow(0 0 9px rgba(125,211,252,.55)); }
+        .skin-preview-stage.neon .skin-preview-rocket { filter:drop-shadow(0 0 9px #f0abfc) drop-shadow(0 0 25px #d946ef); }
+        .skin-preview-title { position:relative; z-index:1; color:#e0f2fe; font-weight:1000; font-size:1.35rem; text-shadow:0 0 15px rgba(56,189,248,.6); margin-top:6px; }
+        .skin-preview-stage.neon .skin-preview-title { color:#f0abfc; text-shadow:0 0 10px #ec4899,0 0 28px #a855f7,0 0 52px #22d3ee; }
+        .skin-preview-subtitle { position:relative; z-index:1; font-size:.56rem; letter-spacing:2px; font-weight:900; color:#c4b5fd; margin-top:4px; }
+        .skin-preview-loading { position:relative; z-index:1; width:min(340px,95%); margin-top:18px; padding:10px 12px; border-radius:12px; background:rgba(3,8,20,.72); border:1px solid rgba(56,189,248,.25); color:#cbd5e1; font-size:.68rem; }
+        .skin-preview-stage.neon .skin-preview-loading { border-color:rgba(217,70,239,.48); box-shadow:0 0 22px rgba(217,70,239,.15); }
+        .skin-preview-bar { height:8px; border-radius:20px; overflow:hidden; background:#1e293b; margin-top:8px; }
+        .skin-preview-bar span { display:block; width:68%; height:100%; border-radius:20px; background:linear-gradient(90deg,#38bdf8,#818cf8); }
+        .skin-preview-stage.neon .skin-preview-bar span { background:linear-gradient(90deg,#ec4899,#a855f7,#22d3ee); }
+        .skin-preview-note { color:#94a3b8; font-size:.73rem; line-height:1.45; margin:10px 2px 0; }
+        @media(max-width:520px) { .skin-card { align-items:flex-start; } .skin-actions { min-width:82px; } .skin-preview-action,.skin-action { padding:7px 6px; font-size:.62rem; } .skin-preview-stage { min-height:260px; } }
+        .mail-card { padding:12px; border:1px solid rgba(56,189,248,.22); border-radius:13px; background:rgba(15,23,42,.78); margin:8px 0; }
+        .mail-card strong { display:block; color:#e0f2fe; font-size:.83rem; }
+        .mail-card p { color:#cbd5e1; font-size:.73rem; line-height:1.45; margin:6px 0 9px; }
+        .mail-card button { border:0; border-radius:8px; padding:8px 10px; background:#00d2ff; color:#06111f; font-weight:900; font-size:.7rem; cursor:pointer; }
+        .mail-card button:disabled { background:#334155; color:#cbd5e1; cursor:not-allowed; }
+        .neon-event-panel { border:1px solid rgba(217,70,239,.38); border-radius:13px; background:linear-gradient(135deg,rgba(88,28,135,.28),rgba(8,47,73,.28)); padding:12px; margin-bottom:12px; }
+        .neon-event-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin:10px 0; }
+        .neon-event-day { padding:8px 2px; border-radius:8px; text-align:center; background:rgba(15,23,42,.78); border:1px solid rgba(255,255,255,.08); color:#94a3b8; font-size:.65rem; }
+        .neon-event-day.done { color:#f5d0fe; border-color:rgba(217,70,239,.55); background:rgba(134,25,143,.25); }
+        .neon-event-day.today { box-shadow:0 0 10px rgba(34,211,238,.30); border-color:#22d3ee; }
+        .neon-event-progress { height:8px; overflow:hidden; border-radius:20px; background:#1e293b; margin-top:8px; }
+        .neon-event-progress span { display:block; height:100%; width:0; background:linear-gradient(90deg,#ec4899,#a855f7,#22d3ee); transition:width .35s ease; }
+        .cmu-planet-stage { perspective:700px; transform-style:preserve-3d; }
+        .cmu-planet-orb { animation:cmuPlanetFloat 4.8s ease-in-out infinite alternate,cmuPlanetSpin 28s linear infinite; transform-style:preserve-3d; }
+        .cmu-planet-orb:after { content:''; position:absolute; inset:0; border-radius:50%; background:linear-gradient(115deg,rgba(255,255,255,.38),transparent 24% 59%,rgba(0,0,0,.52) 100%); pointer-events:none; }
+        .cmu-planet-orbit { animation:cmuOrbitA 14s linear infinite; }
+        .cmu-planet-orbit.two { animation:cmuOrbitB 19s linear infinite reverse; }
+        @keyframes loaderPlanetFloat { from { transform:translateY(0) rotateY(-12deg); } to { transform:translateY(-7px) rotateY(12deg); } }
+        @keyframes loaderPlanetTurn { to { filter:hue-rotate(14deg); } }
+        @keyframes loaderClouds { to { transform:translateX(18%) rotate(-20deg); } }
+        @keyframes loaderRing { to { filter:hue-rotate(90deg); } }
+        @keyframes cmuPlanetFloat { from { transform:translateY(0) rotateX(5deg); } to { transform:translateY(-5px) rotateX(-5deg); } }
+        @keyframes cmuPlanetSpin { to { filter:hue-rotate(18deg); } }
+        @keyframes cmuOrbitA { to { transform:rotate(336deg); } }
+        @keyframes cmuOrbitB { to { transform:rotate(394deg); } }
+        @media(max-width:520px) { .loading-main { padding-bottom:215px; } .loading-bottom { bottom:max(10px,env(safe-area-inset-bottom)); padding:12px; } .intro-actions { grid-template-columns:1fr; } .profile-achievements { grid-template-columns:1fr; } .neon-event-grid { grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; } .skin-card { align-items:flex-start; } .skin-action { align-self:center; } }
+        @media(prefers-reduced-motion:reduce) { .loader-planet,.loader-planet:before,.loader-planet-ring,.cmu-planet-orb,.cmu-planet-orbit,.cmu-planet-orbit.two { animation:none !important; } }
+        /* Giao diện gọn: giảm khoảng trống nhưng không ẩn chức năng. */
+        body.cmu-compact-ui header { padding:7px 11px; gap:6px; }
+        body.cmu-compact-ui .header-left { gap:7px; }
+        body.cmu-compact-ui .game-container { gap:11px; padding:10px; }
+        body.cmu-compact-ui .clicker-zone { padding:14px; border-radius:18px; }
+        body.cmu-compact-ui .stats-box { padding:9px 10px; }
+        body.cmu-compact-ui .score-display { font-size:2rem; }
+        body.cmu-compact-ui .profile-grid { gap:7px; }
+        body.cmu-compact-ui .stat-card { padding:8px; }
+        body.cmu-compact-ui .cmu-planet-scene { min-height:132px; margin:8px 0 6px; }
+        body.cmu-compact-ui .tab-btn { padding:8px 9px; font-size:.76rem; }
+        body.cmu-compact-ui .panel-info { margin-bottom:8px; }
+
     </style>
 </head>
 <body>
 <!-- 1. OPENING LOADING SCREEN -->
-<div id="loading-screen">
-    <div class="loader-rocket">🚀</div>
-    <div class="loader-title">Thợ Mỏ Vũ Trụ</div>
-    <div class="loader-subtitle" id="loader-tip">Đang khởi động lò phản ứng nhiệt hạch...</div>
-    <div class="loader-bar-wrap">
-        <div class="loader-bar-fill" id="loader-bar"></div>
+<div id="loading-screen" aria-label="Màn hình mở đầu Thợ Mỏ Vũ Trụ">
+    <div class="loading-main">
+        <div class="loader-planet-stage" aria-hidden="true">
+            <div class="loader-planet-ring ring-back"></div>
+            <div class="loader-planet"></div>
+            <div class="loader-planet-ring"></div>
+        </div>
+        <div class="loader-rocket">🚀</div>
+        <div class="loader-title">Thợ Mỏ Vũ Trụ</div>
+        <div style="font-size:.76rem;color:#c4b5fd;letter-spacing:3px;font-weight:800;">COSMIC MINER • EXPLORE THE UNKNOWN</div>
     </div>
-    <div class="loader-percent" id="loader-percent">0%</div>
+    <div class="loading-bottom">
+        <div class="loader-subtitle" id="loader-tip">Đang khởi động lò phản ứng nhiệt hạch...</div>
+        <div class="loader-bar-wrap"><div class="loader-bar-fill" id="loader-bar"></div></div>
+        <div class="loader-percent" id="loader-percent">0%</div>
+        <div class="intro-actions" id="intro-actions">
+            <button type="button" id="btn-intro-google">🌐 ĐĂNG NHẬP GOOGLE</button>
+            <button type="button" class="guest" id="btn-intro-guest">🎮 CHƠI TÀI KHOẢN KHÁCH</button>
+        </div>
+        <div class="intro-note" id="intro-note">Đăng nhập Google để đồng bộ tiến trình trên nhiều lần truy cập. Chơi khách sẽ lưu trên trình duyệt này.</div>
+    </div>
 </div>
 <!-- 2. HEADER WITH PLAYER LEVEL, SKILLS, PROFILE, SETTINGS & ACCOUNT -->
 <header>
@@ -1205,7 +1417,7 @@
             🌟 Điểm KN: <span id="sp-count">0</span> SP
         </div>
 
-        <div class="dark-matter-pill" title="Mỗi Vật Chất Tối tăng +10% tổng sản lượng">
+        <div class="dark-matter-pill" title="Thạch Tím: mỗi viên tăng +10% tổng sản lượng">
             🌌 <span id="dm-count">0</span> (+<span id="dm-bonus">0</span>%)
         </div>
     </div>
@@ -1213,6 +1425,7 @@
     <div class="header-controls">
         <button class="btn-icon" id="btn-toggle-language" type="button" title="Đổi ngôn ngữ">🌐 EN</button>
         <button class="btn-icon" id="btn-open-profile">📊 Hồ Sơ</button>
+        <button class="btn-icon" id="btn-open-chat" type="button">💬 Chat</button>
         <button class="btn-icon" id="btn-open-settings">⚙️ Cài Đặt</button>
         <div id="account-auth-container">
             <button class="btn-icon" id="btn-account-open" type="button">👤 Tài khoản</button>
@@ -1294,6 +1507,8 @@
             <button class="tab-btn" data-tab="inventory">🧰 Dụng Cụ</button>
             <button class="tab-btn" data-tab="daily">🎁 Hằng Ngày</button>
             <button class="tab-btn" data-tab="leaderboard">🏆 BXH</button>
+            <button class="tab-btn" data-tab="mailbox">📬 Hộp thư</button>
+            <button class="tab-more-toggle" id="btn-toggle-extra-tabs" type="button" aria-expanded="false">▼ Hiện thêm mục</button>
         </div>
 
         <!-- SP Info & Filter bar shown only in 60 Skills tab -->
@@ -1344,7 +1559,7 @@
         <div class="client-id-box">
             <strong style="display:block;color:#38bdf8;font-size:.78rem;">☁️ Lưu tài khoản & tiến trình</strong>
             <div class="cmu-cloud-status" id="cmu-cloud-status">Đang kiểm tra kết nối Firebase...</div>
-            <div class="account-auth-note">Tài nguyên, cấp độ, kỹ năng, dụng cụ, hành tinh và phần thưởng sẽ được lưu trong Firestore theo UID của tài khoản. Dữ liệu vẫn còn khi chủ game cập nhật phiên bản HTML.</div>
+            <div class="account-auth-note">Google/Gmail: lưu tiến trình Cloud theo UID. Khách: lưu tiến trình trên máy, dùng Anonymous UID để hiện trên BXH và Fast Chat. Cập nhật HTML không xóa dữ liệu Cloud.</div>
         </div>
         <div style="margin-top:16px;display:flex;justify-content:space-between;gap:10px;">
             <button class="btn-modal btn-cancel" id="btn-manual-save" style="flex:1;">💾 Lưu Ngay</button>
@@ -1359,6 +1574,8 @@
             <button class="btn-close-modal" data-close="account-modal">✖</button>
         </div>
         <div id="account-forms-panel">
+            <button type="button" class="account-action" id="btn-account-google" style="background:linear-gradient(135deg,#ffffff,#dbeafe);color:#152033;margin:0 0 12px;">🌐 Tiếp tục bằng Google</button>
+            <div class="account-auth-note" style="margin:0 0 10px;text-align:center;">Bạn cũng có thể dùng tài khoản Gmail cũ ở phần bên dưới.</div>
             <div class="account-mode-switch">
                 <button type="button" id="account-mode-login" class="active">Đăng nhập</button>
                 <button type="button" id="account-mode-signup">Tạo tài khoản</button>
@@ -1367,16 +1584,13 @@
                 <div><label for="account-login-email">Gmail thật</label><input id="account-login-email" type="email" autocomplete="username" placeholder="tenban@gmail.com" required></div>
                 <div><label for="account-login-password">Mật khẩu</label><input id="account-login-password" type="password" autocomplete="current-password" minlength="8" placeholder="Nhập mật khẩu" required></div>
                 <button type="submit" id="account-login-submit">Đăng nhập</button>
-                <p class="account-auth-note">Chỉ chấp nhận địa chỉ @gmail.com. Tài khoản cần xác minh email để bật lưu Cloud.</p>
+                <p class="account-auth-note">Đây là cách đăng nhập cũ. Đăng nhập Google ở nút phía trên sẽ tự xác minh tài khoản và bật Cloud Save.</p>
             </form>
             <form id="account-signup-form" class="account-form" style="display:none;">
                 <div><label for="account-signup-email">Gmail thật</label><input id="account-signup-email" type="email" autocomplete="email" placeholder="tenban@gmail.com" required></div>
                 <div><label for="account-signup-password">Mật khẩu (ít nhất 8 ký tự)</label><input id="account-signup-password" type="password" autocomplete="new-password" minlength="8" placeholder="Tạo mật khẩu mới" required></div>
-                <div><label for="account-signup-gender">Giới tính</label><select id="account-signup-gender"><option value="Không muốn tiết lộ">Không muốn tiết lộ</option><option value="Nam">Nam</option><option value="Nữ">Nữ</option><option value="Khác">Khác</option></select></div>
-                <div><label for="account-signup-age">Tuổi</label><input id="account-signup-age" type="number" min="13" max="120" step="1" placeholder="Từ 13 tuổi trở lên" required></div>
-                <label style="display:flex;align-items:flex-start;gap:8px;font-weight:500;"><input id="account-signup-consent" type="checkbox" required style="width:17px;min-height:17px;flex:0 0 17px;margin-top:2px;">Tôi xác nhận mình từ 13 tuổi trở lên và đồng ý lưu email, tuổi, giới tính (nếu cung cấp) riêng tư để quản lý tài khoản.</label>
                 <button type="submit" id="account-signup-submit">Tạo tài khoản</button>
-                <p class="account-auth-note">Firebase gửi email xác minh đến Gmail của bạn. Mật khẩu được Firebase Authentication xử lý; game không lưu hoặc đọc mật khẩu. Giới tính có thể để “Không muốn tiết lộ”.</p>
+                <p class="account-auth-note">Firebase sẽ gửi email xác minh. Mật khẩu do Firebase Authentication xử lý; game không lưu hoặc đọc mật khẩu.</p>
             </form>
         </div>
         <div id="account-verify-panel" style="display:none;">
@@ -1387,12 +1601,35 @@
         </div>
         <div id="account-signed-panel" style="display:none;">
             <div class="account-status-box" id="account-signed-details"></div>
-            <p class="account-private-note">Email, tuổi và giới tính chỉ nằm trong hồ sơ riêng tư của tài khoản. BXH không hiển thị những thông tin này.</p>
+            <p class="account-private-note">Email đăng nhập chỉ dùng để nhận diện tài khoản; không hiển thị email trong bảng xếp hạng.</p>
             <button type="button" class="account-action" id="account-logout">Đăng xuất</button>
         </div>
         <div class="account-status-box" id="account-general-status" style="display:none;"></div>
     </div>
 </div>
+<!-- MODAL: SKIN PREVIEW -->
+<div class="modal-overlay" id="skin-preview-modal">
+    <div class="modal-box skin-preview-modal-box">
+        <div class="modal-header">
+            <h3 id="skin-preview-heading">👁️ Xem trước Skin</h3>
+            <button class="btn-close-modal" data-close="skin-preview-modal" type="button">✖</button>
+        </div>
+        <div id="skin-preview-stage" class="skin-preview-stage classic">
+            <div class="skin-preview-planet"></div>
+            <div class="skin-preview-rocket">🚀</div>
+            <div class="skin-preview-title">Thợ Mỏ Vũ Trụ</div>
+            <div class="skin-preview-subtitle">COSMIC MINER • EXPLORE THE UNKNOWN</div>
+            <div class="skin-preview-loading">
+                <div>Đang khởi động lò phản ứng nhiệt hạch...</div>
+                <div class="skin-preview-bar"><span></span></div>
+                <div style="text-align:right;margin-top:5px;color:#94a3b8;">68%</div>
+            </div>
+        </div>
+        <p class="skin-preview-note" id="skin-preview-description">Đây là bản xem trước. Xem trước không tự động trang bị hoặc mở khóa skin.</p>
+        <button type="button" class="profile-save-btn" data-close="skin-preview-modal">Đóng xem trước</button>
+    </div>
+</div>
+
 <!-- MODAL: PLAYER PROFILE -->
 <div class="modal-overlay" id="profile-modal">
     <div class="modal-box">
@@ -1413,7 +1650,22 @@
             <div style="font-size:1.05rem;font-weight:800;color:#f8fafc;" id="prof-user-name">Thợ Mỏ Khách</div>
             <div style="font-size:.8rem;color:#38bdf8;" id="prof-rank-title">Cấp độ 1 • Trạm Mặt Trăng</div>
             <div style="font-size:.72rem;color:#94a3b8;margin-top:4px;" id="prof-account-details">Đang chơi ở chế độ khách</div>
+            <div id="prof-bio-display" style="font-size:.75rem;color:#cbd5e1;line-height:1.4;margin-top:7px;overflow-wrap:anywhere;">Chưa có phần giới thiệu.</div>
         </div>
+        <div id="prof-public-actions">
+            <button type="button" id="prof-public-chat-btn">💬 Mở chat chung</button>
+        </div>
+        <div class="profile-edit-box">
+            <strong style="color:#38bdf8;font-size:.82rem;">✏️ Tùy chỉnh hồ sơ</strong>
+            <label for="prof-name-input">Tên hiển thị</label>
+            <input id="prof-name-input" maxlength="22" placeholder="Tên thợ mỏ của bạn">
+            <label for="prof-bio-input">Giới thiệu</label>
+            <textarea id="prof-bio-input" maxlength="120" placeholder="Viết vài dòng giới thiệu... "></textarea>
+            <button type="button" class="profile-save-btn" id="prof-save-details">💾 Lưu hồ sơ</button>
+            <div class="account-auth-note">Hồ sơ khách được lưu trên trình duyệt; đăng nhập Google để đồng bộ sang thiết bị khác.</div>
+        </div>
+        <div style="margin:10px 0 5px;color:#facc15;font-size:.82rem;font-weight:900;">🏆 3 thành tích nổi bật đã đạt</div>
+        <div class="profile-achievements" id="prof-top-achievements"><div class="profile-achievement-chip">Chưa có thành tích<small>Hãy bắt đầu khai thác!</small></div></div>
         <div class="profile-grid">
             <div class="stat-card">
                 <div class="stat-card-val" id="prof-playtime">00:00:00</div>
@@ -1440,6 +1692,33 @@
                 <div class="stat-card-lbl">🌌 Số lần Chuyển Sinh</div>
             </div>
         </div>
+    </div>
+</div>
+<!-- MODAL: GLOBAL CHAT -->
+<div class="modal-overlay" id="chat-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>💬 Chat chung Thợ Mỏ</h3>
+            <button class="btn-close-modal" data-close="chat-modal">✖</button>
+        </div>
+        <div class="cmu-chat-note" id="chat-access-note">Đang kiểm tra quyền chat...</div>
+        <div id="chat-messages" aria-live="polite">
+            <div class="panel-info">Tin nhắn sẽ xuất hiện tại đây khi có người chơi kết nối.</div>
+        </div>
+        <div id="chat-fast-actions"></div>
+        <div id="chat-normal-composer" style="display:none;">
+            <textarea id="chat-text-input" maxlength="240" rows="2" placeholder="Nhập tin nhắn (tối đa 240 ký tự)..."></textarea>
+            <button type="button" class="cmu-chat-action" id="chat-send-btn">Gửi</button>
+            <button type="button" class="cmu-chat-action secondary" id="chat-gif-toggle">GIF</button>
+        </div>
+        <div id="chat-gif-panel">
+            <div class="cmu-gif-search">
+                <input id="chat-gif-search-input" maxlength="50" placeholder="Tìm GIF...">
+                <button type="button" class="cmu-chat-action" id="chat-gif-search-btn">Tìm</button>
+            </div>
+            <div id="chat-gif-results"><div class="panel-info">Nhập từ khóa để tìm GIF.</div></div>
+        </div>
+        <div class="cmu-chat-footer">GIFs powered by GIPHY • Không gửi mật khẩu, email, địa chỉ hoặc thông tin riêng tư. Khách chỉ dùng Fast Chat.</div>
     </div>
 </div>
 <script>
@@ -1488,7 +1767,11 @@
     // =========================================================================
     // CẤU HÌNH CHỦ GAME: Firebase Web App config (không phải mật khẩu/secret).
     // Firebase Console > Project settings > Your apps > Web app.
-    // Bật Authentication > Sign-in method > Email/Password và tạo Firestore Database.
+    // Bật Authentication > Sign-in method > Google + Anonymous và tạo Firestore Database.
+    // true = giao diện gọn hơn; đổi thành false nếu muốn khoảng cách lớn như bản cũ.
+    const CMU_COMPACT_UI = true;
+    document.body.classList.toggle('cmu-compact-ui', CMU_COMPACT_UI);
+
     const DEFAULT_FIREBASE_CONFIG = { 
   apiKey : "AIzaSyDqn4PoMDjinhVoQVS_6xSVFIIWAQlQXRk" , 
   authDomain : "mine-moon-clicker.firebaseapp.com" , 
@@ -1503,21 +1786,53 @@
       rules_version = '2';
       service cloud.firestore {
         match /databases/{database}/documents {
-          // Hồ sơ riêng tư và gameState: chỉ đúng chủ tài khoản mới được đọc/ghi.
+          function isGuest() {
+            return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous';
+          }
+          function isVerifiedAccount() {
+            return request.auth != null && request.auth.token.email_verified == true;
+          }
           match /users/{userId} {
             allow read, create, update: if request.auth != null && request.auth.uid == userId;
             allow delete: if false;
           }
-          // BXH chỉ chứa tên hiển thị ngẫu nhiên, avatar, cấp độ và thành tích.
-          // Không ghi email, mật khẩu, tuổi hoặc giới tính vào collection này.
           match /leaderboard/{userId} {
             allow read: if true;
-            allow create, update: if request.auth != null && request.auth.uid == userId;
+            allow create, update: if request.auth != null && request.auth.uid == userId && (isGuest() || isVerifiedAccount());
             allow delete: if false;
+          }
+          match /chatMessages/{messageId} {
+            allow read: if request.auth != null;
+            allow create: if request.auth != null
+              && request.resource.data.keys().hasAll(['uid','name','avatar','type','text','gifUrl','createdAt'])
+              && request.resource.data.keys().hasOnly(['uid','name','avatar','type','text','gifUrl','createdAt'])
+              && request.resource.data.uid == request.auth.uid
+              && request.resource.data.name is string
+              && request.resource.data.name.size() > 0
+              && request.resource.data.name.size() <= 22
+              && request.resource.data.avatar is string
+              && request.resource.data.text is string
+              && request.resource.data.text.size() <= 240
+              && request.resource.data.gifUrl is string
+              && request.resource.data.createdAt == request.time
+              && (
+                (isGuest()
+                  && request.resource.data.type == 'fast'
+                  && request.resource.data.text in ['👋 Xin chào!','👍 Tuyệt vời!','😂 Haha!','❤️ Cảm ơn!','⛏️ Cùng đào nào!','🚀 Đi thôi!','🎉 Chúc mừng!','🙏 Xin lỗi!','🤝 Đồng ý!','😮 Ghê thật!','💎 Tôi tìm thấy tinh thể!'])
+                ||
+                (isVerifiedAccount()
+                  && request.resource.data.type in ['text','fast','gif']
+                  && (request.resource.data.type != 'gif'
+                    || (request.resource.data.gifUrl.size() <= 1500
+                      && request.resource.data.gifUrl.matches('https://media[0-9]*\\.giphy\\.com/.*'))))
+              );
+            allow update, delete: if false;
           }
         }
       }
-      Lưu ý: BXH client-side phù hợp game cá nhân/giải trí, không chống gian lận bằng DevTools.
+      // Chat khách: chỉ đúng danh sách Fast Chat phía trên; tài khoản đã xác minh mới được gửi chữ/GIF.
+      // BXH public chỉ lưu tên hiển thị, avatar, cấp độ và thống kê game; không ghi email/mật khẩu.
+      // Firestore Rules kiểm soát quyền cơ bản; game vẫn nên được giám sát và cập nhật thường xuyên.
     */
 
     // --- 1. GENERATE 50 UNIQUE SKILLS WITH SKILL POINT (SP) COSTS & MAX LEVELS ---
@@ -1616,6 +1931,16 @@
         { id: 'cosmic_singularity', name: 'Máy Cắt Điểm Kỳ Dị', icon: '🕳️', cost: 95000000000, multiplier: 150, desc: 'Công cụ tối thượng tăng sức mạnh khai thác x150.' }
     ];
 
+    // Skin màn hình tải: skin NEON chỉ có thể mở trong sự kiện 14 ngày của bản build này.
+    const cmuSkins = [
+        { id: 'classic_loading', name: 'Không Gian Cơ Bản', icon: '🚀', desc: 'Giao diện màn hình tải mặc định.' },
+        { id: 'neon_loading', name: 'NEON COSMIC', icon: '🌌', desc: 'Hiệu ứng neon tím-hồng-xanh cho màn hình loading. Chỉ cần đăng nhập 1 lần trong sự kiện 14 ngày.' }
+    ];
+    const cmuMailboxItems = [
+        { id: 'welcome_mail_v1', title: '📨 Thư chào mừng thợ mỏ', body: 'Chào mừng bạn đến với Thợ Mỏ Vũ Trụ! Đây là món quà khởi hành nhỏ từ trạm chỉ huy.', reward: 500 },
+        { id: 'neon_event_notice_v1', title: '💜 Sự kiện NEON COSMIC', body: 'Chỉ cần đăng nhập và vào game ít nhất 1 lần trong đợt sự kiện 26/12/2026 đến hết 08/01/2027 để nhận skin màn hình tải NEON COSMIC. Không cần chơi đủ 14 ngày.', reward: 0 }
+    ];
+
     // --- 2. DEFAULT STATE ---
     const defaultState = {
         crystals: 0,
@@ -1632,6 +1957,14 @@
         totalClicks: 0,
         playTimeSeconds: 0,
         customAvatar: '',
+        playerName: 'Thợ Mỏ Khách',
+        playerBio: '',
+        ownedSkins: ['classic_loading'],
+        equippedSkinId: 'classic_loading',
+        neonEventStreak: 0,
+        neonEventLastLogin: null,
+        neonSkinClaimed: false,
+        mailboxClaimed: [],
         dailyRewardLastClaim: null,
         dailyRewardStreak: 0,
         dailyRewardTotalClaims: 0,
@@ -1720,7 +2053,29 @@
     let cmuLoadedAccountUid = null;
     let cmuHandlingAccountUid = null;
     let cmuPendingAccountProfile = null;
+    let cmuGuestAuthUser = null;
+    let cmuGuestModeSelected = false;
+    let cmuChatUnsubscribe = null;
+    let cmuChatListenerUid = null;
+    let cmuChatMessageCache = [];
+    let cmuChatSending = false;
+    let cmuLastChatSentAt = 0;
+    let cmuViewingPublicProfile = false;
+    let cmuLeaderboardSaveTimer = null;
+    let cmuGiphyResults = [];
+    const CMU_GIPHY_API_KEY = 'PASTE_GIPHY_API_KEY_HERE'; // GIPHY Dashboard > Create an API Key.
+    const CMU_FAST_CHAT_MESSAGES = [
+        '👋 Xin chào!', '👍 Tuyệt vời!', '😂 Haha!', '❤️ Cảm ơn!',
+        '⛏️ Cùng đào nào!', '🚀 Đi thôi!', '🎉 Chúc mừng!', '🙏 Xin lỗi!',
+        '🤝 Đồng ý!', '😮 Ghê thật!', '💎 Tôi tìm thấy tinh thể!'
+    ];
     const CMU_FIREBASE_VERSION = '13.4.0';
+    const CMU_BUILD_ID = 'cosmic-miner-neon-event-2026-12-26';
+    // 14 ngày tính cả hai mốc: 26/12/2026 đến hết 08/01/2027 (giờ địa phương).
+    // Khi phát hành bản game khác, hãy đổi BUILD_ID và bỏ event/skin này khỏi bản mới.
+    const CMU_NEON_EVENT_START = '2026-12-26';
+    const CMU_NEON_EVENT_END = '2027-01-08';
+    let cmuGameEntered = false;
 
     function cmuIsFirebaseConfigReady(config) {
         return !!(config && config.apiKey && config.projectId && config.appId && config.authDomain &&
@@ -1769,6 +2124,12 @@
         });
         if (!Array.isArray(merged.ownedTools)) merged.ownedTools = ['starter_drill'];
         if (!merged.ownedTools.includes('starter_drill')) merged.ownedTools.unshift('starter_drill');
+        if (!Array.isArray(merged.ownedSkins)) merged.ownedSkins = ['classic_loading'];
+        merged.ownedSkins = [...new Set(merged.ownedSkins.filter(id => cmuSkins.some(skin => skin.id === id)))];
+        if (!merged.ownedSkins.includes('classic_loading')) merged.ownedSkins.unshift('classic_loading');
+        if (!merged.ownedSkins.includes(merged.equippedSkinId)) merged.equippedSkinId = 'classic_loading';
+        if (!Array.isArray(merged.mailboxClaimed)) merged.mailboxClaimed = [];
+        merged.neonEventStreak = Math.max(0, Math.min(1, Number(merged.neonEventStreak) || 0));
         if (!cmuTools.some(tool => tool.id === merged.equippedToolId) || !merged.ownedTools.includes(merged.equippedToolId)) {
             merged.equippedToolId = 'starter_drill';
         }
@@ -1819,6 +2180,10 @@
         } else if (cmuAccountUser) {
             button.className = 'btn-icon';
             button.textContent = '📧 Xác minh Gmail';
+        } else if (cmuGuestAuthUser) {
+            button.className = 'btn-icon';
+            button.textContent = '🎮 Khách';
+            button.title = 'Tài khoản khách • chọn để liên kết tài khoản';
         } else {
             button.className = 'btn-icon';
             button.textContent = '👤 Đăng nhập';
@@ -1841,14 +2206,14 @@
             document.getElementById('account-verify-message').textContent = `Tài khoản ${cmuAccountUser.email} đã được tạo. Hãy mở Gmail và nhấn liên kết xác minh Firebase gửi đến bạn. Sau đó quay lại đây và nhấn “Tôi đã xác minh – Kiểm tra”.`;
         } else if (cmuAccountUser?.emailVerified) {
             forms.style.display = 'none'; verify.style.display = 'none'; signed.style.display = 'block';
-            const profile = cmuAccountProfile || {};
-            document.getElementById('account-signed-details').textContent = `✅ Đã đăng nhập và xác minh\nGmail: ${cmuAccountUser.email}\nTuổi: ${profile.age || 'Chưa có'}\nGiới tính: ${profile.gender || 'Không muốn tiết lộ'}\n\n${cmuCloudReady ? '☁️ Tiến trình đã đồng bộ với tài khoản.' : '⚠️ Đã xác minh, nhưng Cloud chưa kết nối thành công. Hãy kiểm tra Firebase/Firestore.'}`;
+            const providerLabel = cmuAccountUser.providerId === 'google.com' ? 'Google' : 'Email/Gmail';
+            document.getElementById('account-signed-details').textContent = `✅ Đã đăng nhập bằng ${providerLabel}\nTài khoản: ${cmuAccountUser.email}\nUID: ${cmuAccountUser.uid}\n\n${cmuCloudReady ? '☁️ Tiến trình đã đồng bộ theo UID.' : '⚠️ Đăng nhập thành công nhưng Cloud chưa sẵn sàng. Hãy kiểm tra Firestore Rules/kết nối.'}`;
         } else {
             forms.style.display = 'block'; verify.style.display = 'none'; signed.style.display = 'none';
             cmuSetAccountMode('login');
             if (!cmuFirebaseAuth) {
                 general.style.display = 'block';
-                general.textContent = 'Hệ thống tài khoản chưa được kết nối. Chủ game cần điền Firebase Web Config, bật Authentication > Email/Password và tạo Firestore Database.';
+                general.textContent = 'Hệ thống tài khoản chưa kết nối. Chủ game cần bật Authentication > Google và tạo Firestore Database trong Firebase.';
             }
         }
     }
@@ -1862,6 +2227,66 @@
         });
     }
 
+    async function cmuSignInGoogle() {
+        if (!cmuFirebaseAuth || !cmuFirestore) {
+            showToast('⚠️ Firebase chưa sẵn sàng. Hãy kiểm tra cấu hình và bật Google trong Authentication.');
+            return;
+        }
+        try {
+            cmuGuestModeSelected = false;
+            const provider = new firebase.auth.GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
+            const guestUser = cmuFirebaseAuth.currentUser?.isAnonymous ? cmuFirebaseAuth.currentUser : null;
+            let result;
+            if (guestUser) {
+                // Link Google vào chính UID khách để không mất hồ sơ/BXH và tránh tạo hai dòng.
+                try {
+                    result = await guestUser.linkWithPopup(provider);
+                } catch (linkError) {
+                    if (linkError?.code !== 'auth/credential-already-in-use') throw linkError;
+                    // Gmail này đã thuộc tài khoản khác: đăng nhập tài khoản đó như bình thường.
+                    await cmuFirebaseAuth.signOut();
+                    result = await cmuFirebaseAuth.signInWithPopup(provider);
+                }
+            } else {
+                result = await cmuFirebaseAuth.signInWithPopup(provider);
+            }
+            // onAuthStateChanged loads the account's Firestore document and enters the game after sync.
+            if (result && result.user) {
+                cmuAccountUser = { uid: result.user.uid, email: result.user.email || '', emailVerified: !!result.user.emailVerified, providerId: 'google.com', displayName: result.user.displayName || '' };
+                cmuRenderAccountUI();
+                closeModal('account-modal');
+                showToast('✅ Google đã đăng nhập. Đang đồng bộ tiến trình...');
+                if (!cmuHandlingAccountUid && !cmuCloudReady) await cmuHandleFirebaseUser(result.user);
+            }
+        } catch (error) {
+            console.error('Google sign-in:', error);
+            const redirectable = ['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(error?.code);
+            if (redirectable) {
+                try {
+                    const provider = new firebase.auth.GoogleAuthProvider();
+                    provider.setCustomParameters({ prompt: 'select_account' });
+                    if (cmuFirebaseAuth.currentUser?.isAnonymous) await cmuFirebaseAuth.currentUser.linkWithRedirect(provider);
+                    else await cmuFirebaseAuth.signInWithRedirect(provider);
+                    return;
+                } catch (redirectError) {
+                    showToast(`⚠️ Không mở được đăng nhập Google: ${cmuAccountErrorMessage(redirectError)}`);
+                    return;
+                }
+            }
+            showToast(`⚠️ Google: ${cmuAccountErrorMessage(error)}`);
+        }
+    }
+
+    function cmuEnterGame() {
+        if (!cmuGameEntered) cmuGameEntered = true;
+        cmuTrackNeonEventLogin();
+        const screen = document.getElementById('loading-screen');
+        if (screen) screen.classList.add('hidden');
+        const actions = document.getElementById('intro-actions');
+        if (actions) actions.style.display = 'none';
+    }
+
     async function cmuRegisterAccount(event) {
         event.preventDefault();
         if (!cmuFirebaseAuth || !cmuFirestore) {
@@ -1870,19 +2295,18 @@
         }
         const email = document.getElementById('account-signup-email').value.trim().toLowerCase();
         const password = document.getElementById('account-signup-password').value;
-        const gender = document.getElementById('account-signup-gender').value;
-        const age = Number(document.getElementById('account-signup-age').value);
-        const consent = document.getElementById('account-signup-consent').checked;
         if (!cmuIsGmailAddress(email)) { showToast('⚠️ Vui lòng dùng địa chỉ Gmail kết thúc bằng @gmail.com.'); return; }
         if (password.length < 8) { showToast('⚠️ Mật khẩu cần ít nhất 8 ký tự.'); return; }
-        if (!Number.isInteger(age) || age < 13 || age > 120 || !consent) {
-            showToast('⚠️ Tạo tài khoản yêu cầu xác nhận từ 13 tuổi trở lên và nhập tuổi hợp lệ.'); return;
-        }
         cmuSetAccountBusy(true, 'account-signup-form');
         const guestState = JSON.parse(JSON.stringify(state));
-        const privateProfile = { email, gender, age, createdAt: new Date().toISOString() };
+        const privateProfile = { email, createdAt: new Date().toISOString() };
         try {
-            const result = await cmuFirebaseAuth.createUserWithEmailAndPassword(email, password);
+            const guestUser = cmuFirebaseAuth.currentUser?.isAnonymous ? cmuFirebaseAuth.currentUser : null;
+            const credential = firebase.auth.EmailAuthProvider.credential(email, password);
+            const result = guestUser
+                ? await guestUser.linkWithCredential(credential)
+                : await cmuFirebaseAuth.createUserWithEmailAndPassword(email, password);
+            cmuGuestModeSelected = false;
             cmuAccountUser = { uid: result.user.uid, email: result.user.email, emailVerified: !!result.user.emailVerified };
             cmuAccountProfile = privateProfile;
             cmuPendingAccountProfile = privateProfile;
@@ -1971,6 +2395,9 @@
             await cmuFirebaseAuth.signOut();
             cmuCloudReady = false;
             cmuAccountUser = null;
+            cmuGuestAuthUser = null;
+            cmuGuestModeSelected = false;
+            cmuStopChatListener();
             cmuAccountProfile = null;
             // Keep the signed-out screen clean; the previous account's save remains safely in its UID document.
             state = JSON.parse(JSON.stringify(defaultState));
@@ -1989,31 +2416,60 @@
         if (!user) {
             cmuCloudReady = false;
             cmuAccountUser = null;
+            cmuGuestAuthUser = null;
             cmuAccountProfile = null;
+            cmuStopChatListener();
             cmuRenderAccountUI();
             cmuRenderAccountModal();
+            cmuUpdateChatPermissions();
             return;
         }
-        const hasEmailPasswordProvider = (user.providerData || []).some(provider => provider.providerId === 'password');
-        if (!hasEmailPasswordProvider || !cmuIsGmailAddress(user.email)) {
-            // Do not silently restore legacy Google OAuth sessions from an older build.
-            cmuCloudReady = false;
-            try { await cmuFirebaseAuth.signOut(); } catch (signOutError) { console.warn('Could not clear legacy auth session:', signOutError); }
+
+        // Anonymous Firebase users are real guest identities: no email, password or cloud game save.
+        if (user.isAnonymous) {
+            cmuGuestAuthUser = { uid: user.uid };
             cmuAccountUser = null;
             cmuAccountProfile = null;
+            cmuCloudReady = false;
             cmuRenderAccountUI();
+            cmuEnsureChatListener();
+            cmuUpdateChatPermissions();
+            const status = document.getElementById('cmu-cloud-status');
+            if (status) status.textContent = '🎮 Khách đã kết nối Anonymous: hồ sơ công khai, BXH và Fast Chat đã sẵn sàng. Tiến trình game vẫn lưu cục bộ.';
+            cmuQueueLeaderboardSync(true);
+            if (!cmuGameEntered) cmuEnterGame();
+            if (currentTab === 'leaderboard') renderTabContent();
             return;
         }
-        cmuAccountUser = { uid: user.uid, email: user.email || '', emailVerified: !!user.emailVerified };
+
+        cmuGuestAuthUser = null;
+        const providerIds = (user.providerData || []).map(provider => provider.providerId);
+        const hasSupportedProvider = providerIds.includes('password') || providerIds.includes('google.com');
+        if (!hasSupportedProvider) {
+            cmuCloudReady = false;
+            cmuAccountUser = null;
+            cmuAccountProfile = null;
+            cmuStopChatListener();
+            cmuRenderAccountUI();
+            cmuUpdateChatPermissions();
+            return;
+        }
+        cmuAccountUser = { uid: user.uid, email: user.email || '', emailVerified: !!user.emailVerified, providerId: providerIds.includes('google.com') ? 'google.com' : 'password', displayName: user.displayName || '' };
         cmuRenderAccountUI();
         if (!user.emailVerified) {
             cmuCloudReady = false;
+            cmuStopChatListener();
             const status = document.getElementById('cmu-cloud-status');
-            if (status) status.textContent = '📧 Hãy xác minh Gmail để bật lưu tài nguyên lên Cloud.';
+            if (status) status.textContent = '📧 Hãy xác minh Gmail để bật lưu tài nguyên lên Cloud và quyền chat chữ/GIF.';
             cmuRenderAccountModal();
+            cmuUpdateChatPermissions();
             return;
         }
-        if (cmuCloudReady && cmuLoadedAccountUid === user.uid) return;
+        cmuEnsureChatListener();
+        if (cmuCloudReady && cmuLoadedAccountUid === user.uid) {
+            cmuUpdateChatPermissions();
+            return;
+        }
         if (cmuHandlingAccountUid === user.uid) return;
         cmuHandlingAccountUid = user.uid;
         cmuCloudLoading = true;
@@ -2031,7 +2487,7 @@
             } else if (cmuPendingAccountProfile) {
                 cmuAccountProfile = cmuPendingAccountProfile;
             } else {
-                cmuAccountProfile = { email: user.email || '', gender: 'Không muốn tiết lộ', age: null };
+                cmuAccountProfile = { email: user.email || '', createdAt: new Date().toISOString() };
             }
             await docRef.set({
                 privateProfile: cmuAccountProfile,
@@ -2045,14 +2501,18 @@
             renderTabContent();
             updatePlanetUI();
             updateStatsUI();
+            cmuViewingPublicProfile = false;
             updateProfileModal();
             cmuRenderAccountUI();
             cmuRenderAccountModal();
+            cmuUpdateChatPermissions();
             const status = document.getElementById('cmu-cloud-status');
             if (status) status.textContent = `✅ Đang lưu Cloud cho ${user.email}. Tiến trình được giữ theo UID.`;
             checkAchievements();
             saveGame();
+            try { await cmuWriteLeaderboardEntry(); } catch (leaderboardError) { console.warn('Không cập nhật được BXH:', leaderboardError); }
             if (data.gameState) showToast('☁️ Đã tải tiến trình đã lưu của bạn!');
+            cmuEnterGame();
         } catch (error) {
             console.error('Cloud load:', error);
             cmuCloudReady = false;
@@ -2123,7 +2583,13 @@
                 cmuFirebaseListenerAdded = true;
                 cmuFirebaseAuth.onAuthStateChanged(cmuHandleFirebaseUser);
             }
-            if (status) status.textContent = '✅ Firebase đã kết nối. Bạn có thể tạo tài khoản hoặc đăng nhập bằng Gmail.';
+            try { await cmuFirebaseAuth.getRedirectResult(); }
+            catch (redirectResultError) { console.warn('Google redirect result:', redirectResultError); }
+            if (cmuGuestModeSelected && !cmuFirebaseAuth.currentUser) {
+                try { await cmuFirebaseAuth.signInAnonymously(); }
+                catch (guestAuthError) { console.warn('Anonymous guest sign-in:', guestAuthError); }
+            }
+            if (status) status.textContent = '✅ Firebase đã kết nối. Google/Gmail lưu Cloud; khách dùng Anonymous để lên BXH và Fast Chat.';
             cmuRenderAccountUI();
             return true;
         } catch (error) {
@@ -2135,6 +2601,14 @@
         }
     }
 
+    document.getElementById('btn-account-google').addEventListener('click', cmuSignInGoogle);
+    document.getElementById('btn-intro-google').addEventListener('click', cmuSignInGoogle);
+    document.getElementById('btn-intro-guest').addEventListener('click', async () => {
+        cmuGuestModeSelected = true;
+        cmuEnterGame();
+        showToast('🎮 Đang vào game với tư cách khách...');
+        await cmuEnsureGuestAuth();
+    });
     document.getElementById('account-mode-login').addEventListener('click', () => cmuSetAccountMode('login'));
     document.getElementById('account-mode-signup').addEventListener('click', () => cmuSetAccountMode('signup'));
     document.getElementById('account-login-form').addEventListener('submit', cmuLoginAccount);
@@ -2333,8 +2807,14 @@
         }
     }
 
+    function calculatePrestigeCost() {
+        // Chuyển Sinh 1: 1 triệu tinh thể; mỗi lần tiếp theo giá gấp đôi.
+        return 1_000_000 * Math.pow(2, Math.max(0, Number(state.prestigeCount) || 0));
+    }
+
     function calculatePrestigeGain() {
-        return Math.floor(Math.sqrt(state.totalCrystalsEarned / 15000));
+        // Phần thưởng cố định theo yêu cầu: +300 Thạch Tím mỗi lần.
+        return 300;
     }
 
     let toastTimer = null;
@@ -2394,6 +2874,7 @@
             console.error('Không thể chuẩn bị dữ liệu lưu:', error);
         }
         cmuQueueCloudSave();
+        cmuQueueLeaderboardSync();
     }
 
     function loadGame() {
@@ -2413,6 +2894,15 @@
                 state.totalClicks = parsed.totalClicks || 0;
                 state.playTimeSeconds = parsed.playTimeSeconds || 0;
                 state.customAvatar = parsed.customAvatar || '';
+                state.playerName = String(parsed.playerName || 'Thợ Mỏ Khách').slice(0, 22);
+                state.playerBio = String(parsed.playerBio || '').slice(0, 120);
+                state.ownedSkins = Array.isArray(parsed.ownedSkins) ? [...new Set(parsed.ownedSkins.filter(id => cmuSkins.some(skin => skin.id === id)))] : ['classic_loading'];
+                if (!state.ownedSkins.includes('classic_loading')) state.ownedSkins.unshift('classic_loading');
+                state.equippedSkinId = state.ownedSkins.includes(parsed.equippedSkinId) ? parsed.equippedSkinId : 'classic_loading';
+                state.neonEventStreak = Math.max(0, Math.min(1, Number(parsed.neonEventStreak) || 0));
+                state.neonEventLastLogin = parsed.neonEventLastLogin || null;
+                state.neonSkinClaimed = !!parsed.neonSkinClaimed || state.ownedSkins.includes('neon_loading');
+                state.mailboxClaimed = Array.isArray(parsed.mailboxClaimed) ? parsed.mailboxClaimed.filter(id => cmuMailboxItems.some(mail => mail.id === id)) : [];
                 state.dailyRewardLastClaim = parsed.dailyRewardLastClaim || null;
                 state.dailyRewardStreak = Math.max(0, Number(parsed.dailyRewardStreak) || 0);
                 state.dailyRewardTotalClaims = Math.max(0, Number(parsed.dailyRewardTotalClaims) || 0);
@@ -2438,6 +2928,7 @@
         cmuRenderAccountUI();
         updatePlanetUI();
         cmuRefreshToolAppearance();
+        cmuApplyLoadingSkin();
     }
 
     // --- 7. PICKAXE CONTINUOUS SWING ANIMATION ---
@@ -2721,6 +3212,96 @@
         updateStatsUI();
     });
 
+    function cmuApplyLoadingSkin() {
+        const screen = document.getElementById('loading-screen');
+        if (!screen) return;
+        screen.classList.toggle('neon-skin-active', state.equippedSkinId === 'neon_loading' && state.ownedSkins.includes('neon_loading'));
+    }
+
+    function cmuTrackNeonEventLogin() {
+        const today = cmuLocalDateKey();
+        const active = today >= CMU_NEON_EVENT_START && today <= CMU_NEON_EVENT_END;
+        if (!active) return false;
+
+        // Chỉ cần đăng nhập/vào game một lần trong cửa sổ 14 ngày.
+        // Giữ lại tên trường streak cũ để tương thích dữ liệu đã lưu từ phiên bản trước.
+        const alreadyOwned = Array.isArray(state.ownedSkins) && state.ownedSkins.includes('neon_loading');
+        const newlyGranted = !alreadyOwned;
+        if (!Array.isArray(state.ownedSkins)) state.ownedSkins = ['classic_loading'];
+        if (newlyGranted) state.ownedSkins.push('neon_loading');
+        state.neonEventStreak = 1;
+        state.neonEventLastLogin = today;
+        state.neonSkinClaimed = true;
+
+        saveGame();
+        if (newlyGranted) showToast('💜 Bạn đã đăng nhập trong sự kiện! Skin NEON COSMIC đã được mở khóa miễn phí.');
+        if (currentTab === 'daily' || currentTab === 'inventory') renderTabContent();
+        return newlyGranted;
+    }
+
+    function cmuRenderNeonEvent(container) {
+        const today = cmuLocalDateKey();
+        const active = today >= CMU_NEON_EVENT_START && today <= CMU_NEON_EVENT_END;
+        const claimed = state.ownedSkins.includes('neon_loading') || !!state.neonSkinClaimed;
+        const startDate = new Date(2026, 11, 26);
+        const todayIndex = cmuDayDifference(CMU_NEON_EVENT_START, today);
+        const panel = document.createElement('div');
+        panel.className = 'neon-event-panel';
+        panel.innerHTML = `<strong style="display:block;color:#f0abfc;font-size:.92rem;">💜 SỰ KIỆN 14 NGÀY • NEON COSMIC</strong>
+            <div style="font-size:.73rem;color:#cbd5e1;line-height:1.5;margin-top:5px;">Chỉ cần đăng nhập và vào game <b>1 lần duy nhất</b> trong khoảng thời gian sự kiện để nhận skin. Không cần chơi đủ 14 ngày, không cần đăng nhập liên tiếp.</div>
+            <div class="neon-event-grid" id="neon-event-days"></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:.7rem;color:#e9d5ff;"><span>Điều kiện: ${claimed ? '1/1 lần đăng nhập' : '0/1 lần đăng nhập'}</span><span>${claimed ? '✅ ĐÃ NHẬN SKIN' : (active ? '🔓 ĐANG MỞ' : '⏰ ĐÃ KẾT THÚC')}</span></div>
+            <div class="neon-event-progress"><span style="width:${claimed ? 100 : 0}%;"></span></div>
+            <div style="font-size:.66rem;color:#94a3b8;margin-top:7px;">Thời gian: 26/12/2026 – 08/01/2027. ${active ? 'Đăng nhập ngay trong thời gian này để nhận skin.' : (claimed ? 'Skin đã được giữ trong kho của bạn.' : 'Bạn chưa tham gia trong thời gian sự kiện.')}</div>`;
+        container.appendChild(panel);
+        const grid = panel.querySelector('#neon-event-days');
+        for (let day = 1; day <= 14; day++) {
+            const item = document.createElement('div');
+            const isToday = active && todayIndex === day - 1;
+            item.className = `neon-event-day${isToday ? ' today' : ''}`;
+            const eventDate = new Date(startDate.getTime() + (day - 1) * 86400000);
+            item.textContent = `${String(eventDate.getDate()).padStart(2, '0')}/${String(eventDate.getMonth() + 1).padStart(2, '0')}`;
+            grid.appendChild(item);
+        }
+    }
+
+    function cmuOpenSkinPreview(skin) {
+        const stage = document.getElementById('skin-preview-stage');
+        const heading = document.getElementById('skin-preview-heading');
+        const description = document.getElementById('skin-preview-description');
+        if (!stage || !heading || !description || !skin) return;
+        const isNeon = skin.id === 'neon_loading';
+        stage.classList.toggle('neon', isNeon);
+        stage.classList.toggle('classic', !isNeon);
+        heading.textContent = `👁️ Xem trước: ${skin.name}`;
+        description.textContent = `${skin.desc} Đây chỉ là chế độ xem trước, không tự động trang bị hoặc mở khóa skin.`;
+        openModal('skin-preview-modal');
+    }
+
+    function cmuRenderMailbox(container) {
+        const intro = document.createElement('div'); intro.className = 'panel-info';
+        intro.innerHTML = '<strong style="color:#7dd3fc;">📬 Hộp thư trạm chỉ huy</strong><br>Tin nhắn và quà tặng được lưu cùng tiến trình của bạn.';
+        container.appendChild(intro);
+        cmuMailboxItems.forEach(mail => {
+            const claimed = state.mailboxClaimed.includes(mail.id);
+            const card = document.createElement('div'); card.className = 'mail-card';
+            const title = document.createElement('strong'); title.textContent = mail.title;
+            const body = document.createElement('p'); body.textContent = mail.body;
+            const button = document.createElement('button');
+            button.disabled = claimed || mail.reward <= 0;
+            button.textContent = mail.reward > 0 ? (claimed ? '✅ ĐÃ NHẬN QUÀ' : `🎁 Nhận ${formatNumber(mail.reward)} tinh thể`) : 'ĐÃ ĐỌC';
+            if (mail.reward > 0) button.addEventListener('click', () => {
+                if (state.mailboxClaimed.includes(mail.id)) return;
+                state.mailboxClaimed.push(mail.id);
+                state.crystals += mail.reward;
+                state.totalCrystalsEarned += mail.reward;
+                addXP(40); checkAchievements(); saveGame(); updateStatsUI(); renderTabContent();
+                showToast(`📨 Đã nhận ${formatNumber(mail.reward)} tinh thể từ hộp thư!`);
+            });
+            card.append(title, body, button); container.appendChild(card);
+        });
+    }
+
     function cmuLocalDateKey(date = new Date()) {
         const y = date.getFullYear();
         const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -2791,59 +3372,92 @@
     }
 
     async function cmuWriteLeaderboardEntry() {
-        if (!cmuFirestore || !cmuFirebaseAuth?.currentUser || !cmuCloudReady) return;
-        const user = cmuFirebaseAuth.currentUser;
+        const user = cmuFirebaseAuth?.currentUser;
+        if (!cmuFirestore || !user) return;
+        const isGuest = !!user.isAnonymous;
+        if (!isGuest && (!user.emailVerified || !cmuCloudReady)) return;
+        const topAchievements = (state.unlockedAchievements || []).slice(-3).reverse().map(id => {
+            const achievement = achievementsList.find(item => item.id === id);
+            return achievement ? achievement.name : '';
+        }).filter(Boolean);
         const profile = {
             uid: user.uid,
-            name: `Thợ Mỏ ${String(user.uid).slice(-5).toUpperCase()}`, 
-            avatar: state.customAvatar || '',
+            name: String(state.playerName || (isGuest ? 'Thợ Mỏ Khách' : (user.displayName || `Thợ Mỏ ${String(user.uid).slice(-5).toUpperCase()}`))).trim().slice(0, 22),
+            avatar: String(state.customAvatar || '').slice(0, 180000),
+            bio: String(state.playerBio || '').slice(0, 120),
+            accountType: isGuest ? 'guest' : 'account',
             level: Number(state.level) || 1,
             totalCrystalsEarned: Number(state.totalCrystalsEarned) || 0,
+            totalClicks: Number(state.totalClicks) || 0,
+            achievementsCount: (state.unlockedAchievements || []).length,
+            achievementsTotal: achievementsList.length,
+            topAchievements,
+            skillsLearned: Array.isArray(state.skills) ? state.skills.filter(skill => Number(skill.count) > 0).length : 0,
             prestigeCount: Number(state.prestigeCount) || 0,
             playTimeSeconds: Number(state.playTimeSeconds) || 0,
+            planetIndex: Number(state.planetIndex) || 0,
             planetName: planets[state.planetIndex]?.name || 'Trạm Mặt Trăng',
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         };
         await cmuFirestore.collection('leaderboard').doc(user.uid).set(profile, { merge: true });
     }
 
+    function cmuQueueLeaderboardSync(immediate = false) {
+        const user = cmuFirebaseAuth?.currentUser;
+        if (!user || !user.isAnonymous || !cmuFirestore) return;
+        clearTimeout(cmuLeaderboardSaveTimer);
+        const save = async () => {
+            try { await cmuWriteLeaderboardEntry(); }
+            catch (error) { console.warn('Không thể cập nhật BXH khách:', error); }
+        };
+        if (immediate) save();
+        else cmuLeaderboardSaveTimer = setTimeout(save, 1400);
+    }
+
     async function cmuRenderLeaderboard(container) {
         const heading = document.createElement('div');
         heading.className = 'panel-info';
-        heading.innerHTML = '<strong style="color:#facc15;font-size:.95rem;">🏆 Bảng xếp hạng Thợ Mỏ</strong><br>Xếp hạng theo tổng số tinh thể đã khai thác. Dữ liệu được công khai cho người chơi đã tham gia BXH.';
+        heading.innerHTML = '<strong style="color:#facc15;font-size:.95rem;">🏆 Bảng xếp hạng Thợ Mỏ</strong><br>Xếp hạng theo tổng số tinh thể đã khai thác. Tài khoản Gmail và tài khoản khách đều được hiển thị.';
         container.appendChild(heading);
-        if (!cmuAccountUser?.emailVerified) {
+        if (!cmuFirestore) {
             const hint = document.createElement('div'); hint.className = 'panel-info'; hint.style.marginTop = '10px';
-            hint.textContent = 'Hãy tạo tài khoản hoặc đăng nhập bằng Gmail đã xác minh để tham gia BXH.'; container.appendChild(hint); return;
-        }
-        if (!cmuFirestore || !cmuCloudReady) {
-            const hint = document.createElement('div'); hint.className = 'panel-info'; hint.style.marginTop = '10px';
-            hint.textContent = 'BXH cần Firebase Cloud Save đã được chủ game cấu hình. Khi chưa kết nối, game chỉ lưu cục bộ và chưa thể so sánh người chơi.'; container.appendChild(hint); return;
+            hint.textContent = 'BXH chung cần Firebase Firestore. Khi Firebase chưa sẵn sàng, game vẫn chơi và lưu khách trên trình duyệt.';
+            container.appendChild(hint); return;
         }
         const loading = document.createElement('div'); loading.className = 'panel-info'; loading.style.marginTop = '10px'; loading.textContent = 'Đang tải BXH...'; container.appendChild(loading);
         try {
-            const snapshot = await cmuFirestore.collection('leaderboard').orderBy('totalCrystalsEarned', 'desc').limit(20).get();
+            const snapshot = await cmuFirestore.collection('leaderboard').orderBy('totalCrystalsEarned', 'desc').limit(50).get();
             if (currentTab !== 'leaderboard') return;
             loading.remove();
-            if (snapshot.empty) { const empty = document.createElement('div'); empty.className = 'panel-info'; empty.textContent = 'Chưa có dữ liệu BXH. Hãy chơi và lưu tiến trình để xuất hiện tại đây.'; container.appendChild(empty); return; }
+            if (snapshot.empty) {
+                const empty = document.createElement('div'); empty.className = 'panel-info';
+                empty.textContent = 'Chưa có dữ liệu BXH. Khi người chơi vào game bằng khách hoặc tài khoản, họ sẽ được thêm tự động.';
+                container.appendChild(empty); return;
+            }
             let rank = 0;
             snapshot.forEach(doc => {
-                rank += 1; const item = doc.data() || {};
+                rank += 1;
+                const item = doc.data() || {};
+                item.uid = item.uid || doc.id;
                 const row = document.createElement('div'); row.className = 'leaderboard-row';
                 const badge = document.createElement('div'); badge.className = 'leaderboard-rank'; badge.textContent = rank <= 3 ? ['🥇','🥈','🥉'][rank-1] : `#${rank}`;
                 const avatar = document.createElement('img'); avatar.className = 'leaderboard-avatar'; avatar.alt = 'Avatar'; avatar.referrerPolicy = 'no-referrer';
-                if (typeof item.avatar === 'string' && item.avatar.startsWith('https://') || (typeof item.avatar === 'string' && item.avatar.startsWith('data:image/'))) avatar.src = item.avatar;
+                if ((typeof item.avatar === 'string' && item.avatar.startsWith('https://')) || (typeof item.avatar === 'string' && item.avatar.startsWith('data:image/'))) avatar.src = item.avatar;
                 else avatar.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#334155"/><text x="32" y="42" text-anchor="middle" font-size="32">⛏️</text></svg>');
                 const copy = document.createElement('div'); copy.className = 'leaderboard-copy';
                 const name = document.createElement('strong'); name.textContent = item.name || 'Thợ Mỏ';
-                const small = document.createElement('small'); small.textContent = `LV.${Number(item.level)||1} • ${item.planetName || 'Vũ trụ'} • ${Number(item.prestigeCount)||0} chuyển sinh`;
+                const small = document.createElement('small');
+                const accountLabel = item.accountType === 'guest' ? '🎮 Khách' : '☁️ Tài khoản';
+                small.textContent = `${accountLabel} • LV.${Number(item.level)||1} • ${item.planetName || 'Vũ trụ'} • ${Number(item.prestigeCount)||0} chuyển sinh`;
                 copy.append(name, small);
                 const value = document.createElement('div'); value.className = 'leaderboard-value'; value.textContent = `${formatNumber(Number(item.totalCrystalsEarned)||0)} 💎`;
-                row.append(badge, avatar, copy, value); container.appendChild(row);
+                const profileButton = document.createElement('button'); profileButton.type = 'button'; profileButton.className = 'leaderboard-profile-btn'; profileButton.textContent = '👤 Hồ sơ';
+                profileButton.addEventListener('click', () => cmuShowPublicProfile(item));
+                row.append(badge, avatar, copy, value, profileButton); container.appendChild(row);
             });
         } catch (error) {
             console.error('Leaderboard load:', error);
-            loading.textContent = 'Không tải được BXH. Kiểm tra Firestore Rules: người chơi phải được phép đọc collection leaderboard.';
+            loading.textContent = 'Không tải được BXH. Kiểm tra Firestore Rules: collection leaderboard cần cho phép đọc công khai.';
         }
     }
 
@@ -3011,20 +3625,24 @@
             });
         } else if (currentTab === 'prestige') {
             const gain = calculatePrestigeGain();
+            const cost = calculatePrestigeCost();
             const panel = document.createElement('div');
             panel.className = 'prestige-panel';
             panel.innerHTML = `
-                <h3 style="color:#d8b4fe;">🌌 Bước Nhảy Không Gian (Chuyển Sinh)</h3>
+                <h3 style="color:#d8b4fe;">🌌 Chuyển Sinh ${state.prestigeCount + 1}</h3>
                 <p style="font-size:0.84rem; color:#cbd5e1; line-height:1.45;">
-                    Đặt lại tinh thể, hành tinh, trạm khoáng, nâng cấp cúp và hoàn trả toàn bộ Điểm Kỹ Năng (SP) để thu hoạch <strong>Vật Chất Tối</strong> vĩnh viễn. Mỗi đơn vị Vật Chất Tối tăng <strong>+10%</strong> toàn bộ sản lượng!
+                    Chuyển sinh sẽ đặt lại tinh thể, hành tinh, trạm khoáng, nâng cấp và kỹ năng; tên, hồ sơ, skin và thành tích vẫn được giữ. Mỗi lần chuyển sinh tăng vĩnh viễn <strong>+300 Thạch Tím</strong>; mỗi Thạch Tím tăng <strong>+10%</strong> sản lượng.
                 </p>
                 <div class="prestige-reward-box">
-                    <div style="font-size:0.78rem; color:#94a3b8;">Nhận được khi chuyển sinh ngay:</div>
-                    <div class="prestige-reward-val" id="prestige-gain-val">+${formatNumber(gain)} Vật Chất Tối</div>
-                    <div style="font-size:0.74rem; color:#94a3b8; margin-top:4px;">(Yêu cầu tích lũy tối thiểu 15.000 💎)</div>
+                    <div style="font-size:.78rem;color:#c4b5fd;">Giá Chuyển Sinh ${state.prestigeCount + 1}</div>
+                    <div class="prestige-reward-val" id="prestige-cost-val">${formatNumber(cost)} 💎</div>
+                    <div style="font-size:.74rem;color:#94a3b8;margin-top:4px;">Bạn đang có: ${formatNumber(state.crystals)} 💎</div>
+                    <div style="font-size:.78rem;color:#f0abfc;margin-top:10px;">Phần thưởng: +${formatNumber(gain)} Thạch Tím</div>
+                    <div style="font-size:.72rem;color:#cbd5e1;margin-top:3px;">Đang sở hữu: ${formatNumber(state.darkMatter)} Thạch Tím (+${formatNumber(state.darkMatter * 10)}% sản lượng)</div>
                 </div>
-                <button class="btn-prestige" id="btn-do-prestige" ${gain <= 0 ? 'disabled' : ''}>
-                    🚀 Kích Hoạt Chuyển Sinh
+                <div style="font-size:.72rem;color:#94a3b8;">Giá lần tiếp theo sẽ nhân đôi.</div>
+                <button class="btn-prestige" id="btn-do-prestige" ${state.crystals < cost ? 'disabled' : ''}>
+                    🚀 Chuyển Sinh • +300 Thạch Tím
                 </button>
             `;
             container.appendChild(panel);
@@ -3075,17 +3693,50 @@
                 });
                 container.appendChild(card);
             });
+            const skinHeading = document.createElement('div');
+            skinHeading.style.cssText = 'margin:14px 0 7px;color:#d8b4fe;font-weight:900;font-size:.9rem;';
+            skinHeading.textContent = '🎨 Kho Skin màn hình tải';
+            container.appendChild(skinHeading);
+            cmuSkins.forEach(skin => {
+                const owned = state.ownedSkins.includes(skin.id);
+                const equipped = state.equippedSkinId === skin.id;
+                const card = document.createElement('div');
+                card.className = `skin-card${equipped ? ' equipped' : ''}`;
+                card.innerHTML = `<div class="skin-preview ${skin.id === 'neon_loading' ? 'neon' : ''}">${skin.icon}</div>
+                    <div class="skin-copy"><strong>${skin.name}</strong><small>${skin.desc}<br>${owned ? '✅ Đã sở hữu' : '🔒 Chưa mở khóa'}</small></div>
+                    <div class="skin-actions">
+                        <button class="skin-preview-action" type="button">👁️ XEM TRƯỚC</button>
+                        <button class="skin-action" type="button" ${!owned || equipped ? 'disabled' : ''}>${equipped ? 'ĐANG DÙNG' : (owned ? 'TRANG BỊ' : 'CHƯA CÓ')}</button>
+                    </div>`;
+                const previewAction = card.querySelector('.skin-preview-action');
+                previewAction.addEventListener('click', () => cmuOpenSkinPreview(skin));
+                const action = card.querySelector('.skin-action');
+                action.addEventListener('click', () => {
+                    if (!owned || equipped) return;
+                    state.equippedSkinId = skin.id;
+                    cmuApplyLoadingSkin(); saveGame(); renderTabContent();
+                    showToast(`✨ Đã trang bị skin ${skin.name}. Skin hiện trên màn hình loading ở lần mở game kế tiếp.`);
+                });
+                container.appendChild(card);
+            });
         } else if (currentTab === 'daily') {
+            cmuRenderNeonEvent(container);
             cmuRenderDailyRewards(container);
         } else if (currentTab === 'leaderboard') {
             cmuRenderLeaderboard(container);
+        } else if (currentTab === 'mailbox') {
+            cmuRenderMailbox(container);
         }
     }
 
     function doPrestige() {
         const gain = calculatePrestigeGain();
-        if (gain <= 0) return;
-
+        const cost = calculatePrestigeCost();
+        if (state.crystals < cost) {
+            showToast(`Cần ${formatNumber(cost)} tinh thể để Chuyển Sinh.`);
+            return;
+        }
+        state.crystals -= cost;
         state.darkMatter += gain;
         state.prestigeCount += 1;
         state.crystals = 0;
@@ -3102,7 +3753,7 @@
         state.skillPoints = (state.level - 1) * 3;
 
         playSound('levelup');
-        showToast(`🌌 Chuyển sinh thành công! +${formatNumber(gain)} Vật Chất Tối & hoàn lại ${state.skillPoints} SP!`);
+        showToast(`🌌 Chuyển sinh thành công! +${formatNumber(gain)} Thạch Tím. Giá lần sau: ${formatNumber(calculatePrestigeCost())} 💎.`);
         checkAchievements();
         updatePlanetUI();
         renderTabContent();
@@ -3264,11 +3915,11 @@
                 button.disabled = equipped || (!owned && state.crystals < tool.cost);
             });
         } else if (currentTab === 'prestige') {
-            const gain = calculatePrestigeGain();
-            const gEl = document.getElementById('prestige-gain-val');
+            const cost = calculatePrestigeCost();
             const bEl = document.getElementById('btn-do-prestige');
-            if (gEl) gEl.textContent = `+${formatNumber(gain)} Vật Chất Tối`;
-            if (bEl) bEl.disabled = gain <= 0;
+            const costEl = document.getElementById('prestige-cost-val');
+            if (costEl) costEl.textContent = `${formatNumber(cost)} 💎`;
+            if (bEl) bEl.disabled = state.crystals < cost;
         }
     }
 
@@ -3312,6 +3963,15 @@
             updateStatsUI();
         });
     });
+    const extraTabsToggle = document.getElementById('btn-toggle-extra-tabs');
+    if (extraTabsToggle) {
+        extraTabsToggle.addEventListener('click', () => {
+            const tabs = document.querySelector('.shop-tabs');
+            const expanded = tabs.classList.toggle('expanded');
+            extraTabsToggle.setAttribute('aria-expanded', String(expanded));
+            extraTabsToggle.textContent = expanded ? '▲ Ẩn bớt mục' : '▼ Hiện thêm mục';
+        });
+    }
 
     document.querySelectorAll('.filter-chip').forEach(chip => {
         chip.addEventListener('click', () => {
@@ -3390,7 +4050,8 @@
             prestige: english ? '🌌 Rebirth' : '🌌 Chuyển Sinh',
             inventory: english ? '🧰 Tools' : '🧰 Dụng Cụ',
             daily: english ? '🎁 Daily' : '🎁 Hằng Ngày',
-            leaderboard: english ? '🏆 Ranking' : '🏆 BXH'
+            leaderboard: english ? '🏆 Ranking' : '🏆 BXH',
+            mailbox: english ? '📬 Mail' : '📬 Hộp thư'
         };
         document.querySelectorAll('.tab-btn').forEach(btn => {
             const key = btn.dataset.tab;
@@ -3412,29 +4073,58 @@
 
     // Profile Modal
     function updateProfileModal() {
-        document.getElementById('prof-user-name').textContent = cmuAccountUser?.emailVerified
-            ? `Thợ Mỏ ${String(cmuAccountUser.uid).slice(-5).toUpperCase()}`
-            : 'Thợ Mỏ Khách';
+        cmuViewingPublicProfile = false;
+        const title = document.querySelector('#profile-modal .modal-header h3');
+        if (title) title.textContent = '📊 Hồ Sơ Thợ Mỏ Vũ Trụ';
+        const editBox = document.querySelector('#profile-modal .profile-edit-box');
+        if (editBox) editBox.style.display = 'block';
+        const publicActions = document.getElementById('prof-public-actions');
+        if (publicActions) publicActions.style.display = 'none';
+        const avatarActions = document.querySelector('#profile-avatar-controls .profile-avatar-actions');
+        if (avatarActions) avatarActions.style.display = 'flex';
+        const shownName = String(state.playerName || 'Thợ Mỏ Khách').trim() || 'Thợ Mỏ Khách';
+        document.getElementById('prof-user-name').textContent = shownName;
         const privateDetails = document.getElementById('prof-account-details');
         if (privateDetails) {
-            if (cmuAccountUser?.emailVerified) {
-                const profile = cmuAccountProfile || {};
-                privateDetails.textContent = `${cmuAccountUser.email} • Tuổi: ${profile.age || '—'} • Giới tính: ${profile.gender || 'Không muốn tiết lộ'}`;
-            } else privateDetails.textContent = 'Đang chơi ở chế độ khách';
+            privateDetails.textContent = cmuAccountUser?.emailVerified
+                ? `☁️ Đã liên kết Google/Gmail: ${cmuAccountUser.email}`
+                : '🎮 Tài khoản khách • Dữ liệu lưu trên trình duyệt này';
         }
         const avatarControls = document.getElementById('profile-avatar-controls');
         const avatarPreview = document.getElementById('prof-avatar-preview');
         if (avatarControls && avatarPreview) {
-            avatarControls.style.display = cmuAccountUser?.emailVerified ? 'flex' : 'none';
+            avatarControls.style.display = 'flex';
             const avatarSource = state.customAvatar || '';
             if (avatarSource) { avatarPreview.src = avatarSource; avatarPreview.style.display = 'block'; }
             else { avatarPreview.removeAttribute('src'); avatarPreview.style.display = 'none'; }
+        }
+        const nameInput = document.getElementById('prof-name-input');
+        const bioInput = document.getElementById('prof-bio-input');
+        if (nameInput && document.activeElement !== nameInput) nameInput.value = state.playerName || '';
+        if (bioInput && document.activeElement !== bioInput) bioInput.value = state.playerBio || '';
+        const bioLine = document.getElementById('prof-bio-display');
+        if (bioLine) bioLine.textContent = state.playerBio || 'Chưa có phần giới thiệu.';
+        const achievementBox = document.getElementById('prof-top-achievements');
+        if (achievementBox) {
+            achievementBox.innerHTML = '';
+            const recent = (state.unlockedAchievements || []).slice(-3).reverse();
+            if (!recent.length) {
+                const empty = document.createElement('div'); empty.className = 'profile-achievement-chip';
+                empty.textContent = 'Chưa có thành tích';
+                const small = document.createElement('small'); small.textContent = 'Hãy bắt đầu khai thác!'; empty.appendChild(small); achievementBox.appendChild(empty);
+            } else recent.forEach(id => {
+                const ach = achievementsList.find(item => item.id === id);
+                if (!ach) return;
+                const chip = document.createElement('div'); chip.className = 'profile-achievement-chip';
+                chip.textContent = `🏅 ${ach.name}`;
+                const small = document.createElement('small'); small.textContent = 'ĐÃ ĐẠT'; chip.appendChild(small);
+                achievementBox.appendChild(chip);
+            });
         }
         document.getElementById('prof-rank-title').textContent = `Cấp độ LV. ${state.level} • ${planets[state.planetIndex].name}`;
         document.getElementById('prof-playtime').textContent = formatTime(state.playTimeSeconds);
         document.getElementById('prof-clicks').textContent = formatNumber(state.totalClicks);
         document.getElementById('prof-total-crystals').textContent = formatNumber(state.totalCrystalsEarned);
-
         const learnedCount = state.skills.filter(s => s.count > 0).length;
         document.getElementById('prof-skills-learned').textContent = `${learnedCount}/60`;
         document.getElementById('prof-achievements').textContent = `${state.unlockedAchievements.length}/${achievementsList.length}`;
@@ -3462,7 +4152,6 @@
         const file = event.target.files && event.target.files[0];
         event.target.value = '';
         if (!file) return;
-        if (!cmuAccountUser?.emailVerified) { showToast('Hãy đăng nhập và xác minh Gmail để đổi ảnh đại diện.'); return; }
         try {
             state.customAvatar = await cmuCompressAvatar(file);
             updateProfileModal(); saveGame();
@@ -3471,9 +4160,17 @@
     });
 
     document.getElementById('prof-avatar-reset').addEventListener('click', () => {
-        if (!cmuAccountUser?.emailVerified) return;
         state.customAvatar = ''; updateProfileModal(); saveGame();
         showToast('✅ Đã xóa ảnh đại diện tùy chỉnh.');
+    });
+
+    document.getElementById('prof-save-details').addEventListener('click', () => {
+        const rawName = document.getElementById('prof-name-input').value.trim();
+        const rawBio = document.getElementById('prof-bio-input').value.trim();
+        state.playerName = (rawName || 'Thợ Mỏ Khách').slice(0, 22);
+        state.playerBio = rawBio.slice(0, 120);
+        updateProfileModal(); saveGame();
+        showToast('✅ Đã lưu tên và giới thiệu hồ sơ!');
     });
 
     document.getElementById('btn-open-profile').addEventListener('click', () => {
@@ -3481,49 +4178,360 @@
         openModal('profile-modal');
     });
 
+    // --- 11B. PUBLIC PROFILES, GLOBAL CHAT, FAST CHAT AND GIPHY ---
+    function cmuFallbackAvatar() {
+        return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="48" fill="#1e293b"/><text x="48" y="61" text-anchor="middle" font-size="52">⛏️</text></svg>');
+    }
+
+    function cmuShowPublicProfile(item) {
+        if (!item || typeof item !== 'object') return;
+        cmuViewingPublicProfile = true;
+        const title = document.querySelector('#profile-modal .modal-header h3');
+        if (title) title.textContent = '👤 Hồ sơ người chơi';
+        const editBox = document.querySelector('#profile-modal .profile-edit-box');
+        if (editBox) editBox.style.display = 'none';
+        const publicActions = document.getElementById('prof-public-actions');
+        if (publicActions) publicActions.style.display = 'block';
+        const avatarControls = document.getElementById('profile-avatar-controls');
+        const avatarActions = document.querySelector('#profile-avatar-controls .profile-avatar-actions');
+        const avatarPreview = document.getElementById('prof-avatar-preview');
+        if (avatarActions) avatarActions.style.display = 'none';
+        if (avatarControls) avatarControls.style.display = 'flex';
+        if (avatarPreview) {
+            const source = typeof item.avatar === 'string' && (item.avatar.startsWith('https://') || item.avatar.startsWith('data:image/')) ? item.avatar : cmuFallbackAvatar();
+            avatarPreview.src = source;
+            avatarPreview.style.display = 'block';
+        }
+        document.getElementById('prof-user-name').textContent = String(item.name || 'Thợ Mỏ').slice(0, 22);
+        document.getElementById('prof-rank-title').textContent = `Cấp độ LV. ${Number(item.level) || 1} • ${item.planetName || 'Trạm Mặt Trăng'}`;
+        document.getElementById('prof-account-details').textContent = item.accountType === 'guest' ? '🎮 Người chơi khách • Hồ sơ công khai' : '☁️ Tài khoản đã liên kết';
+        document.getElementById('prof-bio-display').textContent = String(item.bio || '').slice(0, 120) || 'Chưa có phần giới thiệu.';
+        document.getElementById('prof-playtime').textContent = formatTime(Number(item.playTimeSeconds) || 0);
+        document.getElementById('prof-clicks').textContent = formatNumber(Number(item.totalClicks) || 0);
+        document.getElementById('prof-total-crystals').textContent = formatNumber(Number(item.totalCrystalsEarned) || 0);
+        document.getElementById('prof-skills-learned').textContent = `${Number(item.skillsLearned) || 0}/60`;
+        document.getElementById('prof-achievements').textContent = `${Number(item.achievementsCount) || 0}/${Number(item.achievementsTotal) || achievementsList.length}`;
+        document.getElementById('prof-prestiges').textContent = Number(item.prestigeCount) || 0;
+        const achievementsBox = document.getElementById('prof-top-achievements');
+        achievementsBox.innerHTML = '';
+        const achievementNames = Array.isArray(item.topAchievements) ? item.topAchievements.slice(0, 3) : [];
+        if (!achievementNames.length) {
+            const empty = document.createElement('div'); empty.className = 'profile-achievement-chip';
+            empty.textContent = 'Chưa có thành tích';
+            const small = document.createElement('small'); small.textContent = 'Hãy bắt đầu khai thác!'; empty.appendChild(small); achievementsBox.appendChild(empty);
+        } else {
+            achievementNames.forEach(nameText => {
+                const chip = document.createElement('div'); chip.className = 'profile-achievement-chip';
+                chip.textContent = `🏅 ${String(nameText).slice(0, 60)}`;
+                const small = document.createElement('small'); small.textContent = 'ĐÃ ĐẠT'; chip.appendChild(small);
+                achievementsBox.appendChild(chip);
+            });
+        }
+        const chatButton = document.getElementById('prof-public-chat-btn');
+        if (chatButton) chatButton.onclick = () => cmuOpenChat();
+        openModal('profile-modal');
+    }
+
+    async function cmuOpenPublicProfileByUid(uid) {
+        if (!uid || !cmuFirestore) { showToast('Không tìm thấy hồ sơ công khai.'); return; }
+        try {
+            const doc = await cmuFirestore.collection('leaderboard').doc(String(uid)).get();
+            if (!doc.exists) { showToast('Người chơi này chưa có hồ sơ trên BXH.'); return; }
+            const item = doc.data() || {};
+            item.uid = doc.id;
+            cmuShowPublicProfile(item);
+        } catch (error) {
+            console.warn('Load public profile:', error);
+            showToast('⚠️ Không tải được hồ sơ người chơi.');
+        }
+    }
+
+    function cmuStopChatListener() {
+        if (typeof cmuChatUnsubscribe === 'function') {
+            try { cmuChatUnsubscribe(); } catch (error) { console.warn('Stop chat listener:', error); }
+        }
+        cmuChatUnsubscribe = null;
+        cmuChatListenerUid = null;
+        cmuChatMessageCache = [];
+    }
+
+    function cmuUpdateChatPermissions() {
+        const user = cmuFirebaseAuth?.currentUser || null;
+        const isGuest = !!user?.isAnonymous;
+        const isAccount = !!user && !isGuest && !!user.emailVerified;
+        const note = document.getElementById('chat-access-note');
+        const fastActions = document.getElementById('chat-fast-actions');
+        const normalComposer = document.getElementById('chat-normal-composer');
+        const gifPanel = document.getElementById('chat-gif-panel');
+        if (fastActions) fastActions.style.display = (isGuest || isAccount) ? 'grid' : 'none';
+        if (normalComposer) normalComposer.style.display = isAccount ? 'flex' : 'none';
+        if (!isAccount && gifPanel) gifPanel.style.display = 'none';
+        if (note) {
+            if (isGuest) note.textContent = '🎮 Bạn đang dùng tài khoản khách. Bạn có thể xem chat và gửi Fast Chat; chat chữ/GIF chỉ dành cho tài khoản Gmail đã xác minh.';
+            else if (isAccount) note.textContent = '☁️ Đã đăng nhập. Bạn có thể chat chữ, Fast Chat và gửi GIF G-rated.';
+            else if (user) note.textContent = '📧 Hãy xác minh Gmail để bật chat chữ và GIF.';
+            else note.textContent = 'Hãy vào game bằng tài khoản khách hoặc đăng nhập để xem và tham gia chat.';
+        }
+        cmuBuildFastChatButtons();
+    }
+
+    function cmuBuildFastChatButtons() {
+        const container = document.getElementById('chat-fast-actions');
+        if (!container) return;
+        container.innerHTML = '';
+        CMU_FAST_CHAT_MESSAGES.forEach(message => {
+            const button = document.createElement('button');
+            button.type = 'button'; button.className = 'cmu-fast-btn'; button.textContent = message;
+            button.addEventListener('click', () => cmuSendChatMessage('fast', message, ''));
+            container.appendChild(button);
+        });
+    }
+
+    function cmuEnsureChatListener() {
+        const user = cmuFirebaseAuth?.currentUser;
+        if (!cmuFirestore || !user || (!user.isAnonymous && !user.emailVerified)) {
+            cmuUpdateChatPermissions();
+            return;
+        }
+        if (cmuChatListenerUid === user.uid && cmuChatUnsubscribe) return;
+        cmuStopChatListener();
+        cmuChatListenerUid = user.uid;
+        cmuChatUnsubscribe = cmuFirestore.collection('chatMessages')
+            .orderBy('createdAt', 'desc').limit(50)
+            .onSnapshot(snapshot => {
+                cmuChatMessageCache = snapshot.docs.slice().reverse();
+                cmuRenderChatMessages();
+            }, error => {
+                console.error('Chat listener:', error);
+                const box = document.getElementById('chat-messages');
+                if (box) box.innerHTML = '<div class="panel-info">Không tải được chat. Hãy kiểm tra Firestore Rules cho collection chatMessages.</div>';
+            });
+        cmuUpdateChatPermissions();
+    }
+
+    function cmuRenderChatMessages() {
+        const box = document.getElementById('chat-messages');
+        if (!box) return;
+        const wasNearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 100;
+        box.innerHTML = '';
+        if (!cmuChatMessageCache.length) {
+            const empty = document.createElement('div'); empty.className = 'panel-info';
+            empty.textContent = 'Chưa có tin nhắn. Hãy gửi lời chào đầu tiên!'; box.appendChild(empty); return;
+        }
+        const currentUid = cmuFirebaseAuth?.currentUser?.uid || '';
+        cmuChatMessageCache.forEach(doc => {
+            const item = doc.data() || {};
+            const message = document.createElement('div');
+            message.className = 'cmu-chat-msg' + (item.uid === currentUid ? ' own' : '');
+            const meta = document.createElement('div'); meta.className = 'cmu-chat-meta';
+            const author = document.createElement('button'); author.type = 'button'; author.className = 'cmu-chat-author';
+            author.textContent = String(item.name || 'Thợ Mỏ').slice(0, 22);
+            author.addEventListener('click', () => cmuOpenPublicProfileByUid(item.uid));
+            const stamp = document.createElement('span');
+            let date = null;
+            try { date = item.createdAt?.toDate ? item.createdAt.toDate() : null; } catch (error) {}
+            stamp.textContent = date ? date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : 'vừa xong';
+            const type = document.createElement('span'); type.textContent = item.type === 'fast' ? '⚡' : (item.type === 'gif' ? 'GIF' : '');
+            meta.append(author, stamp, type); message.appendChild(meta);
+            if (item.type === 'gif') {
+                const url = String(item.gifUrl || '');
+                let safeGif = false;
+                try { const parsed = new URL(url); safeGif = parsed.protocol === 'https:' && /(^|\.)giphy\.com$/i.test(parsed.hostname); } catch (error) {}
+                if (safeGif) {
+                    const image = document.createElement('img'); image.className = 'cmu-chat-gif'; image.src = url;
+                    image.alt = String(item.text || 'GIF').slice(0, 80); image.loading = 'lazy'; image.referrerPolicy = 'no-referrer';
+                    message.appendChild(image);
+                } else {
+                    const fallback = document.createElement('div'); fallback.className = 'cmu-chat-body'; fallback.textContent = '🎞️ GIF không khả dụng.'; message.appendChild(fallback);
+                }
+            } else {
+                const body = document.createElement('div'); body.className = 'cmu-chat-body'; body.textContent = String(item.text || '').slice(0, 240); message.appendChild(body);
+            }
+            box.appendChild(message);
+        });
+        if (wasNearBottom || box.scrollTop === 0) box.scrollTop = box.scrollHeight;
+    }
+
+    async function cmuSendChatMessage(type, textValue, gifUrl) {
+        const user = cmuFirebaseAuth?.currentUser;
+        if (!user || !cmuFirestore) { showToast('⚠️ Chat cần Firebase Authentication.'); return; }
+        const isGuest = !!user.isAnonymous;
+        if (isGuest && (type !== 'fast' || !CMU_FAST_CHAT_MESSAGES.includes(textValue))) {
+            showToast('Tài khoản khách chỉ có thể sử dụng Fast Chat.'); return;
+        }
+        if (!isGuest && !user.emailVerified) { showToast('Hãy xác minh Gmail để chat.'); return; }
+        if (type === 'text') {
+            textValue = String(textValue || '').trim().slice(0, 240);
+            if (!textValue) return;
+        }
+        if (type === 'gif') {
+            try {
+                const parsed = new URL(String(gifUrl || ''));
+                if (parsed.protocol !== 'https:' || !/(^|\.)giphy\.com$/i.test(parsed.hostname)) throw new Error('GIF URL không hợp lệ.');
+            } catch (error) { showToast('⚠️ GIF không hợp lệ.'); return; }
+            textValue = String(textValue || 'GIF').slice(0, 80);
+        }
+        const now = Date.now();
+        if (cmuChatSending || now - cmuLastChatSentAt < 850) return;
+        cmuChatSending = true;
+        cmuLastChatSentAt = now;
+        try {
+            await cmuFirestore.collection('chatMessages').add({
+                uid: user.uid,
+                name: String(state.playerName || (isGuest ? 'Thợ Mỏ Khách' : user.displayName || 'Thợ Mỏ')).trim().slice(0, 22),
+                avatar: String(state.customAvatar || '').slice(0, 180000),
+                type,
+                text: String(textValue || ''),
+                gifUrl: type === 'gif' ? String(gifUrl) : '',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            const input = document.getElementById('chat-text-input');
+            if (input && type === 'text') input.value = '';
+            if (type === 'gif') {
+                const panel = document.getElementById('chat-gif-panel'); if (panel) panel.style.display = 'none';
+            }
+        } catch (error) {
+            console.error('Send chat:', error);
+            showToast('⚠️ Không gửi được tin nhắn. Kiểm tra Firestore Rules hoặc kết nối.');
+        } finally {
+            cmuChatSending = false;
+        }
+    }
+
+    async function cmuSearchGiphy(query = '') {
+        const resultsBox = document.getElementById('chat-gif-results');
+        if (!resultsBox) return;
+        if (!CMU_GIPHY_API_KEY || CMU_GIPHY_API_KEY.includes('PASTE_')) {
+            resultsBox.innerHTML = '<div class="panel-info">GIF chưa được cấu hình. Hãy tạo GIPHY API Key rồi dán vào hằng số CMU_GIPHY_API_KEY ở đầu phần Firebase.</div>';
+            return;
+        }
+        resultsBox.innerHTML = '<div class="panel-info">Đang tìm GIF G-rated...</div>';
+        try {
+            const endpoint = query.trim()
+                ? 'https://api.giphy.com/v1/gifs/search'
+                : 'https://api.giphy.com/v1/gifs/trending';
+            const params = new URLSearchParams({ api_key: CMU_GIPHY_API_KEY, limit: '12', rating: 'g', lang: 'vi' });
+            if (query.trim()) params.set('q', query.trim().slice(0, 50));
+            const response = await fetch(`${endpoint}?${params.toString()}`);
+            if (!response.ok) throw new Error(`GIPHY trả về lỗi ${response.status}.`);
+            const json = await response.json();
+            cmuGiphyResults = (Array.isArray(json.data) ? json.data : []).map(gif => ({
+                title: String(gif.title || 'GIF'),
+                url: gif.images?.fixed_height?.url || gif.images?.downsized_medium?.url || '' ,
+                preview: gif.images?.fixed_height_small?.url || gif.images?.fixed_height?.url || ''
+            })).filter(gif => gif.url && gif.url.startsWith('https://') && gif.url.includes('.giphy.com/'));
+            resultsBox.innerHTML = '';
+            if (!cmuGiphyResults.length) {
+                const empty = document.createElement('div'); empty.className = 'panel-info'; empty.textContent = 'Không tìm thấy GIF phù hợp. Hãy thử từ khóa khác.'; resultsBox.appendChild(empty); return;
+            }
+            cmuGiphyResults.forEach(gif => {
+                const button = document.createElement('button'); button.type = 'button'; button.className = 'cmu-gif-option'; button.title = gif.title;
+                const image = document.createElement('img'); image.src = gif.preview; image.alt = gif.title; image.loading = 'lazy'; image.referrerPolicy = 'no-referrer';
+                button.appendChild(image);
+                button.addEventListener('click', () => cmuSendChatMessage('gif', gif.title, gif.url));
+                resultsBox.appendChild(button);
+            });
+        } catch (error) {
+            console.error('GIPHY search:', error);
+            resultsBox.innerHTML = '<div class="panel-info">Không kết nối được GIPHY. Kiểm tra API Key và mạng Internet.</div>';
+        }
+    }
+
+    async function cmuEnsureGuestAuth() {
+        if (!cmuFirebaseAuth || !cmuFirestore) {
+            showToast('🎮 Bạn vẫn chơi khách và lưu trên trình duyệt. Muốn lên BXH/chat chung, chủ game cần bật Firebase Anonymous.');
+            return false;
+        }
+        try {
+            if (cmuFirebaseAuth.currentUser && !cmuFirebaseAuth.currentUser.isAnonymous) {
+                await cmuFirebaseAuth.signOut();
+            }
+            if (!cmuFirebaseAuth.currentUser) await cmuFirebaseAuth.signInAnonymously();
+            else await cmuHandleFirebaseUser(cmuFirebaseAuth.currentUser);
+            showToast('✅ Khách đã kết nối: bạn có mặt trên BXH và có thể dùng Fast Chat.');
+            return true;
+        } catch (error) {
+            console.warn('Guest auth:', error);
+            showToast('⚠️ Chưa bật Anonymous trong Firebase. Game vẫn lưu khách trên trình duyệt; BXH chung/Fast Chat chưa dùng được.');
+            return false;
+        }
+    }
+
+    function cmuOpenChat() {
+        cmuUpdateChatPermissions();
+        cmuEnsureChatListener();
+        openModal('chat-modal');
+        setTimeout(() => {
+            const box = document.getElementById('chat-messages');
+            if (box) box.scrollTop = box.scrollHeight;
+        }, 50);
+    }
+
+    document.getElementById('btn-open-chat').addEventListener('click', cmuOpenChat);
+    document.getElementById('chat-send-btn').addEventListener('click', () => {
+        const input = document.getElementById('chat-text-input');
+        cmuSendChatMessage('text', input?.value || '', '');
+    });
+    document.getElementById('chat-text-input').addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); document.getElementById('chat-send-btn').click(); }
+    });
+    document.getElementById('chat-gif-toggle').addEventListener('click', () => {
+        const panel = document.getElementById('chat-gif-panel');
+        if (!panel) return;
+        const opening = panel.style.display !== 'block';
+        panel.style.display = opening ? 'block' : 'none';
+        if (opening) cmuSearchGiphy('');
+    });
+    document.getElementById('chat-gif-search-btn').addEventListener('click', () => cmuSearchGiphy(document.getElementById('chat-gif-search-input').value));
+    document.getElementById('chat-gif-search-input').addEventListener('keydown', event => {
+        if (event.key === 'Enter') { event.preventDefault(); cmuSearchGiphy(event.target.value); }
+    });
+    document.getElementById('prof-public-chat-btn').addEventListener('click', cmuOpenChat);
+
     // --- 12. OPENING LOADING SEQUENCE ---
     function runOpeningLoader() {
         const bar = document.getElementById('loader-bar');
         const pctText = document.getElementById('loader-percent');
         const tipText = document.getElementById('loader-tip');
+        const actions = document.getElementById('intro-actions');
+        const note = document.getElementById('intro-note');
         const screen = document.getElementById('loading-screen');
         if (!screen || !bar || !pctText || !tipText) return;
-
         const tips = [
-            'Đang hiệu chỉnh lưỡi cúp plasma...',
-            'Đang tải cây 60 kỹ năng & Điểm KN (SP)...',
-            'Đang chuẩn bị hệ thống tài khoản và Cloud Save...',
-            'Sẵn sàng xuất phát!'
+            'Đang hiệu chỉnh động cơ khai thác...',
+            'Đang dựng hành tinh 3D và quỹ đạo...',
+            'Đang kết nối tài khoản và Cloud Save...',
+            'Hoàn tất! Chọn cách bắt đầu cuộc thám hiểm.'
         ];
-
         let progress = 0;
         let completed = false;
-        const revealGame = () => {
+        const showIntroChoices = () => {
             if (completed) return;
             completed = true;
-            screen.classList.add('hidden');
+            progress = 100;
+            bar.style.width = '100%';
+            pctText.textContent = '100%';
+            tipText.textContent = tips[3];
+            if (actions) actions.style.display = 'grid';
+            if (note) note.textContent = 'Google giúp lưu Cloud theo tài khoản. Chơi khách chỉ lưu trên trình duyệt hiện tại.';
         };
-
-        // Hard timeout: always let the player enter, even if another startup task fails.
         const fallbackTimer = setTimeout(() => {
-            console.warn('Loading failsafe activated.');
-            revealGame();
-        }, 6500);
-
+            console.warn('Loading fallback activated; vẫn giữ màn hình chọn đăng nhập/khách.');
+            showIntroChoices();
+        }, 7000);
         const timer = setInterval(() => {
             if (completed) { clearInterval(timer); return; }
-            progress = Math.min(100, progress + Math.floor(Math.random() * 8) + 4);
+            progress = Math.min(100, progress + Math.floor(Math.random() * 7) + 4);
             bar.style.width = `${progress}%`;
             pctText.textContent = `${progress}%`;
             const tipIdx = progress >= 100 ? 3 : Math.min(2, Math.floor(progress / 34));
             tipText.textContent = tips[tipIdx];
-
             if (progress >= 100) {
                 clearInterval(timer);
                 clearTimeout(fallbackTimer);
-                setTimeout(revealGame, 350);
+                setTimeout(showIntroChoices, 320);
             }
-        }, 150);
+        }, 160);
     }
 
     // --- 13. MAIN LOOPS ---
@@ -3575,15 +4583,17 @@
 
     // --- INITIALIZE ---
     loadGame();
+    cmuApplyLoadingSkin();
     applyGameLanguage();
     renderTabContent();
     updateStatsUI();
+    cmuUpdateChatPermissions();
     const savedFirebaseConfig = cmuGetConfiguredFirebase();
     if (savedFirebaseConfig) {
         cmuConnectFirebase(savedFirebaseConfig, true);
     } else {
         const status = document.getElementById('cmu-cloud-status');
-        if (status) status.textContent = 'Chủ game cần điền DEFAULT_FIREBASE_CONFIG, bật Email/Password và tạo Firestore để bật đăng ký, đăng nhập và Cloud Save.';
+        if (status) status.textContent = 'Kiểm tra DEFAULT_FIREBASE_CONFIG, bật Google tại Authentication và tạo Firestore để bật đăng nhập/Cloud Save.';
     }
     // Loading screen already started at the beginning of this script.
 </script>
